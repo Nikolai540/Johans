@@ -1,9 +1,11 @@
-import { ArrowIcon } from "@/components/Icons";
+import { ArrowIcon, InstagramIcon } from "@/components/Icons";
 import { GalleryCarousel } from "@/components/GalleryCarousel";
 import type { GalleryItem } from "@/lib/gallery";
+import { site } from "@/lib/site";
 
-// Fotos von den Baustellen (Startseite und große Leistungsseiten): Text oben, darunter der Bilderstreifen über die volle Breite
-export function Gallery({ items }: { items: GalleryItem[] }) {
+// Fotos von den Baustellen (Startseite und große Leistungsseiten): Text oben, darunter der Bilderstreifen über die volle Breite.
+// instagram: Hinweis auf das Instagram-Profil unter dem Bilderstreifen (Startseite)
+export function Gallery({ items, instagram = false }: { items: GalleryItem[]; instagram?: boolean }) {
   return (
     <section id="baustellen" aria-labelledby="baustellen-title" className="on-dark bg-putz py-section text-on-dark">
       <div className="page-x mx-auto flex max-w-page flex-col gap-lg lg:flex-row lg:items-end lg:justify-between">
@@ -22,6 +24,15 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         </a>
       </div>
       <GalleryCarousel items={items} className="mt-xxl" />
+      {instagram && (
+        <div data-reveal className="page-x mx-auto mt-xxl flex max-w-page flex-col items-center gap-md text-center sm:flex-row sm:justify-center sm:gap-lg">
+          <p className="text-title-md text-on-dark">Sie wollen mehr Einblicke in unsere Baustellen? Dann folgen Sie uns auf Instagram.</p>
+          <a href={site.instagram} target="_blank" rel="noopener" className="btn btn-secondary shrink-0">
+            <InstagramIcon className="size-5" />
+            @jl_bauprojekte
+          </a>
+        </div>
+      )}
     </section>
   );
 }

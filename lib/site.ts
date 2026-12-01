@@ -12,6 +12,7 @@ export const site = {
     e164: "+49 151 55450377",
   },
   whatsapp: "https://wa.me/4915155450377",
+  instagram: "https://www.instagram.com/jl_bauprojekte/",
   email: "info@jlbauprojekte.de",
   address: {
     street: "Schmuzerstraße 6", // Schreibweise wie im Google-Unternehmensprofil Vilgertshofen
