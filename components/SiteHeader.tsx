@@ -119,7 +119,7 @@ export function SiteHeader() {
                   {servicesLabel}
                   <ChevronIcon className="size-4 transition-transform duration-[180ms] group-open:rotate-180" />
                 </summary>
-                <ul className="absolute left-0 top-full min-w-56 border border-surface-dark-elevated bg-putz py-xs">
+                <ul className="absolute left-0 top-full z-10 min-w-56 border border-surface-dark-elevated bg-putz py-xs">
                   {serviceNav.map((l) => (
                     <li key={l.href}>
                       <a
