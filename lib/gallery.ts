@@ -23,7 +23,6 @@ import g2_4 from "@/public/images/entkernung-abbruch-rueckbau/galerie/bild-4.jpg
 import g2_5 from "@/public/images/entkernung-abbruch-rueckbau/galerie/bild-5.jpg";
 import g2_6 from "@/public/images/entkernung-abbruch-rueckbau/galerie/bild-6.jpg";
 import g2_7 from "@/public/images/entkernung-abbruch-rueckbau/galerie/bild-7.jpg";
-import g2_8 from "@/public/images/entkernung-abbruch-rueckbau/galerie/bild-8.jpg";
 import g3_1 from "@/public/images/entruempelung-haushaltsaufloesung/galerie/bild-1.jpg";
 import g3_2 from "@/public/images/entruempelung-haushaltsaufloesung/galerie/bild-2.jpg";
 import g3_3 from "@/public/images/entruempelung-haushaltsaufloesung/galerie/bild-3.jpg";
@@ -70,7 +69,7 @@ export const galleries: Record<string, GalleryItem[]> = {
   "containerdienst": [
     item(g1_1, "Absetzkipper-LKW mit blauem Container auf einem Grundstück", "Container wird gestellt"),
     item(g1_2, "Abrollcontainer, randvoll mit Bauschutt", "Container mit Bauschutt"),
-    item(g1_3, "Zwei lange Abrollcontainer am Straßenrand", "Abrollcontainer am Straßenrand"),
+    item(g1_3, "Absetzcontainer, beladen mit Holz und Bauschutt", "Container mit Holz und Bauschutt"),
     item(g1_4, "Kipper mit Bauschutt, davor ein Haufen Ziegel", "Bauschutt wird verladen"),
     item(g1_5, "Absetzcontainer mit Grünschnitt und Sperrmüll", "Container mit Sperrmüll und Grünschnitt"),
     item(g1_6, "Transporter, beladen mit Möbeln und Schränken", "Möbel auf dem Weg zur Entsorgung"),
@@ -85,7 +84,6 @@ export const galleries: Record<string, GalleryItem[]> = {
     item(g2_5, "Geöffnete Zwischendecke mit Baustützen, Blick in das Stockwerk darunter", "Zwischendecke geöffnet"),
     item(g2_6, "Freigelegte Holzbalken einer Zwischendecke mit Ziegeln dazwischen", "Holzbalkendecke freigelegt"),
     item(g2_7, "Raum voller abgebrochener Ziegelsteine", "Ziegelwände abgebrochen"),
-    item(g2_8, "Mitarbeiter misst mit einem Kreuzlinienlaser im entkernten Raum", "Ausmessen nach der Entkernung"),
   ],
   "entruempelung-haushaltsaufloesung": [
     item(g3_1, "Wohnzimmer vor und nach der Räumung", "Vorher und nachher: Wohnzimmer"),
@@ -101,7 +99,7 @@ export const galleries: Record<string, GalleryItem[]> = {
     item(g4_1, "Mitarbeiter streicht eine Wand mit der Farbrolle", "Wände streichen"),
     item(g4_2, "Raum mit abgehängter Decke und Wandleuchten, kurz vor der Fertigstellung", "Kurz vor der Fertigstellung"),
     item(g4_3, "Renovierter Raum mit abgehängter Decke, Spots und Wandleuchten", "Neue Decke mit Lichtvoute"),
-    item(g4_4, "Raum mit neuen Wandfliesen und frisch gestrichenen Wänden", "Neue Fliesen"),
+    item(g4_4, "Mitarbeiter richtet mit einem Kreuzlinienlaser den Innenausbau aus", "Ausrichten mit dem Laser"),
     item(g4_5, "Bad im Rohbau mit neuem Vorwandelement und neuen Leitungen", "Bad im Rohbau"),
     item(g4_6, "Neue Fußbodendämmung mit Leitungen vor dem Estrich", "Fußbodenaufbau"),
     item(g4_7, "Neuer Holzboden im Dachgeschoss", "Holzboden im Dachgeschoss"),
@@ -113,7 +111,7 @@ export const galleries: Record<string, GalleryItem[]> = {
     item(g5_3, "Alter Bitumen-Kleber mit EMFA-Etikett in einer Raumecke", "Alter Bitumen-Kleber (PAK)"),
     item(g5_4, "Nahaufnahme von Bitumen-Kleber mit EMFA-Etikett", "Teerhaltiger Kleber"),
     item(g5_5, "Rollen und Platten alter Mineralwolle", "Alte Mineralwolle (KMF)"),
-    item(g5_6, "Alte Mineralwolle zwischen Holzlatten in einer Wand", "Mineralwolle in der Wand"),
+    item(g5_6, "Altes Dach aus Faserzement-Wellplatten mit Moos und Laub", "Faserzement-Wellplatten: Bis 1993 enthielten sie oft Asbest"),
     item(g5_7, "Verschlossene Säcke mit Mineralwolle im Dachgeschoss", "Mineralwolle, verpackt für die Entsorgung"),
     item(g5_8, "Ausgebaute Dämmung auf dem Boden eines Dachzimmers", "Ausgebaute Dämmung"),
   ],

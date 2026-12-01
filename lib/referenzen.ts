@@ -6,6 +6,7 @@ import { pages } from "@/lib/site";
 //   <leistung>-<name>.jpg          Nachher-Foto (z. B. entruempelung-garage.jpg)
 //   <leistung>-<name>-vorher.jpg   Vorher-Foto, optional (dann vorher: true)
 // Neues Projekt: Eintrag unten ergänzen und die Fotos mit passendem Namen ablegen.
+// Foto ersetzen: Datei immer unter NEUEM Namen ablegen (und name anpassen), sonst zeigt der Bild-Cache weiter das alte Foto.
 
 export const orte = {
   landsberg: "Landsberg am Lech",
@@ -52,6 +53,12 @@ export const leistungen = [
 export type LeistungSlug = (typeof leistungen)[number]["slug"];
 export const leistungBySlug = (slug: string) => leistungen.find((l) => l.slug === slug);
 
+/** Vorschaubild im Goldrahmen auf /referenzen/. Ohne Eintrag wird das Ergebnisbild des ersten Projekts gezeigt. */
+export const titelbilder: Partial<Record<LeistungSlug, { src: string; alt: string }>> = {
+  entkernung: { src: "/images/referenzen/titelbild-entkernung.jpg", alt: "Abgebrochene Mauer mit Schutt, Stemmhammer und Werkzeug" },
+  sanierung: { src: "/images/referenzen/titelbild-sanierung-mineralwolle.jpg", alt: "Verschlossene Säcke mit alter Mineralwolle auf einem Dachboden" },
+};
+
 type Eintrag = {
   leistung: LeistungSlug;
   /** Dateiname ohne Leistung: referenzen/<leistung>-<name>.jpg */
@@ -81,7 +88,7 @@ const eintraege: Eintrag[] = [
   { leistung: "entkernung", name: "abstuetzung", vorher: true, titel: "Wand mit Abstützung entfernt", umfang: "Decke mit Baustützen abgefangen, dann die Wand zurückgebaut" },
   { leistung: "entkernung", name: "carport", vorher: true, titel: "Carport abgebrochen", umfang: "Holz-Carport abgebaut und entsorgt" },
 
-  { leistung: "renovierung", name: "wohnraum", titel: "Wohnraum renoviert", umfang: "Abgehängte Decke mit eingelassenen Spots und Wandleuchten" },
+  { leistung: "renovierung", name: "wohnraum-decke", titel: "Wohnraum renoviert", umfang: "Abgehängte Decke mit eingelassenen Spots und Wandleuchten" },
   { leistung: "renovierung", name: "fliesen", titel: "Raum mit neuen Fliesen", umfang: "Neue Wandfliesen, frisch gestrichene Wände" },
 
   { leistung: "sanierung", name: "asbestdach", vorher: true, titel: "Wellplatten vom Dach entfernt", umfang: "Alte Faserzement-Wellplatten abgebaut, Dachstuhl freigelegt" },

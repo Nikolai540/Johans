@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Steps } from "@/components/Steps";
 import { galleries } from "@/lib/gallery";
-import { folderOf, photo } from "@/lib/images";
+import { folderOf, keepRatio, photo } from "@/lib/images";
 import { pages, site } from "@/lib/site";
 import type { SubPage } from "@/lib/subpages";
 import { zweitbilder } from "@/lib/zweitbilder";
@@ -96,7 +96,7 @@ export function ServicePage({ page }: { page: SubPage }) {
               </p>
             </div>
             <figure className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface-dark-elevated">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface-dark-elevated" style={keepRatio(hero.src)}>
                 <Image src={hero.src} alt={hero.alt} fill preload sizes="(min-width: 1024px) 50vw, 100vw" placeholder="blur" className="object-cover" />
               </div>
               <figcaption className="mt-xs text-body-sm text-on-dark-soft">{hero.caption}</figcaption>

@@ -11,8 +11,8 @@ export type Placeholder = { src: StaticImageData; alt: string; caption: string }
 export const placeholders = {
   schadstoffe: {
     src: schadstoffe,
-    alt: "Altes Dach aus Faserzement-Wellplatten mit Moos und Laub",
-    caption: "Faserzement-Wellplatten: Bis 1993 enthielten sie oft Asbest",
+    alt: "Alte Mineralwolle zwischen Holzlatten in einer Wand",
+    caption: "Alte Mineralwolle (KMF) in der Wand",
   },
   johann: {
     src: johann,

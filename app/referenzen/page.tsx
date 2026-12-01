@@ -8,7 +8,7 @@ import { MobileActions } from "@/components/MobileActions";
 import { ReferenzenHero } from "@/components/ReferenzenHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { leistungen, referenzenFuer } from "@/lib/referenzen";
+import { leistungen, referenzenFuer, titelbilder } from "@/lib/referenzen";
 import { site } from "@/lib/site";
 
 const path = "/referenzen/";
@@ -55,13 +55,14 @@ export default function Referenzen() {
           <ul className="page-x mx-auto grid max-w-page gap-xxl md:grid-cols-2 md:gap-xl">
             {leistungen.map((l, i) => {
               const projekte = referenzenFuer(l.slug);
+              const titelbild = titelbilder[l.slug] ?? { src: projekte[0].bild, alt: projekte[0].titel };
               const orte = [...new Set(projekte.flatMap((p) => (p.ortName ? [p.ortName] : [])))];
               return (
                 <li key={l.slug} data-reveal style={{ ["--i" as string]: i % 2 }}>
                   <a href={`/referenzen/${l.slug}/`} className="group block">
                     <GoldFrame className="transition-transform duration-[240ms] ease-out group-hover:-translate-y-1">
                       <div className="relative aspect-[16/10] bg-surface-dark-elevated">
-                        <Image src={projekte[0].bild} alt={projekte[0].titel} fill sizes="(min-width: 48rem) 45vw, 100vw" className="object-cover" />
+                        <Image src={titelbild.src} alt={titelbild.alt} fill sizes="(min-width: 48rem) 45vw, 100vw" className="object-cover" />
                       </div>
                     </GoldFrame>
                     <div className="mt-md flex items-start justify-between gap-md">

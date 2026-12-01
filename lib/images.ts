@@ -73,6 +73,10 @@ export const photos = {
 export type PhotoKey = keyof typeof photos;
 
 
+/** Querformat-Fotos vollständig zeigen (eigenes Seitenverhältnis), Hochformat bleibt beim Rahmen der Seite (z. B. 4:3).
+ *  So werden Vorher/Nachher-Bilder nicht an den Seiten abgeschnitten. */
+export const keepRatio = (src: StaticImageData) => (src.width >= src.height ? { aspectRatio: `${src.width} / ${src.height}` } : undefined);
+
 /** Ordnername einer Seite unter public/images/, abgeleitet aus ihrem Pfad ("/containerdienst/" → "containerdienst"). */
 export const folderOf = (path: string) => path.replace(/^\/|\/$/g, "");
 
@@ -84,11 +88,11 @@ const ownTexts: Record<string, Partial<Record<PhotoKey, Text>>> = {
   "entkernung-abbruch-rueckbau": { entkernung: { alt: "Entkernter Raum: Putz bis aufs Mauerwerk entfernt, Boden freigelegt", caption: "Raum bis aufs Mauerwerk entkernt" } },
   "entruempelung-haushaltsaufloesung": { sperrmuell: { alt: "Zimmer vor und nach der Entrümpelung: erst mit Schrank, Bett und Hausrat, danach leer", caption: "Vorher und nachher: Zimmer geräumt" } },
   renovierung: { trockenbau: { alt: "Raum während der Renovierung: neuer Durchgang zum Nebenraum, Laibungen frisch verputzt", caption: "Neuer Durchgang während der Renovierung" } },
-  containerdienst: { abbruch: { alt: "Absetzcontainer, beladen mit Holz und Bauschutt", caption: "Container mit Holz und Bauschutt" } },
+  containerdienst: { abbruch: { alt: "Zwei lange Abrollcontainer am Straßenrand", caption: "Abrollcontainer am Straßenrand" } },
   wohnungsaufloesung: { sperrmuell: { alt: "Anhänger, beladen mit Hausrat, Kartons und Säcken aus einer Wohnungsauflösung", caption: "Hausrat wird abtransportiert" } },
   nachlassaufloesung: { sperrmuell: { alt: "Zimmer vor und nach der Räumung: erst mit Schrank, Bett und Hausrat, danach leer", caption: "Vorher und nachher: Zimmer geräumt" } },
-  gewerbeaufloesung: { entkernung: { alt: "Leere Gewerbehalle mit offener Deckenkonstruktion, Rollgerüst und abgedeckten Restmöbeln", caption: "Gewerbefläche nach der Räumung" } },
-  "messie-wohnung-entruempeln": { sperrmuell: { alt: "Großer Haufen aus Hausrat, Kleidung und Müll in einem Hinterhof", caption: "Hausrat und Müll aus einer Messie-Wohnung" } },
+  gewerbeaufloesung: { entkernung: { alt: "Gewerbehalle vor und nach der Räumung", caption: "Vorher und nachher: Gewerbefläche geräumt" } },
+  "messie-wohnung-entruempeln": { sperrmuell: { alt: "KI-generiertes Bild: Zwei Personen in Schutzanzug und Atemschutz räumen eine vermüllte Wohnung, eine saugt den Boden, die andere füllt einen Müllsack", caption: "KI-generiertes Symbolbild: Räumung mit Schutzausrüstung" } },
   "keller-dachboden-garage-entruempeln": { sperrmuell: { alt: "Dachboden vor und nach der Entrümpelung", caption: "Vorher und nachher: Dachboden entrümpelt" } },
   wanddurchbruch: { entkernung: { alt: "Mitarbeiter bricht eine Kellerwand ab, die Decke ist mit Baustützen abgefangen", caption: "Wanddurchbruch im Keller mit Abstützung" } },
   "demontage-einbauten": { entkernung: { alt: "Bad während der Demontage: Fliesen abgeschlagen, Wanne und Einbauten werden entfernt", caption: "Bad während der Demontage" } },

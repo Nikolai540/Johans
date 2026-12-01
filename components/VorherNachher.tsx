@@ -9,8 +9,11 @@ export function VorherNachher({ r, sizes }: { r: Referenz; sizes: string }) {
   const where = r.ortName ? ` in ${r.ortName}` : "";
   if (!r.vorher) {
     return (
+      // Gleiche Höhe wie die Vorher/Nachher-Zeilen; das Foto wird vollständig gezeigt (nicht beschnitten),
+      // der Rest des Rahmens zeigt dasselbe Foto unscharf und abgedunkelt.
       <figure className="relative aspect-[4/3] overflow-hidden bg-surface-dark-elevated lg:aspect-[8/3]">
-        <Image src={r.bild} alt={`${r.titel}${where}`} fill sizes={sizes} className="object-cover" />
+        <Image src={r.bild} alt="" aria-hidden fill sizes="20vw" className="scale-110 object-cover opacity-50 blur-xl" />
+        <Image src={r.bild} alt={`${r.titel}${where}`} fill sizes={sizes} className="object-contain" />
       </figure>
     );
   }

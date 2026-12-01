@@ -2,13 +2,13 @@ import Image from "next/image";
 
 import { HeroVideo } from "@/components/HeroVideo";
 import { homeCopy } from "@/lib/homes";
+import { photo } from "@/lib/images";
 import { locationById, type LocationId } from "@/lib/site";
 import { startseiteFotos } from "@/lib/startseite-fotos";
 import demontage from "@/public/images/startseite/hero/demontage-stahltank.jpg";
-import wanddurchbruch from "@/public/images/startseite/hero/wanddurchbruch.jpg";
 
 // Überblendung; nur das erste Foto lädt sofort, die anderen danach.
-// Eigene Fotos: zwei aus public/images/startseite/hero/, dazu das Entkernungsfoto aus lib/startseite-fotos.ts.
+// Eigenes Foto aus public/images/startseite/hero/, das Lechwehr und das Entkernungsfoto aus lib/startseite-fotos.ts.
 // position: Bildausschnitt, damit Person und Motiv quer (Desktop) und hochkant (Handy) im Bild bleiben.
 const slides = [
   {
@@ -17,12 +17,8 @@ const slides = [
     caption: "Demontage eines Stahltanks im Keller",
     position: "object-[62%_38%]",
   },
-  {
-    src: wanddurchbruch,
-    alt: "Wanddurchbruch im Wohnhaus: Die Öffnung ist mit Stahlprofilen abgefangen, davor liegen die Ziegel der abgebrochenen Wand",
-    caption: "Wanddurchbruch im Wohnhaus",
-    position: "object-[50%_45%]",
-  },
+  // Lechwehr in Landsberg (Wikimedia, Bildnachweis im Footer)
+  { ...photo("startseite", "landsbergLechwehr"), position: "object-[50%_50%]" },
   { ...startseiteFotos.entkernung, position: "object-[50%_40%]" },
 ];
 

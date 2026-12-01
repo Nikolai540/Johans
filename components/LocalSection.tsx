@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { keepRatio } from "@/lib/images";
 import type { Placeholder } from "@/lib/placeholders";
 import { regionById, type RegionId } from "@/lib/regions";
 
@@ -68,7 +69,7 @@ export function LocalSection({
           </h2>
           {photo && (
             <figure data-reveal style={{ ["--i" as string]: 1 }} className="mt-xl">
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface-card">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface-card" style={keepRatio(photo.src)}>
                 <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" className="object-cover" />
               </div>
               <figcaption className="mt-xs text-body-sm text-body">{photo.caption}</figcaption>
