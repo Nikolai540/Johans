@@ -119,7 +119,12 @@ export default function UeberUns() {
               </div>
             </div>
             <figure className="lg:col-span-5 lg:col-start-8 lg:self-center">
-              <div data-reveal className="relative aspect-[4/3] overflow-hidden bg-surface-card">
+              {/* Rahmen im Seitenverhältnis des Fotos, damit nichts abgeschnitten wird (Teamfoto ist hochkant) */}
+              <div
+                data-reveal
+                className="relative overflow-hidden bg-surface-card"
+                style={{ aspectRatio: `${baustelle.src.width} / ${baustelle.src.height}` }}
+              >
                 <Image src={baustelle.src} alt={baustelle.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
               <figcaption className="mt-xs text-body-sm text-body">{baustelle.caption}</figcaption>
