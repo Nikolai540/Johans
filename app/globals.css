@@ -530,6 +530,40 @@ html:has(dialog[open]) { overflow: hidden; }
   }
 }
 
+/* Instagram-Logo als plastische App-Kachel: leicht gekippt, Glanz oben, Kante unten, Schatten auf der Wand.
+   Beim Überfahren richtet sie sich auf und hebt sich etwas an. */
+.ig-tile {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  transform: perspective(300px) rotateX(10deg) rotateY(-14deg);
+  box-shadow:
+    0 2px 0 rgb(80 10 60 / 0.9),        /* Kachelkante */
+    0 4px 0 rgb(40 5 30 / 0.7),
+    0 14px 18px -6px rgb(0 0 0 / 0.75),  /* Schatten auf der Wand */
+    0 26px 30px -14px rgb(0 0 0 / 0.5);
+  transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
+}
+.ig-tile > svg { border-radius: 14px; }
+.ig-tile::after { /* Glanz von oben und leichte Wölbung */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.08) 42%, transparent 55%, rgb(0 0 0 / 0.14));
+  box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.55), inset 0 -2px 4px rgb(0 0 0 / 0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ig-link:hover .ig-tile {
+    transform: perspective(300px) rotateX(0deg) rotateY(0deg) translateY(-3px);
+    box-shadow: 0 2px 0 rgb(80 10 60 / 0.9), 0 4px 0 rgb(40 5 30 / 0.7), 0 20px 22px -6px rgb(0 0 0 / 0.75), 0 34px 36px -14px rgb(0 0 0 / 0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ig-tile { transition: none; } }
+
 /* Aktiver Menüpunkt: weiß, mit kräftigem orangen Balken darunter */
 .nav-active { position: relative; color: var(--color-on-dark); font-weight: 700; }
 .nav-active::after {

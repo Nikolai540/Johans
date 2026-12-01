@@ -141,12 +141,30 @@ export function ClockIcon({ className }: IconProps) {
   );
 }
 
+/** Originales Instagram-Logo: Kachel mit Farbverlauf, weißes Kamera-Symbol */
 export function InstagramIcon({ className }: IconProps) {
   return (
-    <svg {...base} strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
+    <svg viewBox="0 0 24 24" aria-hidden focusable={false} className={className}>
+      <defs>
+        <radialGradient id="ig-a" cx="0.3" cy="1.07" r="1.3">
+          <stop offset="0" stopColor="#fd5" />
+          <stop offset="0.1" stopColor="#fd5" />
+          <stop offset="0.5" stopColor="#ff543e" />
+          <stop offset="1" stopColor="#c837ab" />
+        </radialGradient>
+        <radialGradient id="ig-b" cx="-0.17" cy="0.07" r="1.15">
+          <stop offset="0" stopColor="#3771c8" />
+          <stop offset="0.13" stopColor="#3771c8" />
+          <stop offset="1" stopColor="#6600ff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="24" height="24" rx="6" fill="url(#ig-a)" />
+      <rect width="24" height="24" rx="6" fill="url(#ig-b)" />
+      <g fill="none" stroke="#fff" strokeWidth="1.9">
+        <rect x="5" y="5" width="14" height="14" rx="4.2" />
+        <circle cx="12" cy="12" r="3.4" />
+      </g>
+      <circle cx="16.3" cy="7.7" r="1.05" fill="#fff" />
     </svg>
   );
 }

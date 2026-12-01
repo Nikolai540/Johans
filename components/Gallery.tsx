@@ -27,9 +27,12 @@ export function Gallery({ items, instagram = false }: { items: GalleryItem[]; in
       {instagram && (
         <div data-reveal className="page-x mx-auto mt-xxl flex max-w-page flex-col items-center gap-md text-center sm:flex-row sm:justify-center sm:gap-lg">
           <p className="text-title-md text-on-dark">Sie wollen mehr Einblicke in unsere Baustellen? Dann folgen Sie uns auf Instagram.</p>
-          <a href={site.instagram} target="_blank" rel="noopener" className="btn btn-secondary shrink-0">
-            <InstagramIcon className="size-5" />
-            @jl_bauprojekte
+          {/* Logo als plastische App-Kachel, ohne Button-Fläche */}
+          <a href={site.instagram} target="_blank" rel="noopener" className="ig-link group inline-flex min-h-11 shrink-0 items-center gap-sm text-title-md text-on-dark">
+            <span className="ig-tile">
+              <InstagramIcon className="size-full" />
+            </span>
+            <span className="link group-hover:decoration-current">@jl_bauprojekte</span>
           </a>
         </div>
       )}
