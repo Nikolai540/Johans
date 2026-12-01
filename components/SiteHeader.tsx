@@ -90,10 +90,10 @@ export function SiteHeader() {
   ) : (
     "Leistungen"
   );
-  const isActive = (href: string) => (href.startsWith("/#") ? active === href : pathname === href);
+  const isActive = (href: string) => (href.startsWith("/#") ? active === href : pathname.startsWith(href));
 
   return (
-    <header ref={headerRef} className="on-dark sticky top-0 z-50 h-nav border-b border-surface-dark-elevated bg-putz text-on-dark">
+    <header ref={headerRef} className="on-dark sticky top-0 z-50 h-nav border-b border-[#0b0a09] bg-putz shadow-[0_4px_10px_rgb(0_0_0/0.55)] text-on-dark">
       <div className="page-x flex h-full items-center justify-between gap-lg">
         <a href="/" className="flex min-h-11 shrink-0 items-center text-title-md" aria-label={`${site.name} – Startseite`}>
           <Logo className="h-10 w-auto" />
@@ -105,7 +105,7 @@ export function SiteHeader() {
               <details ref={servicesRef} className="group relative">
                 <summary
                   className={`link inline-flex min-h-11 cursor-pointer items-center gap-xxs text-nav-link ${
-                    activeService ? "font-bold text-on-dark link-underlined" : "text-on-dark-soft"
+                    activeService ? "nav-active" : "text-on-dark-soft hover:text-on-dark"
                   }`}
                 >
                   {servicesLabel}
@@ -134,7 +134,7 @@ export function SiteHeader() {
                   href={to(l.href)}
                   aria-current={isActive(l.href) ? (l.href.startsWith("/#") ? "location" : "page") : undefined}
                   className={`link inline-flex min-h-11 items-center text-nav-link ${
-                    isActive(l.href) ? "font-bold text-on-dark link-underlined" : "text-on-dark-soft"
+                    isActive(l.href) ? "nav-active" : "text-on-dark-soft hover:text-on-dark"
                   }`}
                 >
                   {l.label}
@@ -173,6 +173,19 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
+      {/* Spots: links, Mitte, rechts – nur auf den Referenzseiten */}
+      {pathname.startsWith("/referenzen/") && (
+        <div aria-hidden className="spots pointer-events-none absolute inset-x-0 top-0 h-full overflow-x-clip" style={{ opacity: open ? 0 : 1 }}>
+          {["15%", "50%", "85%"].map((left) => (
+            <span key={left} className="spot" style={{ left }}>
+              <span className="spot-cone">
+                <span />
+              </span>
+            </span>
+          ))}
+        </div>
+      )}
 
       <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-nav bottom-0 overflow-y-auto bg-putz xl:hidden">
         <nav aria-label="Mobile Navigation" className="page-x flex min-h-full flex-col pb-xl pt-lg">

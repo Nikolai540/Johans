@@ -7,3 +7,6 @@ next-env.d.ts
 .env
 .taste-skill/inspect/
 .DS_Store
+
+# Eingangsordner für neue Fotos (nur lokal, Fotos können Kundendaten und GPS enthalten)
+/bilder-eingang/

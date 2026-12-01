@@ -1,22 +1,17 @@
 import Image from "next/image";
 
 import { ArrowIcon } from "@/components/Icons";
-import { photo, type PhotoKey } from "@/lib/images";
 import { homeCopy } from "@/lib/homes";
+import { startseiteFotos } from "@/lib/startseite-fotos";
 import { aboutPage, type LocationId } from "@/lib/site";
 
-const passing: { key: PhotoKey; ratio: string; frame: string }[] = [
-  { key: "landsbergLuftbild", ratio: "aspect-[4/5]", frame: "w-[64%] lg:w-[62%]" },
-  { key: "uttingAmmersee", ratio: "aspect-[16/10]", frame: "ml-auto w-[78%] lg:w-full" },
-  { key: "buchloeLuftbild", ratio: "aspect-square", frame: "w-[52%] lg:ml-[18%] lg:w-[46%]" },
-];
-
 export function About({ location }: { location: LocationId }) {
+  const p = startseiteFotos.ansprechpartner;
   return (
-    <section id="ueber-uns" aria-labelledby="ueber-uns-title" className="bg-canvas py-section lg:py-0">
-      <div className="page-x mx-auto grid max-w-page gap-xxl lg:grid-cols-12 lg:gap-lg">
+    <section id="ueber-uns" aria-labelledby="ueber-uns-title" className="bg-canvas py-section">
+      <div className="page-x mx-auto grid max-w-page gap-xxl lg:grid-cols-12 lg:items-center lg:gap-lg">
         <div className="lg:col-span-6 lg:col-start-1">
-          <div className="lg:sticky lg:top-[calc(var(--spacing-nav)+var(--spacing-section))] lg:py-section">
+          <div>
             <h2 id="ueber-uns-title" data-reveal className="text-display-md lg:text-display-lg">
               Ein Ansprechpartner statt vieler Firmen
             </h2>
@@ -39,19 +34,12 @@ export function About({ location }: { location: LocationId }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-xxl lg:col-span-5 lg:col-start-8 lg:gap-[30svh] lg:py-[18svh]">
-          {passing.map(({ key, ratio, frame }) => {
-            const p = photo("startseite", key);
-            return (
-              <figure key={key} className={frame}>
-                <div className={`relative overflow-hidden bg-surface-card ${ratio}`}>
-                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 40vw, 80vw" placeholder="blur" className="object-cover" />
-                </div>
-                <figcaption className="mt-xs text-body-sm text-body">{p.caption}</figcaption>
-              </figure>
-            );
-          })}
-        </div>
+        <figure data-reveal style={{ ["--i" as string]: 1 }} className="lg:col-span-5 lg:col-start-8">
+          <div className="relative aspect-[4/5] overflow-hidden bg-surface-card">
+            <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" className="object-cover" />
+          </div>
+          <figcaption className="mt-xs text-body-sm text-body">{p.caption}</figcaption>
+        </figure>
       </div>
     </section>
   );

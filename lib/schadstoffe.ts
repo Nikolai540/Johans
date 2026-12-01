@@ -146,6 +146,13 @@ export const schadstoffe = {
     text: "Sind die Schadstoffe raus, verlegen wir auf Wunsch gleich den neuen Laminat- oder Vinylboden, renovieren die Räume oder übernehmen den Umzug. Sie warten nicht auf die nächste Firma.",
   },
 
+  local: {
+    h2: "Asbestsanierung in Landsberg am Lech und Umgebung",
+    paragraphs: [
+      "Von Landsberg am Lech und Vilgertshofen aus bauen wir Asbest, alte Mineralwolle und PAK-haltige Kleber aus. Wir fahren nach Kaufering, Buchloe, in die Ammersee-Region, nach Mindelheim, Augsburg, Schongau und ins Allgäu.",
+      "Floor-Flex-Platten im Reihenhaus in Kaufering, Eternitplatten an der Garage in Buchloe oder alte Dämmung im Dachboden am Ammersee: Wir prüfen den Verdacht, zeigen die Arbeiten bei der Behörde an und entsorgen mit Nachweis. Ihr Ort fehlt? Rufen Sie einfach an.",
+    ],
+  },
   faqs: [
     {
       q: "Wie kann ich Asbest erkennen?",

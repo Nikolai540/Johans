@@ -1,13 +1,14 @@
 import Image from "next/image";
 
-import { photo } from "@/lib/images";
+import { HeroVideo } from "@/components/HeroVideo";
 import { homeCopy } from "@/lib/homes";
 import { locationById, type LocationId } from "@/lib/site";
+import { startseiteFotos } from "@/lib/startseite-fotos";
 import demontage from "@/public/images/startseite/hero/demontage-stahltank.jpg";
 import wanddurchbruch from "@/public/images/startseite/hero/wanddurchbruch.jpg";
 
 // Überblendung; nur das erste Foto lädt sofort, die anderen danach.
-// Eigene Fotos aus public/images/startseite/hero/ in alphabetischer Reihenfolge, danach das Symbolbild.
+// Eigene Fotos: zwei aus public/images/startseite/hero/, dazu das Entkernungsfoto aus lib/startseite-fotos.ts.
 // position: Bildausschnitt, damit Person und Motiv quer (Desktop) und hochkant (Handy) im Bild bleiben.
 const slides = [
   {
@@ -22,7 +23,7 @@ const slides = [
     caption: "Wanddurchbruch im Wohnhaus",
     position: "object-[50%_45%]",
   },
-  { ...photo("startseite", "entkernung"), position: "object-[50%_35%]" },
+  { ...startseiteFotos.entkernung, position: "object-[50%_40%]" },
 ];
 
 export function Hero({ location }: { location: LocationId }) {
@@ -46,9 +47,11 @@ export function Hero({ location }: { location: LocationId }) {
           />
         </div>
       ))}
+      {/* Auf hochkant gehaltenen Bildschirmen läuft stattdessen ein kurzes Video ohne Ton (liegt über den Fotos) */}
+      <HeroVideo src="/videos/startseite-hero.mp4" poster="/images/startseite/hero/video-standbild.jpg" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-surface-dark/85 via-surface-dark/50 to-surface-dark/25" />
       {/* Bildtexte über der Abdunklung, mit den Fotos synchron */}
-      <ul aria-hidden className="absolute right-md bottom-xs hidden text-body-sm text-on-dark-soft md:block lg:right-xl">
+      <ul aria-hidden className="absolute right-md bottom-xs hidden text-body-sm text-on-dark-soft md:block md:portrait:hidden lg:right-xl">
         {slides.map((p, i) => (
           <li key={p.caption} className="hero-slide absolute right-0 bottom-0 whitespace-nowrap" style={{ ["--i" as string]: i }}>
             {p.caption}

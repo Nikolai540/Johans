@@ -29,6 +29,8 @@ export type SubPage = {
   occasions: { h2: string; items: { h3: string; text: string }[] };
   checklist: { h2: string; intro: string; items: string[] };
   steps: { h2: string; items: { title: string; text: string }[] };
+  /** Für wen wir arbeiten: Kundengruppen mit ihren Anforderungen, nach dem Ablauf */
+  audiences?: { h2: string; intro: string; items: { h3: string; text: string; link?: { href: string; label: string } }[] };
   benefits: { h2: string; items: { title: string; text: string }[] };
   local: { h2: string; paragraphs: string[] };
   faqs: { q: string; a: string }[];
@@ -135,6 +137,24 @@ export const entkernung: SubPage = {
       { title: "Besichtigung vor Ort", text: "Wir sehen uns Umfang, Materialien und Zugang an und klären, was entsorgt werden muss." },
       { title: "Angebot mit Festpreis", text: "Sie bekommen ein schriftliches Angebot mit festem Preis und Termin. Nachforderungen gibt es nicht." },
       { title: "Ausführung und Übergabe", text: "Wir entkernen, trennen und entsorgen fachgerecht und übergeben die Räume besenrein." },
+    ],
+  },
+  audiences: {
+    h2: "Entkernung für Privatpersonen, Unternehmen und Kommunen",
+    intro: "Ob Einfamilienhaus, Ladenfläche oder öffentliches Gebäude: Wir entkernen für private Eigentümer genauso wie für Firmen und die öffentliche Hand.",
+    items: [
+      {
+        h3: "Privatpersonen und Eigentümer",
+        text: "Altbau gekauft oder geerbt, Kernsanierung geplant: Wir bauen zurück, was raus muss, und übergeben den Rohbau besenrein an Ihre Handwerker.",
+      },
+      {
+        h3: "Unternehmen und Gewerbe",
+        text: "Büro, Laden oder Halle vor dem Umbau oder der Neuvermietung: Wir entfernen Einbauten, Trockenbau und Böden und stimmen die Arbeiten mit dem laufenden Betrieb ab.",
+      },
+      {
+        h3: "Städte, Gemeinden, Stadtbauämter und Landratsämter",
+        text: "Entkernung und Rückbau kommunaler Gebäude, zum Beispiel vor einer Sanierung oder Umnutzung. Sie bekommen ein schriftliches Angebot und die Entsorgungsnachweise für Ihre Unterlagen.",
+      },
     ],
   },
   benefits: {
@@ -274,6 +294,43 @@ export const entruempelung: SubPage = {
       { title: "Räumung und Abtransport", text: "Wir räumen zügig und sorgen für Container und Abtransport." },
       { title: "Sortierung und Entsorgung", text: "Holz, Metall, Elektrogeräte und Restmüll werden getrennt und fachgerecht entsorgt." },
       { title: "Besenreine Übergabe", text: "Sie erhalten die geräumten Räume besenrein zurück." },
+    ],
+  },
+  audiences: {
+    h2: "Entrümpelung für Privatpersonen, Unternehmen und Einrichtungen",
+    intro: "Viele Aufträge kommen nicht von Eigentümern selbst, sondern von Menschen, die für andere handeln. Wir kennen die Abläufe und liefern die Unterlagen, die Sie brauchen.",
+    items: [
+      {
+        h3: "Privatpersonen und Familien",
+        text: "Elternhaus nach einem Trauerfall, Wohnung vor dem Umzug ins Pflegeheim oder einfach zu viel im Keller: Wir räumen, entsorgen und übergeben besenrein.",
+        link: { href: "/wohnungsaufloesung/", label: "Wohnungsauflösung" },
+      },
+      {
+        h3: "Unternehmen",
+        text: "Büros, Lager und Ladenflächen räumen wir bei Umzug, Geschäftsaufgabe oder vor der Neuvermietung und übergeben sie besenrein.",
+        link: { href: "/gewerbeaufloesung/", label: "Gewerbeauflösung" },
+      },
+      {
+        h3: "Gesetzliche Berufsbetreuer und Betreuungsbüros",
+        text: "Entrümpelung und Umzug für Ihre Betreuten. Wertgegenstände und Unterlagen legen wir nach Absprache beiseite, auf Wunsch mit Fotodokumentation. Die Rechnung stellen wir so aus, wie Sie sie für die Abrechnung brauchen.",
+      },
+      {
+        h3: "Rechtsanwaltskanzleien, Testamentsvollstrecker und Nachlasspfleger",
+        text: "Wir räumen Nachlasswohnungen vollständig und übergeben sie besenrein an Vermieter oder Käufer. Dokumente und Wertsachen, die wir finden, sammeln wir und geben sie Ihnen.",
+        link: { href: "/nachlassaufloesung/", label: "Nachlassauflösung" },
+      },
+      {
+        h3: "Sozialhilfeträger und soziale Leistungsträger",
+        text: "Entrümpelung und Umzug, wenn Sie die Kosten übernehmen. Vorab bekommen Sie einen schriftlichen Kostenvoranschlag für die Kostenübernahme.",
+      },
+      {
+        h3: "Wohlfahrtsverbände und gemeinnützige Träger",
+        text: "Wir räumen Wohnungen von Klientinnen und Klienten sowie Lagerräume. Diskret und zum Festpreis, damit Ihre Planung steht.",
+      },
+      {
+        h3: "Pflegeheime und soziale Einrichtungen",
+        text: "Entrümpelung und Umzug beim Einzug ins Heim, bei Auszug oder nach einem Todesfall. Wir räumen Zimmer und Wohnungen und nehmen Rücksicht auf Bewohner und Betrieb.",
+      },
     ],
   },
   benefits: {

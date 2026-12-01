@@ -1,0 +1,88 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+
+import type { Placeholder } from "@/lib/placeholders";
+import { regionById, type RegionId } from "@/lib/regions";
+
+// "Leistung in Landsberg und Umgebung": Ortsbezug für die Suche plus interne Links.
+// Ortsnamen im Text verlinken auf ihre Einsatzgebiet-Seite, jeder Ort nur beim ersten Vorkommen.
+const towns: [string, RegionId][] = [
+  ["Landsberg am Lech", "landsberg"],
+  ["Ammersee-Region", "ammersee"],
+  ["Ammersee", "ammersee"],
+  ["Buchloe", "buchloe"],
+  ["Augsburg", "augsburg"],
+  ["Schongau", "schongau"],
+  ["Allgäu", "allgaeu"],
+];
+const pattern = new RegExp(`(${towns.map(([t]) => t).join("|")})`, "g");
+
+function linkTowns(paragraphs: string[]) {
+  const used = new Set<RegionId>();
+  return paragraphs.map((p) =>
+    p.split(pattern).map((part, i): ReactNode => {
+      const id = towns.find(([t]) => t === part)?.[1];
+      if (!id || used.has(id)) return part;
+      used.add(id);
+      return (
+        <a key={i} href={regionById(id).href} className="link link-underlined text-ink">
+          {part}
+        </a>
+      );
+    }),
+  );
+}
+
+type Link = { href: string; label: string };
+
+const list = (links: Link[]) =>
+  links.map((l, i) => (
+    <span key={l.href}>
+      <a href={l.href} className="link link-underlined font-bold text-ink">
+        {l.label}
+      </a>
+      {i < links.length - 2 ? ", " : i === links.length - 2 ? " und " : "."}
+    </span>
+  ));
+
+export function LocalSection({
+  h2,
+  paragraphs,
+  related,
+  others,
+  photo,
+}: {
+  h2: string;
+  paragraphs: string[];
+  related?: Link[];
+  others: Link[];
+  /** zweites Foto der Seite, links unter der Überschrift */
+  photo?: Placeholder;
+}) {
+  return (
+    <section aria-labelledby="lokal-titel" className="bg-surface-soft py-section">
+      <div className="page-x mx-auto grid max-w-page gap-xl lg:grid-cols-12 lg:gap-lg">
+        <div className="lg:col-span-5">
+          <h2 id="lokal-titel" data-reveal className="text-display-md">
+            {h2}
+          </h2>
+          {photo && (
+            <figure data-reveal style={{ ["--i" as string]: 1 }} className="mt-xl">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface-card">
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" className="object-cover" />
+              </div>
+              <figcaption className="mt-xs text-body-sm text-body">{photo.caption}</figcaption>
+            </figure>
+          )}
+        </div>
+        <div data-reveal style={{ ["--i" as string]: 1 }} className="space-y-md text-body-md lg:col-span-6 lg:col-start-7">
+          {linkTowns(paragraphs).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+          {related && <p>Speziell für Sie: {list(related)}</p>}
+          <p>Ebenfalls im Angebot: {list(others)}</p>
+        </div>
+      </div>
+    </section>
+  );
+}

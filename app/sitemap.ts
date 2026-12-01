@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { leistungen } from "@/lib/referenzen";
 import { regionById, regionPages } from "@/lib/regions";
 import { aboutPage, pages, pricesPage, site } from "@/lib/site";
 import {
@@ -32,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...["", ...leistungen.map((l) => `${l.slug}/`)].map((s) => ({
+      url: `${site.url}/referenzen/${s}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...regionPages.map((p) => ({
       url: `${site.url}${regionById(p.region).href}`,

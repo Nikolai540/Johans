@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowIcon, PhoneIcon } from "@/components/Icons";
 import { ServiceIndex } from "@/components/ServiceIndex";
 import { serviceCategories, services } from "@/lib/content";
-import { photo as pagePhoto } from "@/lib/images";
+import { startseiteFotos } from "@/lib/startseite-fotos";
 import { site } from "@/lib/site";
 
 export function Services() {
@@ -30,7 +30,7 @@ export function Services() {
 
         <div className="flex flex-col gap-section lg:col-span-8 lg:col-start-5">
           {serviceCategories.map((cat) => {
-            const photo = pagePhoto("startseite", cat.photo);
+            const photo = startseiteFotos[cat.photo];
             return (
               <article key={cat.id} aria-labelledby={`leistung-${cat.id}`} className="card grid lg:grid-cols-8">
                 <div className="flex flex-col p-lg sm:p-xl lg:col-span-5">

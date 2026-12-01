@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 
 import { Contact } from "@/components/Contact";
+import { FaqList } from "@/components/FaqList";
 import { Gallery } from "@/components/Gallery";
-import { ChevronIcon, PhoneIcon } from "@/components/Icons";
+import { PhoneIcon } from "@/components/Icons";
 import { areaServed, businessId, faqGraph, JsonLd } from "@/components/JsonLd";
+import { LocalSection } from "@/components/LocalSection";
 import { MobileActions } from "@/components/MobileActions";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Steps } from "@/components/Steps";
 import { galleries } from "@/lib/gallery";
 import { placeholders } from "@/lib/placeholders";
 import { schadstoffe as page } from "@/lib/schadstoffe";
 import { pages, site } from "@/lib/site";
+import { zweitbilder } from "@/lib/zweitbilder";
 
 const path = pages.schadstoffe.href;
 
@@ -180,17 +184,7 @@ export default function Schadstoffe() {
                 {page.process.intro}
               </p>
             </div>
-            <ol className="mt-xxl grid gap-lg sm:grid-cols-2 lg:grid-cols-3 min-[80rem]:grid-cols-5">
-              {page.process.steps.map((s, i) => (
-                <li key={s.title} data-reveal style={{ ["--i" as string]: i }} className="card card-dark p-lg">
-                  <span aria-hidden className="text-display-sm text-primary tabular">
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-xs text-title-lg text-on-dark">{s.title}</h3>
-                  <p className="mt-xs text-body-md text-on-dark">{s.text}</p>
-                </li>
-              ))}
-            </ol>
+            <Steps items={page.process.steps} cols="sm:grid-cols-2 lg:grid-cols-3 min-[80rem]:grid-cols-5" />
             <p data-reveal className="mt-xl max-w-[70ch] border-t border-surface-dark-elevated pt-lg text-body-md text-on-dark-soft">
               {page.process.note}
             </p>
@@ -205,26 +199,21 @@ export default function Schadstoffe() {
             </h2>
             <div data-reveal style={{ ["--i" as string]: 1 }} className="lg:col-span-6 lg:col-start-7">
               <p className="text-body-md">{page.after.text}</p>
-              <p className="mt-md text-body-md">
-                Mehr dazu:{" "}
-                <a href={pages.entkernung.href} className="link link-underlined font-bold text-ink">
-                  {pages.entkernung.full}
-                </a>
-                ,{" "}
-                <a href={pages.entruempelung.href} className="link link-underlined font-bold text-ink">
-                  {pages.entruempelung.full}
-                </a>{" "}
-                und{" "}
-                <a href={pages.renovierung.href} className="link link-underlined font-bold text-ink">
-                  Renovierung, Böden & Umzug
-                </a>
-                .
-              </p>
             </div>
           </div>
         </section>
 
         <Gallery items={galleries.schadstoffe} />
+
+        {/* Lokal */}
+        <LocalSection
+          h2={page.local.h2}
+          paragraphs={page.local.paragraphs}
+          others={Object.values(pages)
+            .filter((p) => p.href !== pages.schadstoffe.href)
+            .map((p) => ({ href: p.href, label: p.full }))}
+          photo={zweitbilder.schadstoffe}
+        />
 
         {/* FAQ */}
         <section aria-labelledby="faq-titel" className="bg-canvas py-section">
@@ -232,16 +221,8 @@ export default function Schadstoffe() {
             <h2 id="faq-titel" data-reveal className="text-display-md lg:col-span-4 xl:text-display-lg">
               Häufige Fragen zu Schadstoffen
             </h2>
-            <div className="flex flex-col gap-lg lg:col-span-7 lg:col-start-6">
-              {page.faqs.map((f, i) => (
-                <details key={f.q} data-reveal style={{ ["--i" as string]: i % 3 }} className="card group px-lg py-xs">
-                  <summary className="flex min-h-11 cursor-pointer items-start justify-between gap-md py-xs text-ink">
-                    <h3 className="text-title-md">{f.q}</h3>
-                    <ChevronIcon className="mt-xxs size-5 shrink-0 transition-transform duration-[180ms] group-open:rotate-180" />
-                  </summary>
-                  <p className="max-w-[64ch] pt-xs pb-md text-body-md">{f.a}</p>
-                </details>
-              ))}
+            <div className="lg:col-span-7 lg:col-start-6">
+              <FaqList items={page.faqs} name="faq" />
             </div>
           </div>
         </section>

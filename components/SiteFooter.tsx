@@ -8,13 +8,17 @@ import solaris from "@/public/images/partner/solaris.png";
 import { photos } from "@/lib/images";
 import { nav, serviceNav, site } from "@/lib/site";
 
-/** home: Startseite, auf der der Footer steht – Sprungmarken wie "/#faq" bleiben dann auf dieser Seite */
-export function SiteFooter({ home = "/" }: { home?: string }) {
-  const credits = Object.values(photos).map((p) => p.credit);
+/** home: Startseite, auf der der Footer steht – Sprungmarken wie "/#faq" bleiben dann auf dieser Seite.
+ *  bare: ohne den dunklen Block mit Gruß, Adresse und Partnern (Referenzseiten) */
+export function SiteFooter({ home = "/", bare = false }: { home?: string; bare?: boolean }) {
+  // Nur Fotos, die noch wirklich von Wikimedia stammen und genutzt werden: Bayertor (FAQ der Startseite)
+  // und Lechwehr (Vorschaubild beim Teilen). Alle übrigen Bilddateien sind inzwischen eigene Fotos.
+  const credits = [photos.landsbergBayertor, photos.landsbergLechwehr].map((p) => p.credit);
 
   return (
     <footer className="bg-surface-soft pt-section pb-[calc(var(--spacing-xxl)+88px)] lg:pb-xxl">
       <div className="page-x mx-auto max-w-page">
+        {!bare && (
         <div className="on-dark bg-putz relative grid gap-xxl p-lg text-on-dark sm:p-xxl lg:grid-cols-2">
           <div>
             <Logo alt={site.name} className="mb-xl h-auto w-64 max-w-full" />
@@ -67,8 +71,9 @@ export function SiteFooter({ home = "/" }: { home?: string }) {
             </ul>
           </div>
         </div>
+        )}
 
-        <div className="mt-xxl grid gap-xl lg:grid-cols-12">
+        <div className={`grid gap-xl lg:grid-cols-12 ${bare ? "" : "mt-xxl"}`}>
           <nav aria-label="Fußnavigation" className="lg:col-span-4">
             <ul className="grid grid-cols-2 gap-x-lg text-body-md text-ink">
               {[...serviceNav, ...nav].map((l) => (

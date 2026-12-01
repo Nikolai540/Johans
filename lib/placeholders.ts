@@ -6,23 +6,22 @@ import schadstoffe from "@/public/images/schadstoffe/schadstoffe.jpg";
 
 export type Placeholder = { src: StaticImageData; alt: string; caption: string };
 
-// PLATZHALTER: Einfarbige Testbilder für die Seiten Schadstoffe und Über uns.
-// Eigene Fotos unter gleichem Namen in public/images/schadstoffe/ bzw. ueber-uns/ ablegen (oder Import ändern)
-// und Bildtext ohne "Platzhalter:" eintragen.
+// Eigene Fotos für Schadstoffe und Über uns. Foto tauschen: Datei unter gleichem Namen in
+// public/images/schadstoffe/ bzw. ueber-uns/ ersetzen und alt (was zu sehen ist) und caption anpassen.
 export const placeholders = {
   schadstoffe: {
     src: schadstoffe,
-    alt: "Arbeiter in Schutzanzug und Atemschutz beim Ausbau alter Bodenplatten",
-    caption: "Platzhalter: Schutzausrüstung bei der Schadstoffsanierung",
+    alt: "Altes Dach aus Faserzement-Wellplatten mit Moos und Laub",
+    caption: "Faserzement-Wellplatten: Bis 1993 enthielten sie oft Asbest",
   },
   johann: {
     src: johann,
-    alt: "Johann Schmidt, Inhaber von J&L Bauprojekte, auf einer Baustelle",
-    caption: "Platzhalter: Porträt Johann Schmidt",
+    alt: "Johann Schmidt, Inhaber von J&L Bauprojekte, im Firmen-T-Shirt bei einer Haushaltsauflösung",
+    caption: "Johann Schmidt, Inhaber",
   },
   baustelle: {
     src: baustelle,
-    alt: "Besenrein übergebener Raum nach der Entkernung",
-    caption: "Platzhalter: saubere Übergabe nach der Entkernung",
+    alt: "Zwei Mitarbeiter von J&L Bauprojekte lehnen an einem Container, dahinter das Firmenschild am Gerüst",
+    caption: "Das Team von J&L Bauprojekte",
   },
 } satisfies Record<string, Placeholder>;

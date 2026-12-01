@@ -1,4 +1,4 @@
-import type { PhotoKey } from "./images";
+import type { StartseiteFoto } from "./startseite-fotos";
 import { regions } from "./regions";
 import { pages } from "./site";
 import { containerdienst } from "./spezialseiten";
@@ -111,7 +111,7 @@ export const serviceCategories: {
   text: string;
   /** Leistungen aus `services` oder eigene Stichpunkte */
   items: (ServiceId | { name: string; short: string })[];
-  photo: PhotoKey;
+  photo: StartseiteFoto;
   page: { href: string; cta: string };
 }[] = [
   {
@@ -127,7 +127,7 @@ export const serviceCategories: {
     name: "Entrümpelung & Haushaltsauflösung",
     text: "Keller, Dachboden, Garage oder die ganze Wohnung: Wir räumen, trennen und entsorgen. Haushaltsauflösungen nach einem Erbfall, beim Umzug ins Pflegeheim oder vor dem Verkauf erledigen wir diskret und pünktlich. Sie bekommen die Räume besenrein zurück.",
     items: ["entruempelung", "haushaltsaufloesung"],
-    photo: "sperrmuell",
+    photo: "entruempelung",
     page: { href: pages.entruempelung.href, cta: "Alles zu Entrümpelung & Haushaltsauflösung" },
   },
   {
@@ -135,7 +135,7 @@ export const serviceCategories: {
     name: "Renovierung",
     text: "Trockenbau, neue Böden und auf Wunsch der Umzug: So werden Wohnungen und Häuser wieder bezugsfertig, ob vor dem Einzug, nach dem Mieterwechsel oder vor dem Verkauf.",
     items: ["trockenbau", "bodenverlegung", "umzug"],
-    photo: "trockenbau",
+    photo: "renovierung",
     page: { href: pages.renovierung.href, cta: "Alles zur Renovierung" },
   },
   {
@@ -147,7 +147,7 @@ export const serviceCategories: {
       { name: "Alte Mineralwolle (KMF)", short: "Dämmung aus der Zeit vor 1996" },
       { name: "Entsorgung", short: "Fachgerecht und mit Nachweis" },
     ],
-    photo: "sanierungFachwerk",
+    photo: "schadstoffe",
     page: { href: pages.schadstoffe.href, cta: "Alles zur Schadstoffsanierung" },
   },
   {
@@ -159,7 +159,7 @@ export const serviceCategories: {
       { name: "Sperrmüll", short: "Aus Entrümpelung und Haushaltsauflösung" },
       { name: "Mischabfall", short: "Gemischte Bau- und Gewerbeabfälle" },
     ],
-    photo: "abbruch",
+    photo: "container",
     page: { href: containerdienst.path, cta: "Alles zu Container & Entsorgung" },
   },
 ];

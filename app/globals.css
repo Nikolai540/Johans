@@ -331,3 +331,155 @@
 
 /* Offene Großansicht der Galerie: Seite dahinter scrollt nicht mit */
 html:has(dialog[open]) { overflow: hidden; }
+
+
+/* ------------------------------------------------------------------
+   Goldener Bilderrahmen (Referenzen), Aufbau in components/GoldFrame.tsx.
+   Vier Leisten mit Gehrung in den Ecken. Jede Leiste trägt dasselbe Profil im Querschnitt
+   (von außen nach innen: dunkle Kante, runder Wulst, Rille, Hohlkehle, Perlkante, Falz).
+   Licht kommt von oben: obere Leiste hell, Seiten mittel, untere im Schatten.
+   ------------------------------------------------------------------ */
+.gold-frame {
+  --fw: 30px; /* Leistenbreite */
+  --profile:
+    #1e1406 0%, #4a3412 5%,
+    #7a5726 8%, #c9a160 13%, #efd8a6 17%, #b58b4c 22%, #634419 28%,
+    #2a1c08 31%, #4b3514 34%,
+    #6e4f22 37%, #a57d42 46%, #cfab6c 54%, #94703a 62%, #5e421a 70%,
+    #8f6a33 73%, #e2c792 77%, #87642e 81%,
+    #2a1c08 84%, #4f3916 88%, #1a1105 100%;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+  padding: var(--fw);
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.65)) drop-shadow(0 3px 3px rgb(0 0 0 / 0.6));
+}
+@media (width < 40rem) { .gold-frame { --fw: 20px; } }
+
+.gf-side {
+  position: absolute;
+  /* Ebenen von oben: Körnung, Ecken-Schatten, Glanz/Schatten entlang der Leiste, Patina in den Rillen, Profil */
+  background:
+    var(--grain),
+    linear-gradient(var(--along), rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 7%, rgb(0 0 0 / 0) 93%, rgb(0 0 0 / 0.55)),
+    var(--sheen),
+    linear-gradient(var(--across), rgb(0 0 0 / 0.35) 0 4%, transparent 4% 29%, rgb(30 18 0 / 0.45) 29% 35%, transparent 35% 82%, rgb(30 18 0 / 0.5) 82% 90%, rgb(0 0 0 / 0.3) 90%),
+    linear-gradient(var(--across), var(--profile));
+  background-blend-mode: overlay, multiply, soft-light, multiply, normal;
+}
+.gf-top {
+  --along: 90deg; --across: to bottom;
+  --sheen: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(255 245 210 / 0.7) 18%, rgb(0 0 0 / 0.25) 34%, rgb(255 240 200 / 0.55) 48%, rgb(0 0 0 / 0.35) 62%, rgb(255 240 200 / 0.6) 78%, rgb(0 0 0 / 0.5));
+  inset: 0 0 auto 0;
+  height: var(--fw);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--fw)) 100%, var(--fw) 100%);
+  filter: brightness(1.08) saturate(0.95);
+}
+.gf-bottom {
+  --along: 90deg; --across: to top;
+  --sheen: linear-gradient(90deg, rgb(0 0 0 / 0.6), rgb(255 240 200 / 0.35) 25%, rgb(0 0 0 / 0.4) 45%, rgb(255 240 200 / 0.3) 70%, rgb(0 0 0 / 0.6));
+  inset: auto 0 0 0;
+  height: var(--fw);
+  clip-path: polygon(var(--fw) 0, calc(100% - var(--fw)) 0, 100% 100%, 0 100%);
+  filter: brightness(0.68) saturate(0.9);
+}
+.gf-left {
+  --along: 180deg; --across: to right;
+  --sheen: linear-gradient(180deg, rgb(255 245 210 / 0.6), rgb(0 0 0 / 0.3) 25%, rgb(255 240 200 / 0.45) 45%, rgb(0 0 0 / 0.35) 70%, rgb(255 240 200 / 0.2) 85%, rgb(0 0 0 / 0.55));
+  inset: 0 auto 0 0;
+  width: var(--fw);
+  clip-path: polygon(0 0, 100% var(--fw), 100% calc(100% - var(--fw)), 0 100%);
+  filter: brightness(0.95);
+}
+.gf-right {
+  --along: 180deg; --across: to left;
+  --sheen: linear-gradient(180deg, rgb(255 245 210 / 0.5), rgb(0 0 0 / 0.35) 30%, rgb(255 240 200 / 0.35) 55%, rgb(0 0 0 / 0.45) 80%, rgb(0 0 0 / 0.6));
+  inset: 0 0 0 auto;
+  width: var(--fw);
+  clip-path: polygon(0 var(--fw), 100% 0, 100% 100%, 0 calc(100% - var(--fw)));
+  filter: brightness(0.82);
+}
+/* Feine Fuge an der Gehrung: dunkle Diagonale in jeder Ecke */
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 0 0 / var(--fw) var(--fw) no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 100% 0 / var(--fw) var(--fw) no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 0 100% / var(--fw) var(--fw) no-repeat,
+    linear-gradient(45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 100% 100% / var(--fw) var(--fw) no-repeat;
+}
+/* Bild liegt im Falz: Schatten der Leiste fällt von oben aufs Bild */
+.gf-picture { position: relative; overflow: hidden; }
+.gf-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(20 12 2 / 0.9),
+    inset 0 7px 9px -3px rgb(0 0 0 / 0.75),
+    inset 5px 0 8px -4px rgb(0 0 0 / 0.5),
+    inset -5px 0 8px -4px rgb(0 0 0 / 0.5),
+    inset 0 -3px 5px -2px rgb(0 0 0 / 0.4);
+}
+
+/* Spots unter der Kopfzeile: zylindrische Leuchte, die unter der Leiste hängt, darunter ein weicher Lichtkegel,
+   der oben schmal an der Linse beginnt und nach unten breiter und schwächer wird.
+   Sie bleiben beim Scrollen stehen, nur bei offenem Handy-Menü sind sie ausgeblendet. */
+.spot {
+  position: absolute;
+  top: 100%;
+  width: 30px;
+  height: 20px;
+  transform: translateX(-50%);
+  /* Zylinder: Licht von links, Kanten dunkel */
+  background: linear-gradient(90deg, #050505, #262523 22%, #4a4845 40%, #2a2927 60%, #0b0b0a 85%, #030303);
+  border-radius: 0 0 2px 2px;
+  box-shadow: 0 6px 10px -2px rgb(0 0 0 / 0.7);
+}
+.spot::before { /* Linse an der Unterseite */
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: -4px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff, #fff3d6 45%, #f2c98a 85%);
+  box-shadow: 0 0 6px 2px rgb(255 236 190 / 0.9), 0 4px 22px 8px rgb(255 205 130 / 0.35);
+}
+.spot-cone {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 560px;
+  height: 360px;
+  transform: translateX(-50%);
+  filter: blur(16px); /* weiche Kanten; Form sitzt im Kind, sonst schneidet der Clip die Unschärfe ab */
+  pointer-events: none;
+}
+.spot-cone > span {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse 22% 22% at 50% 4%, rgb(255 232 185 / 0.55), transparent 100%),
+    linear-gradient(to bottom, rgb(255 222 165 / 0.42), rgb(255 200 130 / 0.2) 40%, rgb(255 190 120 / 0.06) 75%, transparent);
+}
+.spots { transition: opacity var(--t-ui) ease; }
+
+/* Aktiver Menüpunkt: weiß, mit kräftigem orangen Balken darunter */
+.nav-active { position: relative; color: var(--color-on-dark); font-weight: 700; }
+.nav-active::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px rgb(250 62 8 / 0.55);
+}

@@ -109,5 +109,6 @@ export const nav = [
   { href: "/#einsatzgebiet", label: "Einsatzgebiet" },
   { href: "/#faq", label: "FAQ" },
   { href: "/#kontakt", label: "Kontakt" },
+  { href: "/referenzen/", label: "Referenzen" },
   { href: aboutPage.href, label: aboutPage.label },
 ] as const;
