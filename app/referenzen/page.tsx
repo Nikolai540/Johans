@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { GoldFrame } from "@/components/GoldFrame";
 import { ArrowIcon, PinIcon } from "@/components/Icons";
+import { GalleryLights } from "@/components/GalleryLights";
 import { JsonLd } from "@/components/JsonLd";
 import { MobileActions } from "@/components/MobileActions";
 import { ReferenzenHero } from "@/components/ReferenzenHero";
@@ -43,6 +44,7 @@ export default function Referenzen() {
         Zum Inhalt springen
       </a>
       <SiteHeader />
+      <GalleryLights />
       <main id="inhalt">
         <ReferenzenHero
           crumbs={[{ label: "Referenzen" }]}
@@ -51,8 +53,8 @@ export default function Referenzen() {
           intro="Überzeugen Sie sich von unserer Arbeit. Wählen Sie eine Leistung und sehen Sie Vorher-Nachher-Bilder unserer Projekte aus der Region."
         />
 
-        <section aria-label="Galerien nach Leistung" className="on-dark bg-putz pb-section text-on-dark">
-          <ul className="page-x mx-auto grid max-w-page gap-xxl md:grid-cols-2 md:gap-xl">
+        <section aria-label="Galerien nach Leistung" className="gallery-wall on-dark bg-putz pb-section text-on-dark">
+          <ul className="gallery-frames page-x mx-auto grid max-w-page gap-xxl md:grid-cols-2 md:gap-xl">
             {leistungen.map((l, i) => {
               const projekte = referenzenFuer(l.slug);
               const titelbild = titelbilder[l.slug] ?? { src: projekte[0].bild, alt: projekte[0].titel };

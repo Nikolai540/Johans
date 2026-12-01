@@ -19,8 +19,8 @@ export function ReferenzenHero({
   );
 
   return (
-    <section aria-labelledby="seite-titel" className="on-dark bg-putz text-on-dark">
-      <div className="page-x mx-auto max-w-page pb-xl pt-xxl lg:pt-section">
+    <section aria-labelledby="seite-titel" className="gallery-wall on-dark bg-putz text-on-dark">
+      <div className="page-x relative mx-auto max-w-page pb-xl pt-[calc(var(--spacing-xxl)+26px)] lg:pt-[calc(var(--spacing-section)+26px)]">
         <nav aria-label="Brotkrumen" className="text-body-sm text-on-dark-soft">
           <ol className="flex flex-wrap gap-xs">
             {[{ label: "Startseite", href: "/" }, ...crumbs].map((c) => (
@@ -49,7 +49,7 @@ export function ReferenzenHero({
           {intro}
         </p>
         <nav aria-label="Referenzen nach Leistung" data-rise style={{ ["--i" as string]: 3 }} className="mt-xl">
-          <ul className="flex flex-wrap gap-sm">
+          <ul className="flex flex-wrap justify-center gap-sm">
             {tabs.map((t) => {
               const on = t.slug === aktiv;
               return (

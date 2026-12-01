@@ -22,7 +22,7 @@ export function ReferenzFilter({ items }: { items: Referenz[] }) {
     <>
       {/* Filter erst, wenn Projekte mit bekanntem Ort da sind */}
       {orte.length > 0 && (
-      <div role="group" aria-label="Nach Ort filtern" className="flex flex-wrap items-center gap-xs">
+      <div role="group" aria-label="Nach Ort filtern" className="flex flex-wrap items-center justify-center gap-xs">
         <span className="mr-xs flex items-center gap-xs text-body-sm text-on-dark-soft">
           <PinIcon className="size-4 text-primary" />
           Ort:
@@ -44,7 +44,7 @@ export function ReferenzFilter({ items }: { items: Referenz[] }) {
 
       <ul className="mt-xl grid gap-xl">
         {sichtbar.map((r) => (
-          <li key={r.id} className="grid border border-surface-dark-elevated bg-surface-dark/70 lg:grid-cols-[2fr_1fr]">
+          <li key={r.id} className="gallery-row grid border border-surface-dark-elevated bg-surface-dark/70 lg:grid-cols-[2fr_1fr]">
             <VorherNachher r={r} sizes="(min-width: 64rem) 33vw, 50vw" />
             <div className="card-cut relative flex flex-col justify-center gap-md border-r-4 border-primary p-lg [--cut:24px] lg:p-xl">
               <h2 className="text-display-sm text-on-dark">{r.titel}</h2>
