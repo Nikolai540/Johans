@@ -175,7 +175,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <Soffit />
+      <Soffit spots={pathname.startsWith("/referenzen")} />
 
       <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-nav bottom-0 overflow-y-auto bg-putz xl:hidden">
         <nav aria-label="Mobile Navigation" className="page-x flex min-h-full flex-col pb-xl pt-lg">

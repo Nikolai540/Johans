@@ -449,9 +449,9 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* ------------------------------------------------------------------
    Navbar als Abkofferung, auf jeder Seite: Kohleputz in einem schmalen Stahlrahmen (.soffit-front), darunter
-   die Unterseite des Kastens (.soffit) mit LED-Einbauspots (.soffit-spot). Der Kasten läuft links und rechts aus
-   dem Bild. Beide Teile zusammen sind --spacing-nav hoch.
-   Galerielicht, warmweiß, nur auf den Referenzseiten:
+   die Unterseite des Kastens (.soffit). Der Kasten läuft links und rechts aus dem Bild. Beide Teile zusammen
+   sind --spacing-nav hoch.
+   Galerielicht, warmweiß, nur auf den Referenzseiten: LED-Einbauspots in der Unterseite (.soffit-spot).
    Das Licht (.beams, components/GalleryLights.tsx) liegt hinter dem Inhalt auf dem Putz von <main> und hellt ihn
    per color-dodge auf: Schwarz lässt den Putz, wie er ist, jede Aufhellung vervielfacht seine Helligkeit. So tritt
    die Struktur im Licht hervor, statt dass ein Schleier darüberliegt. Text und Bilder bleiben unberührt.
