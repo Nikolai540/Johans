@@ -588,7 +588,7 @@ export const augsburgPage: RegionPage = {
     },
     {
       q: "Wo haben Sie im Raum Augsburg schon gearbeitet?",
-      a: "Zum Beispiel in Königsbrunn, wo wir eine Garage entrümpelt haben, und in Untermeitingen, wo wir einen Dachboden geräumt haben. Die Fotos sehen Sie weiter oben unter „Projekte aus der Region“.",
+      a: "Zum Beispiel in Königsbrunn, wo wir eine Garage entrümpelt haben, und in Untermeitingen, wo wir einen Dachboden geräumt haben. Vorher- und Nachher-Fotos dieser Projekte zeigen wir auf dieser Seite unter „Projekte aus der Region“.",
     },
   ],
 };
@@ -824,7 +824,7 @@ export const allgaeuPage: RegionPage = {
     },
     {
       q: "Welche Projekte haben Sie im Allgäu schon gemacht?",
-      a: "In Türkheim haben wir eine alte Decke zurückgebaut, in Germaringen einen Wohnraum renoviert. Vorher- und Nachher-Fotos finden Sie weiter oben.",
+      a: "In Türkheim haben wir eine alte Decke zurückgebaut, in Germaringen einen Wohnraum renoviert. Fotos davon finden Sie bei unseren Referenzen.",
     },
   ],
 };

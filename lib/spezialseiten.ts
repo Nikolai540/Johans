@@ -91,7 +91,7 @@ export const gewerbeaufloesung: SubPage = {
   local: {
     h2: "Gewerbeauflösung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      "Zuletzt haben wir eine Gewerbefläche in München-Laim geräumt: Einrichtung und Restbestände raus aus der Halle, danach war die Fläche leer und besenrein. Meist sind die Wege aber kürzer, in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu.",
+      "Zuletzt haben wir eine Gewerbefläche in München-Laim geräumt: Einrichtung und Restbestände raus aus der Halle, danach war die Fläche leer und besenrein. Meist sind die Wege aber kürzer, in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu.",
       "Arztpraxis in Landsberg, Handwerksbetrieb im Allgäu oder Lagerhalle in Augsburg: Wir räumen zum Termin und übergeben besenrein.",
     ],
   },
@@ -436,7 +436,7 @@ export const nachlassaufloesung: SubPage = {
   local: {
     h2: "Nachlassauflösung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      "Nachlässe räumen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu, oft in Häusern, in denen jemand jahrzehntelang gelebt hat. Dann ist auch der Dachboden voll, und in der Garage steht noch die Werkbank.",
+      "Nachlässe räumen wir in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu, oft in Häusern, in denen jemand jahrzehntelang gelebt hat. Dann ist auch der Dachboden voll, und in der Garage steht noch die Werkbank.",
       "Elternhaus am Ammersee, Wohnung in Augsburg oder Bauernhaus im Allgäu: Wir räumen und übergeben besenrein, auch wenn Sie selbst weit weg wohnen.",
     ],
   },
@@ -671,7 +671,7 @@ export const containerdienst: SubPage = {
   local: {
     h2: "Container und Entsorgung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      "Container lassen wir von Partnerbetrieben aus der Region stellen, in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu, immer zusammen mit unserer Entrümpelung oder Entkernung.",
+      "Container lassen wir von Partnerbetrieben aus der Region stellen, in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu, immer zusammen mit unserer Entrümpelung oder Entkernung.",
       "Bauschutt aus der Entkernung in Kaufering, Sperrmüll aus der Haushaltsauflösung in Augsburg oder Holz vom Schuppen-Abriss im Allgäu: Rufen Sie an, wir besprechen Ihr Projekt.",
     ],
   },
@@ -902,7 +902,7 @@ export const demontage: SubPage = {
   local: {
     h2: "Demontage in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      "Küchen, Bäder und Einbauschränke bauen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu ab, oft als ersten Schritt vor einer Kernsanierung oder einem Umbau.",
+      "Küchen, Bäder und Einbauschränke bauen wir in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu ab, oft als ersten Schritt vor einer Kernsanierung oder einem Umbau.",
       "Küche im Reihenhaus in Kaufering, Bad im Altbau in Landsberg oder Praxis in Augsburg: Wir bauen ab und übergeben besenrein.",
     ],
   },
@@ -1019,7 +1019,7 @@ export const bodenEntfernen: SubPage = {
   local: {
     h2: "Fliesen und Böden entfernen in Landsberg und Umgebung",
     paragraphs: [
-      "Böden nehmen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu heraus, vom einzelnen Bad bis zur ganzen Etage.",
+      "Böden nehmen wir in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu heraus, vom einzelnen Bad bis zur ganzen Etage.",
       "Bad in Kaufering, Altbauwohnung in Landsberg oder Einfamilienhaus am Ammersee: Wir nehmen den alten Boden raus und bereiten den Untergrund für das Neue vor.",
     ],
   },
@@ -1254,7 +1254,7 @@ export const abbrucharbeiten: SubPage = {
   local: {
     h2: "Kleinere Abbrucharbeiten in Landsberg und Umgebung",
     paragraphs: [
-      "Zuletzt haben wir in Windach einen Holz-Carport abgebaut und in Dießen am Ammersee alte Faserzement-Wellplatten von einem Dach geholt. Kleinere Abbrucharbeiten übernehmen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu.",
+      "Zuletzt haben wir in Windach einen Holz-Carport abgebaut und in Dießen am Ammersee alte Faserzement-Wellplatten von einem Dach geholt. Kleinere Abbrucharbeiten übernehmen wir in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu.",
       "Gartenhaus in Kaufering, Schuppen am Ammersee oder Nebengebäude im Allgäu: Schicken Sie uns Fotos, wir melden uns mit einem Preis.",
     ],
   },
