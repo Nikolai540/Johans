@@ -1,3 +1,4 @@
+import type { RegionId } from "@/lib/regions";
 import { pages } from "@/lib/site";
 
 // Referenzen: Übersicht unter /referenzen/, je Hauptleistung eine Galerie unter /referenzen/<leistung>/.
@@ -26,6 +27,23 @@ export const orte = {
 } as const;
 
 export type OrtId = keyof typeof orte;
+
+/** Einsatzgebiet je Ort, für „Projekte aus der Region“ auf den Regionsseiten. München-Laim gehört zu keinem. */
+const ortRegion: Partial<Record<OrtId, RegionId>> = {
+  hofstetten: "landsberg",
+  penzing: "landsberg",
+  hurlach: "landsberg",
+  igling: "landsberg",
+  erpfting: "landsberg",
+  schondorf: "ammersee",
+  windach: "ammersee",
+  diessen: "ammersee",
+  denklingen: "buchloe",
+  koenigsbrunn: "augsburg",
+  untermeitingen: "augsburg",
+  tuerkheim: "allgaeu",
+  germaringen: "allgaeu",
+};
 
 export const leistungen = [
   {
@@ -115,3 +133,4 @@ export const referenzen: Referenz[] = eintraege.map(({ vorher, ...e }) => {
 });
 
 export const referenzenFuer = (slug: LeistungSlug) => referenzen.filter((r) => r.leistung === slug);
+export const referenzenInRegion = (id: RegionId) => referenzen.filter((r) => r.ort && ortRegion[r.ort] === id);
