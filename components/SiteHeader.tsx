@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { narrowHidden, spotPositions } from "@/components/GalleryLights";
+import { Soffit } from "@/components/GalleryLights";
 import { Logo } from "@/components/Logo";
 import { ChevronIcon, CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { locations, nav, serviceNav, site } from "@/lib/site";
@@ -91,18 +91,11 @@ export function SiteHeader() {
   ) : (
     "Leistungen"
   );
-  // Auf den Referenzseiten ist die Navbar eine Trockenbau-Abkofferung mit LED-Einbauspots
-  const soffit = pathname.startsWith("/referenzen/");
   const isActive = (href: string) => (href.startsWith("/#") ? active === href : pathname.startsWith(href));
 
   return (
-    <header
-      ref={headerRef}
-      className={`on-dark sticky top-0 z-50 h-nav text-on-dark ${
-        soffit ? "soffit-front" : "border-b border-[#0b0a09] bg-putz shadow-[0_4px_10px_rgb(0_0_0/0.55)]"
-      }`}
-    >
-      <div className="page-x flex h-full items-center justify-between gap-lg">
+    <header ref={headerRef} className="on-dark sticky top-0 z-50 h-nav text-on-dark">
+      <div className="soffit-front page-x flex h-16 items-center justify-between gap-lg">
         <a href="/" className="flex min-h-11 shrink-0 items-center text-title-md" aria-label={`${site.name} – Startseite`}>
           <Logo className="h-10 w-auto" />
         </a>
@@ -182,14 +175,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Unterseite der Abkofferung mit eingelassenen LED-Spots */}
-      {soffit && (
-        <div aria-hidden className="soffit" style={{ opacity: open ? 0 : 1 }}>
-          {spotPositions.map((left, i) => (
-            <span key={left} className={`soffit-spot${narrowHidden(i)}`} style={{ left, ["--i" as string]: i }} />
-          ))}
-        </div>
-      )}
+      <Soffit />
 
       <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-nav bottom-0 overflow-y-auto bg-putz xl:hidden">
         <nav aria-label="Mobile Navigation" className="page-x flex min-h-full flex-col pb-xl pt-lg">
