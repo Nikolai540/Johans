@@ -72,7 +72,7 @@ export const entkernung: SubPage = {
       },
       {
         h3: "Fliesen- und Bodenabbruch",
-        text: "Fliesen, Estrich, Laminat, Parkett, Teppich und PVC, samt Kleber- und Spachtelresten. Danach ist der Untergrund bereit für neuen Estrich, Fußbodenheizung oder neuen Belag.",
+        text: "Fliesen, Estrich, Laminat, Parkett, Teppich und PVC, samt Kleber- und Spachtelresten. Wie tief wir gehen, hängt davon ab, was neu darauf kommt.",
         link: { href: "/fliesen-boden-entfernen/", label: "Alles zu Fliesen & Boden entfernen" },
       },
       {
@@ -87,7 +87,7 @@ export const entkernung: SubPage = {
       },
       {
         h3: "Kleinere Abbrucharbeiten",
-        text: "Gartenhäuser, Schuppen, kleine Nebengebäude und einzelne Wände brechen wir ab und entsorgen den Bauschutt. Komplette Hausabrisse übernehmen wir nicht.",
+        text: "Gartenhäuser, Schuppen, kleine Nebengebäude und einzelne Wände brechen wir ab und entsorgen den Bauschutt. Ganze Wohnhäuser brechen wir nicht ab.",
         link: { href: "/kleinere-abbrucharbeiten/", label: "Alles zu kleineren Abbrucharbeiten" },
       },
       {
@@ -133,10 +133,10 @@ export const entkernung: SubPage = {
   steps: {
     h2: "So läuft Ihre Entkernung ab",
     items: [
-      { title: "Anfrage", text: "Sie sagen uns kurz, was ansteht und wann. Per Telefon, WhatsApp oder Formular." },
-      { title: "Besichtigung vor Ort", text: "Wir sehen uns Umfang, Materialien und Zugang an und klären, was entsorgt werden muss." },
-      { title: "Angebot mit Festpreis", text: "Sie bekommen ein schriftliches Angebot mit festem Preis und Termin. Nachforderungen gibt es nicht." },
-      { title: "Ausführung und Übergabe", text: "Wir entkernen, trennen und entsorgen fachgerecht und übergeben die Räume besenrein." },
+      { title: "Anfrage", text: "Beschreiben Sie kurz Etage, Baujahr und was nach der Entkernung kommen soll. Ein Grundriss oder ein paar Fotos helfen." },
+      { title: "Besichtigung vor Ort", text: "Vor Ort prüfen wir Wandaufbau, Bodenschichten und Leitungen und schauen, wo der Container stehen kann." },
+      { title: "Angebot mit Festpreis", text: "Im Angebot steht, was alles rauskommt, mit Festpreis und Zeitraum. So weiß Ihr Bauleiter, wann die nächsten Handwerker anfangen können." },
+      { title: "Ausführung und Übergabe", text: "Wir arbeiten uns Schicht für Schicht zum Rohbau vor, trennen Holz, Metall, Gips und Bauschutt direkt auf der Baustelle und übergeben besenrein." },
     ],
   },
   audiences: {
@@ -158,18 +158,18 @@ export const entkernung: SubPage = {
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Warum Bauherren uns die Entkernung geben",
     items: [
-      { title: "Alles aus einer Hand", text: "Entkernen, trennen, entsorgen: ein Ansprechpartner, keine Abstimmung zwischen mehreren Firmen." },
-      { title: "Schnelle Termine", text: "Besichtigung meist kurzfristig, die Ausführung oft innerhalb weniger Tage." },
-      { title: "Klare Kosten", text: "Der Preis wird vorab festgelegt. Was im Angebot steht, gilt." },
+      { title: "Ein Ansprechpartner bis zum Rohbau", text: "Sie müssen Abbruch, Container und Entsorgung nicht bei verschiedenen Firmen beauftragen und aufeinander abstimmen." },
+      { title: "Planbar für die Folgegewerke", text: "Wir sagen vorher, wann der Rohbau frei ist. Elektriker und Installateur können ihren Start darauf legen." },
+      { title: "Sortenrein getrennt", text: "Bauschutt, Holz und Metall trennen wir schon auf der Baustelle. Gemischter Bauabfall wäre in der Entsorgung teurer." },
     ],
   },
   local: {
     h2: "Entkernung und Rückbau in Landsberg und Umgebung",
     paragraphs: [
-      "Unsere Standorte sind Landsberg am Lech und Vilgertshofen. Von dort fahren wir nach Kaufering, Buchloe, in die Ammersee-Region, nach Mindelheim, Augsburg, Schongau und ins Allgäu.",
-      "Altbau in der Landsberger Innenstadt, Reihenhaus in Kaufering oder Gewerbeobjekt in Augsburg: Wir übernehmen Entkernung, Rückbau, Wanddurchbrüche, kleinere Abbrucharbeiten und die Asbestsanierung nach TRGS 519. Ihr Ort fehlt? Rufen Sie einfach an.",
+      "Zuletzt haben wir in Türkheim eine alte Holzbalkendecke freigelegt, in Hurlach eine Wand unter Baustützen entfernt und in Windach einen Carport abgebrochen. Fotos davon finden Sie bei den Referenzen.",
+      "Altbau in der Landsberger Innenstadt, Reihenhaus in Kaufering oder Gewerbeobjekt in Augsburg: Wir übernehmen Entkernung, Rückbau, Wanddurchbrüche, kleinere Abbrucharbeiten und die Asbestsanierung nach TRGS 519.",
     ],
   },
   faqs: [
@@ -183,23 +183,23 @@ export const entkernung: SubPage = {
     },
     {
       q: "Können Sie auch tragende Wände entfernen?",
-      a: "Ja, in Zusammenarbeit mit einem Statiker. Er legt fest, wie die Last abgefangen wird, zum Beispiel mit einem Stahlträger. Erst danach öffnen wir die Wand.",
+      a: "Ja, wenn ein Statiker die Abfangung geplant hat. Erst stehen Stützen und Träger, dann kommt die Wand raus. Mehr dazu auf unserer Seite zum Wanddurchbruch.",
     },
     {
       q: "Übernehmen Sie auch den Abriss eines ganzen Hauses?",
-      a: "Nein. Wir übernehmen kleinere Abbrucharbeiten wie Gartenhäuser, Schuppen, Nebengebäude und einzelne Wände. Komplette Hausabrisse führen wir nicht aus.",
+      a: "Nein. Bei der Entkernung bleibt der Rohbau stehen. Gartenhäuser oder Schuppen brechen wir ab, für den Abriss ganzer Häuser sind wir nicht die richtige Firma.",
     },
     {
       q: "Was kostet eine Entkernung?",
-      a: "Das hängt von Fläche, Material, Zugang und Schuttmenge ab. Nach der Besichtigung bekommen Sie einen verbindlichen Festpreis.",
+      a: "Den größten Unterschied machen die Schichten: Fliesen auf Estrich auf Dämmung sind viel mehr Arbeit und Schutt als ein Teppich auf Dielen. Dazu kommen Fläche, Stockwerk und der Weg zum Container. Nach der Besichtigung steht der Preis fest.",
     },
     {
       q: "Wer kümmert sich um Container und Entsorgung?",
-      a: "Wir. Container stellen, Bauschutt und Wertstoffe trennen, fachgerecht entsorgen: Das ist alles im Auftrag enthalten.",
+      a: "Wir. Bauschutt, Holz, Metall und Gips trennen wir schon beim Ausbau. Container, Abholung und Entsorgung sind im Auftrag enthalten.",
     },
     {
       q: "Was passiert, wenn bei der Entkernung Asbest auftaucht?",
-      a: "Bei Häusern, die vor 1993 gebaut oder modernisiert wurden, sprechen wir verdächtige Baustoffe schon bei der Besichtigung an. Asbesthaltige Bauteile wie Eternit-Platten bauen wir mit Sachkunde nach TRGS 519 aus und entsorgen sie mit Nachweis.",
+      a: "Bei Häusern, die vor 1993 gebaut oder modernisiert wurden, gehen wir bei der Besichtigung die typischen Stellen durch: Bodenplatten, Kleber, Fensterbänke, Eternit an Fassade und Dach. Bestätigt sich der Verdacht, bauen wir den Asbest mit Sachkunde nach TRGS 519 aus, bevor die übrige Entkernung weitergeht.",
     },
   ],
 };
@@ -239,7 +239,7 @@ export const entruempelung: SubPage = {
       },
       {
         h3: "Nachlassauflösung nach einem Todesfall",
-        text: "Für Erben und Angehörige räumen wir den Nachlass in Ruhe und mit Rücksicht. Was Sie behalten möchten, legen wir vorher gemeinsam fest.",
+        text: "Für Erben und Angehörige räumen wir den Nachlass in Ruhe und mit Rücksicht. Erinnerungsstücke und Unterlagen sortieren wir vorher mit Ihnen aus.",
         link: { href: "/nachlassaufloesung/", label: "Alles zur Nachlassauflösung" },
       },
       {
@@ -287,13 +287,13 @@ export const entruempelung: SubPage = {
   steps: {
     h2: "Von der Besichtigung bis zur Übergabe",
     items: [
-      { title: "Besichtigung oder Fotos", text: "Wir kommen vorbei, oder Sie schicken Fotos per WhatsApp für eine schnelle Einschätzung." },
+      { title: "Besichtigung oder Fotos", text: "Bei kleinen Mengen genügen ein paar Fotos per WhatsApp. Für ganze Häuser kommen wir vorbei." },
       { title: "Umfang besprechen", text: "Gemeinsam legen wir fest, was geräumt wird und was bleiben soll." },
-      { title: "Angebot mit Festpreis", text: "Sie bekommen ein verbindliches Angebot. Der Preis steht vorher fest." },
-      { title: "Termin vereinbaren", text: "Wir planen die Räumung zu Ihrem Wunschtermin, oft schon innerhalb weniger Tage." },
+      { title: "Angebot mit Festpreis", text: "Das Angebot nennt einen Festpreis für Räumung, Abtransport und Entsorgung." },
+      { title: "Termin vereinbaren", text: "Den Räumtag richten wir nach Ihnen, etwa nach dem Übergabetermin oder dem Tag, an dem der Makler kommt." },
       { title: "Räumung und Abtransport", text: "Wir räumen zügig und sorgen für Container und Abtransport." },
-      { title: "Sortierung und Entsorgung", text: "Holz, Metall, Elektrogeräte und Restmüll werden getrennt und fachgerecht entsorgt." },
-      { title: "Besenreine Übergabe", text: "Sie erhalten die geräumten Räume besenrein zurück." },
+      { title: "Sortierung und Entsorgung", text: "Möbelholz, Metall, Elektrogeräte und Restmüll landen getrennt bei den passenden Annahmestellen." },
+      { title: "Besenreine Übergabe", text: "Zum Schluss wird gefegt, auch in Keller und Dachboden." },
     ],
   },
   audiences: {
@@ -334,17 +334,17 @@ export const entruempelung: SubPage = {
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Darum räumen Kunden mit uns",
     items: [
-      { title: "Alles aus einer Hand", text: "Räumen, entkernen, trennen und entsorgen mit einem Ansprechpartner." },
+      { title: "Wenn danach umgebaut wird", text: "Muss nach der Räumung entkernt oder renoviert werden, machen wir direkt weiter. Eine zweite Firma brauchen Sie nicht." },
       { title: "Schnelle Termine", text: "Oft innerhalb weniger Tage, auch wenn es vor einer Wohnungsübergabe eilt." },
-      { title: "Klare Kosten", text: "Der Preis steht vorher fest. Nachforderungen gibt es nicht." },
+      { title: "Kein Nachverhandeln am Räumtag", text: "Taucht im Keller mehr auf als gedacht, bleibt es beim vereinbarten Preis." },
     ],
   },
   local: {
     h2: "Entrümpelung in Landsberg am Lech und Umgebung",
     paragraphs: [
-      "Von Landsberg am Lech (Max-Planck-Straße 13) und Vilgertshofen aus entrümpeln wir und lösen Haushalte auf. Wir fahren nach Kaufering, Buchloe, in die Ammersee-Region, nach Mindelheim, Augsburg, Schongau und ins Allgäu.",
+      "Zuletzt haben wir in Hofstetten ein Wohnzimmer geräumt, in Königsbrunn eine Garage und in Denklingen einen Kellerraum. Vorher- und Nachher-Fotos finden Sie bei den Referenzen.",
       "Kellerabteil in Kaufering, Elternhaus am Ammersee oder Mietwohnung in Augsburg: Wir räumen, sortieren und übergeben besenrein. Ihr Ort fehlt? Rufen Sie an, wir sagen Ihnen gleich, ob wir kommen.",
     ],
   },
@@ -355,7 +355,7 @@ export const entruempelung: SubPage = {
     },
     {
       q: "Was kostet eine Entrümpelung?",
-      a: "Der Preis hängt von Menge, Zugang und Entsorgung ab. Nach einer Besichtigung oder anhand von Fotos bekommen Sie einen verbindlichen Festpreis.",
+      a: "Vor allem von der Menge und davon, wie weit wir tragen müssen: Ein Kellerabteil am Ausgang ist schneller leer als ein Dachboden im dritten Stock ohne Aufzug. Matratzen, Elektrogeräte und Altholz kosten in der Entsorgung unterschiedlich viel. Richtwerte stehen auf unserer Preisseite, den Festpreis bekommen Sie oft schon anhand von Fotos.",
     },
     {
       q: "Wie schnell bekomme ich einen Termin?",
@@ -367,11 +367,11 @@ export const entruempelung: SubPage = {
     },
     {
       q: "Wer kümmert sich um Container und Entsorgung?",
-      a: "Wir. Container, Abtransport, Sortieren und fachgerechte Entsorgung sind im Auftrag enthalten.",
+      a: "Wir. Ob ein Container nötig ist und wie groß, schätzen wir bei der Besichtigung. Abtransport, Sortieren und Entsorgung stecken im Festpreis.",
     },
     {
       q: "Muss ich bei der Räumung anwesend sein?",
-      a: "Nein. Nach Besichtigung und Schlüsselübergabe räumen wir allein und stimmen uns per Telefon oder WhatsApp mit Ihnen ab.",
+      a: "Nein. Wenn feststeht, was bleiben soll, reicht uns der Schlüssel. Auf Wunsch schicken wir Ihnen am Ende Fotos der leeren Räume.",
     },
   ],
 };
@@ -385,7 +385,7 @@ export const renovierung: SubPage = {
     "Renovierung aus einer Hand: Trockenbau, Laminat- und Vinylböden, Umzüge. In Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu, Festpreis nach Besichtigung.",
   h1: "Renovierung in Landsberg am Lech: Trockenbau, Böden & Umzug aus einer Hand",
   intro:
-    "Vor dem Einzug, nach dem Auszug der Mieter oder vor dem Verkauf: Wir bringen Wohnungen und Häuser wieder in Schuss. Mit neuen Wänden und Decken im Trockenbau, Laminat- und Vinylböden und auf Wunsch dem Umzug. Den Festpreis bekommen Sie nach der kostenlosen Besichtigung.",
+    "Vor dem Einzug, nach dem Auszug der Mieter oder vor dem Verkauf: Wir bringen Wohnungen und Häuser wieder in Schuss. Mit neuen Wänden und Decken im Trockenbau, Laminat- und Vinylböden und auf Wunsch dem Umzug. Was es kostet, wissen Sie nach der kostenlosen Besichtigung.",
   hero: "trockenbau",
   preselect: ["renovierung"],
   services: {
@@ -456,27 +456,27 @@ export const renovierung: SubPage = {
     ],
   },
   steps: {
-    h2: "So läuft Ihre Renovierung ab",
+    h2: "Von der Idee bis zum fertigen Raum",
     items: [
-      { title: "Anruf oder Anfrage", text: "Sie beschreiben kurz Ihr Vorhaben, gern mit Fotos per WhatsApp." },
-      { title: "Kostenlose Besichtigung", text: "Wir sehen uns Räume, Böden und Wände vor Ort an." },
-      { title: "Festpreis und Termin", text: "Sie bekommen ein verbindliches Angebot und einen festen Starttermin." },
-      { title: "Ausführung und Übergabe", text: "Wir arbeiten sauber und übergeben besenrein." },
+      { title: "Anruf oder Anfrage", text: "Erzählen Sie uns, was sich ändern soll: neue Raumaufteilung, frische Wände oder ein anderer Boden. Fotos helfen." },
+      { title: "Kostenlose Besichtigung", text: "Vor Ort messen wir auf und prüfen, ob der Untergrund eben genug für Laminat oder Vinyl ist und wo Trockenbau sinnvoll ist." },
+      { title: "Festpreis und Termin", text: "Sie bekommen Festpreis und Starttermin. Muss vorher entrümpelt oder entkernt werden, steht das gleich mit im Zeitplan." },
+      { title: "Ausführung und Übergabe", text: "Wir decken ab, was bleibt, bauen, spachteln und verlegen und übergeben die Räume bezugsfertig." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Darum renovieren Eigentümer und Vermieter mit uns",
     items: [
-      { title: "Alles aus einer Hand", text: "Entrümpelung, Entkernung, Renovierung und Umzug über einen Ansprechpartner." },
-      { title: "Festpreis nach Besichtigung", text: "Was im Angebot steht, gilt. Nachforderungen gibt es nicht." },
+      { title: "Keine Wartezeit zwischen den Gewerken", text: "Räumen, Entkernen, Trockenbau und Boden liegen in einer Hand. Niemand wartet darauf, dass die vorige Firma fertig wird." },
+      { title: "Ein Preis für das ganze Vorhaben", text: "Sie bekommen kein Angebot pro Gewerk, sondern einen Festpreis für alles, was wir übernehmen." },
       { title: "Termintreu und sauber", text: "Wir nennen einen Termin, halten ihn und übergeben besenrein, fertig für Einzug oder Verkauf." },
     ],
   },
   local: {
     h2: "Renovierung in Landsberg am Lech und Umgebung",
     paragraphs: [
-      "Von Landsberg am Lech und Vilgertshofen aus renovieren wir in Kaufering, Buchloe, der Ammersee-Region, in Mindelheim, Augsburg, Schongau und im Allgäu.",
-      "Mietwohnung in Kaufering, Reihenhaus in Buchloe oder Dachgeschoss am Ammersee: Wir übernehmen Trockenbau, Bodenverlegung und auf Wunsch den Umzug. Wenn vorher entrümpelt oder entkernt werden muss, machen wir das auch. Ihr Ort fehlt? Rufen Sie einfach an.",
+      "Zuletzt haben wir in Germaringen einen Wohnraum renoviert: abgehängte Decke mit eingelassenen Spots, dazu Wandleuchten. Die Bilder dazu stehen bei den Referenzen unter Renovierung.",
+      "Mietwohnung in Kaufering, Reihenhaus in Buchloe oder Dachgeschoss am Ammersee: Wir übernehmen Trockenbau, Bodenverlegung und auf Wunsch den Umzug. Wenn vorher entrümpelt oder entkernt werden muss, machen wir das auch.",
     ],
   },
   faqs: [
@@ -494,7 +494,7 @@ export const renovierung: SubPage = {
     },
     {
       q: "Was kostet eine Renovierung?",
-      a: "Das hängt von Fläche, Material und Untergrund ab. Nach der kostenlosen Besichtigung bekommen Sie einen verbindlichen Festpreis und einen festen Starttermin.",
+      a: "Beim Trockenbau zählen Wandfläche, Dämmung und Spachtelstufe, beim Boden Fläche, Belag und der Zustand des Untergrunds. Richtwerte stehen auf unserer Preisseite, den Festpreis nennen wir Ihnen nach der Besichtigung.",
     },
     {
       q: "Was passiert mit dem alten Boden?",

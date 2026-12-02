@@ -4,9 +4,6 @@ import type { SubPage } from "./subpages";
 // (Wanddurchbruch, Demontage, Fliesen und Boden, Rückbau, kleinere Abbrucharbeiten).
 // Container stellen Partnerbetriebe, J&L organisiert. Größen sind übliche Standardgrößen, keine Zusage für jede Größe.
 
-const region =
-  "in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu";
-
 export const gewerbeaufloesung: SubPage = {
   path: "/gewerbeaufloesung/",
   name: "Gewerbeauflösung & Betriebsauflösung",
@@ -15,7 +12,7 @@ export const gewerbeaufloesung: SubPage = {
     "Gewerbeauflösung, Firmenauflösung und Büroentrümpelung in Landsberg am Lech, Augsburg und im Allgäu: Lager räumen, Demontage, Akten fachgerecht entsorgen, besenreine Übergabe zum Festpreis.",
   h1: "Gewerbeauflösung & Betriebsauflösung in Landsberg am Lech und Augsburg",
   intro:
-    "Büro, Praxis, Werkstatt oder Lager: Wir lösen Ihren Betrieb diskret und pünktlich auf. Inventar raus, Einbauten abbauen, Akten und Wertstoffe fachgerecht entsorgen. Zum Übergabetermin ist die Fläche besenrein. Den Festpreis bekommen Sie nach der kostenlosen Besichtigung.",
+    "Büro, Praxis, Werkstatt oder Lager: Wir lösen Ihren Betrieb diskret und pünktlich auf. Inventar raus, Einbauten abbauen, Akten und Wertstoffe fachgerecht entsorgen. Zum Übergabetermin ist die Fläche besenrein. Der Preis steht fest, bevor der erste Karton geht.",
   hero: "entkernung",
   preselect: ["entruempelung"],
   services: {
@@ -62,7 +59,7 @@ export const gewerbeaufloesung: SubPage = {
   },
   checklist: {
     h2: "Was wir bei einer Betriebsauflösung räumen",
-    intro: "Typischerweise räumen und entsorgen wir:",
+    intro: "Bei Betriebsauflösungen kommt meist das hier raus:",
     items: [
       "Büromöbel und Schränke",
       "Computer, Drucker und Elektroaltgeräte",
@@ -77,35 +74,35 @@ export const gewerbeaufloesung: SubPage = {
   steps: {
     h2: "So läuft Ihre Gewerbeauflösung ab",
     items: [
-      { title: "Anfrage", text: "Sie nennen uns Fläche, Art des Betriebs und Übergabetermin. Per Telefon, WhatsApp oder Formular." },
+      { title: "Anfrage", text: "Sie nennen uns Fläche, Branche und den Tag, an dem die Schlüssel zurückgehen." },
       { title: "Besichtigung", text: "Wir sehen uns die Räume an und klären, was entsorgt, demontiert oder übernommen wird." },
-      { title: "Festpreis und Zeitplan", text: "Sie bekommen ein schriftliches Angebot mit festem Preis und einem Zeitplan, der zum Übergabetermin passt." },
-      { title: "Räumung und Übergabe", text: "Wir räumen, demontieren, entsorgen und übergeben besenrein." },
+      { title: "Festpreis und Zeitplan", text: "Das Angebot enthält den Festpreis und einen Zeitplan, rückwärts gerechnet vom Übergabetermin, bei Bedarf in Etappen." },
+      { title: "Räumung und Übergabe", text: "Wir räumen, bauen Regale und Einbauten ab, entsorgen Akten getrennt und übergeben die Fläche besenrein an den Vermieter." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Was Betrieben bei der Auflösung wichtig ist",
     items: [
       { title: "Diskret", text: "Neutrales Auftreten, kein Aufsehen bei Kunden, Nachbarn oder Mitarbeitenden." },
-      { title: "Schnell", text: "Besichtigung meist kurzfristig, Räumung oft innerhalb weniger Tage. Auch kurz vor Mietende." },
-      { title: "Alles aus einer Hand", text: "Räumen, Abbau, Entsorgung und auf Wunsch die Entkernung, mit einem Ansprechpartner und einem Festpreis." },
+      { title: "Schnell vor Ort", text: "Die Besichtigung klappt meist kurzfristig, auch wenn das Mietende schon nah ist." },
+      { title: "Rückbau inklusive", text: "Trennwände, Teeküche oder Bodenbeläge, die laut Mietvertrag raus müssen, bauen wir gleich mit zurück." },
     ],
   },
   local: {
     h2: "Gewerbeauflösung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Von unseren Standorten in Landsberg am Lech und Vilgertshofen aus übernehmen wir Gewerbeauflösungen ${region}.`,
+      "Zuletzt haben wir eine Gewerbefläche in München-Laim geräumt: Einrichtung und Restbestände raus aus der Halle, danach war die Fläche leer und besenrein. Meist sind die Wege aber kürzer, in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu.",
       "Arztpraxis in Landsberg, Handwerksbetrieb im Allgäu oder Lagerhalle in Augsburg: Wir räumen zum Termin und übergeben besenrein.",
     ],
   },
   faqs: [
     {
       q: "Was kostet eine Gewerbeauflösung?",
-      a: "Das hängt von Fläche, Menge, Abbauaufwand und Entsorgung ab. Nach der kostenlosen Besichtigung bekommen Sie einen verbindlichen Festpreis.",
+      a: "Teuer wird es vor allem durch Demontage und große Mengen Elektroaltgeräte: Regalanlagen, Werkbänke oder eine ganze Serverecke. Reine Büroflächen sind günstiger. Nach der kostenlosen Besichtigung bekommen Sie einen Festpreis.",
     },
     {
       q: "Wie schnell können Sie räumen?",
-      a: "Die Besichtigung geht meist kurzfristig, die Räumung oft innerhalb weniger Tage. Nennen Sie uns den Übergabetermin, wir planen danach.",
+      a: "Das richtet sich nach Ihrem Mietende. Nennen Sie uns den Termin, wir rechnen rückwärts und sagen Ihnen, wann wir anfangen müssen.",
     },
     {
       q: "Was passiert mit Akten und Datenträgern?",
@@ -194,29 +191,29 @@ export const messie: SubPage = {
     items: [
       { title: "Vertrauliches Gespräch", text: "Sie schildern die Lage am Telefon oder per WhatsApp, gern mit Fotos. Alles bleibt vertraulich." },
       { title: "Besichtigung", text: "Wir sehen uns die Wohnung an und klären, was bleiben soll und was beiseitegelegt wird." },
-      { title: "Festpreis", text: "Sie bekommen ein verbindliches Angebot. Das gilt auch bei Extrem-Müll." },
-      { title: "Räumung und Übergabe", text: "Wir räumen diskret, trennen und entsorgen fachgerecht und übergeben besenrein." },
+      { title: "Festpreis", text: "Auch bei sehr vollen Wohnungen bekommen Sie vorab einen Festpreis." },
+      { title: "Räumung und Übergabe", text: "Wir räumen Raum für Raum, trennen den Müll und übergeben die Wohnung leer, bereit für Reinigung und Renovierung." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Worauf sich Angehörige und Vermieter verlassen können",
     items: [
       { title: "Diskret", text: "Kein Aufsehen in der Nachbarschaft und Stillschweigen über das, was wir sehen." },
       { title: "Erfahren", text: "Über 270 Projekte in der Region, schwierige Räumungen eingeschlossen." },
-      { title: "Ein Festpreis", text: "Der Preis steht nach der Besichtigung fest, inklusive Abtransport und Entsorgung." },
+      { title: "Ohne Vorwürfe", text: "Wir reden nicht darüber, wie es so weit kam, sondern darüber, was als Nächstes passiert." },
     ],
   },
   local: {
     h2: "Messie-Entrümpelung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus räumen wir Messie-Wohnungen ${region}.`,
-      "Sie wohnen weiter weg? Schlüsselübergabe, Fotos vom Zwischenstand und Abnahme stimmen wir per Telefon oder WhatsApp ab.",
+      "In Mehrfamilienhäusern in Augsburg oder Landsberg geht es oft vor allem um die Nachbarn. Wir tragen in Säcken und Kartons hinaus, ohne den Hausflur zuzustellen, und stimmen die Räumzeiten mit Ihnen ab.",
+      "Angehörige, die weiter weg wohnen, halten wir mit Fotos auf dem Laufenden. Für gesetzliche Betreuer dokumentieren wir den Ablauf auf Wunsch.",
     ],
   },
   faqs: [
     {
       q: "Was kostet es, eine Messie-Wohnung zu räumen?",
-      a: "Das hängt von Größe, Menge und Art des Mülls ab. Nach der Besichtigung oder anhand von Fotos erhalten Sie einen verbindlichen Festpreis.",
+      a: "Mehr als die Wohnungsgröße zählt, wie hoch und dicht es liegt und ob Essensreste, Schimmel oder Tierkot dabei sind. Fotos geben einen ersten Eindruck, den Festpreis machen wir meist nach der Besichtigung.",
     },
     {
       q: "Bekommen die Nachbarn etwas mit?",
@@ -224,11 +221,11 @@ export const messie: SubPage = {
     },
     {
       q: "Muss ich bei der Räumung dabei sein?",
-      a: "Nein. Nach der Besichtigung und der Schlüsselübergabe räumen wir selbstständig und halten Sie per Telefon oder WhatsApp auf dem Laufenden.",
+      a: "Nein. Für Betroffene ist es oft leichter, wenn sie nicht zusehen müssen. Wir klären vorher, was bleibt, und melden uns, wenn wir auf etwas Persönliches stoßen.",
     },
     {
       q: "Was passiert mit Dokumenten und Wertsachen?",
-      a: "Papiere, Fotos, Schmuck oder Bargeld, die wir beim Räumen finden, legen wir beiseite und geben sie Ihnen.",
+      a: "Alles, was nach Dokumenten, Fotos oder Wertsachen aussieht, sammeln wir in einem Karton. Den bekommen Sie bei der Übergabe, nichts davon landet im Container.",
     },
     {
       q: "Reinigen Sie die Wohnung auch?",
@@ -282,12 +279,12 @@ export const wohnungsaufloesung: SubPage = {
   occasions: {
     h2: "Wann eine Wohnungsauflösung ansteht",
     items: [
-      { h3: "Umzug ins Pflegeheim", text: "Wenn Eltern oder Angehörige in ein Heim ziehen, räumen wir die bisherige Wohnung vollständig." },
+      { h3: "Umzug ins Pflegeheim", text: "Oft muss die Wohnung zum Monatsende frei sein, kurz nachdem der Heimplatz zugesagt wurde. Wir richten uns danach." },
       { h3: "Kündigung und Auszug", text: "Vor der Übergabe an den Vermieter räumen wir die Wohnung leer und besenrein." },
       { h3: "Verkauf", text: "Leere Räume braucht es für Besichtigungen, Fotos und die Übergabe an die Käufer." },
       { h3: "Mieterwechsel", text: "Vermieter bekommen die Wohnung nach dem Auszug schnell wieder leer, auch wenn der Vormieter viel zurückgelassen hat." },
       { h3: "Zusammenziehen", text: "Zwei Haushalte werden einer. Was doppelt ist, holen wir ab und entsorgen es." },
-      { h3: "Vor einer Sanierung", text: "Erst räumen, dann entkernen. Beides machen wir auf Wunsch nacheinander." },
+      { h3: "Vor einer Sanierung", text: "Ist die Wohnung leer, können wir Böden und Einbauten gleich mit herausnehmen." },
     ],
   },
   checklist: {
@@ -307,39 +304,39 @@ export const wohnungsaufloesung: SubPage = {
   steps: {
     h2: "So läuft Ihre Wohnungsauflösung ab",
     items: [
-      { title: "Besichtigung oder Fotos", text: "Wir kommen vorbei, oder Sie schicken Fotos per WhatsApp für eine erste Einschätzung." },
-      { title: "Festpreis", text: "Sie bekommen ein verbindliches Angebot mit festem Preis, Entsorgung inklusive." },
-      { title: "Termin", text: "Wir planen die Räumung passend zum Übergabetermin, oft schon innerhalb weniger Tage." },
-      { title: "Räumung und Übergabe", text: "Wir räumen, trennen und entsorgen und übergeben die Wohnung besenrein." },
+      { title: "Besichtigung oder Fotos", text: "Schicken Sie uns von jedem Zimmer ein Foto, auch von Keller und Balkon. Große Wohnungen sehen wir uns lieber vor Ort an." },
+      { title: "Festpreis", text: "Das Angebot nennt den Festpreis für die ganze Wohnung, Einbauküche und Kellerabteil eingeschlossen, wenn sie mit raus sollen." },
+      { title: "Termin", text: "Steht die Übergabe an den Vermieter fest, legen wir den Räumtag davor, mit etwas Puffer." },
+      { title: "Räumung und Übergabe", text: "Wir räumen, trennen und entsorgen. Danach ist die Wohnung leer und gefegt, bereit für die Abnahme." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Was Mietern, Erben und Vermietern hilft",
     items: [
       { title: "Pünktlich zum Termin", text: "Wir richten uns nach dem Übergabetermin, auch wenn es kurzfristig wird." },
-      { title: "Ein Festpreis", text: "Der Preis steht nach der Besichtigung fest, Abtransport und Entsorgung sind enthalten." },
-      { title: "Alles aus einer Hand", text: "Räumen, entsorgen und auf Wunsch renovieren, mit einem Ansprechpartner." },
+      { title: "Bereit für die Abnahme", text: "Was laut Mietvertrag raus muss, etwa Einbauküche oder alter Teppich, bauen wir gleich mit aus." },
+      { title: "Renovieren im Anschluss", text: "Sollen die Wände frisch und der Boden neu sein, machen wir nach der Räumung direkt weiter." },
     ],
   },
   local: {
     h2: "Wohnungsauflösung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus lösen wir Wohnungen auf, ${region}.`,
-      "Sie wohnen weiter weg? Schlüsselübergabe, Fotos vom Zwischenstand und Abnahme stimmen wir per Telefon oder WhatsApp ab.",
+      "Zuletzt haben wir zum Beispiel in Penzing ein Arbeitszimmer mit Schrank, Regalen und Büchern leer geräumt, die Fotos stehen bei den Referenzen.",
+      "Sie wohnen weiter weg? Den Schlüssel bekommen wir von Ihnen, der Hausverwaltung oder den Nachbarn. Fotos vom Zwischenstand und die Abnahme stimmen wir per Telefon oder WhatsApp ab.",
     ],
   },
   faqs: [
     {
       q: "Was kostet eine Wohnungsauflösung?",
-      a: "Das hängt von Größe, Menge, Stockwerk und Entsorgung ab. Nach der Besichtigung oder anhand von Fotos bekommen Sie einen verbindlichen Festpreis.",
+      a: "Neben der Größe zählen Stockwerk und Aufzug, ob die Einbauküche mit raus soll und wie voll Keller und Dachboden sind. Fotos von allen Räumen reichen oft für einen Festpreis.",
     },
     {
       q: "Wie schnell können Sie räumen?",
-      a: "Eine Besichtigung geht meist kurzfristig, die Räumung oft innerhalb weniger Tage. Nennen Sie uns den Übergabetermin, wir planen danach.",
+      a: "Meist innerhalb weniger Tage nach der Besichtigung. Drängt der Übergabetermin, sagen Sie es gleich am Telefon.",
     },
     {
       q: "Muss ich bei der Räumung dabei sein?",
-      a: "Nein. Nach Besichtigung und Schlüsselübergabe räumen wir allein und halten Sie per Telefon oder WhatsApp auf dem Laufenden.",
+      a: "Nur zur Besichtigung und, wenn Sie möchten, zur Abnahme. Dazwischen räumen wir allein.",
     },
     {
       q: "Bauen Sie auch die Einbauküche ab?",
@@ -382,7 +379,7 @@ export const nachlassaufloesung: SubPage = {
       },
       {
         h3: "Fachgerechte Entsorgung",
-        text: "Möbel, Hausrat, Elektrogeräte und Restmüll trennen wir und geben sie bei zugelassenen Entsorgern ab. Container und Abtransport organisieren wir.",
+        text: "Was niemand aus der Familie übernimmt, trennen wir nach Möbelholz, Elektrogeräten und Restmüll. Container und Abtransport organisieren wir.",
       },
       {
         h3: "Auch aus der Ferne",
@@ -400,8 +397,8 @@ export const nachlassaufloesung: SubPage = {
       { h3: "Erben", text: "Wir räumen die geerbte Wohnung oder das Elternhaus, auch wenn Sie selbst nicht vor Ort sein können." },
       { h3: "Angehörige", text: "Wenn die Kraft fehlt, alles selbst durchzugehen, übernehmen wir die Arbeit in Absprache mit der Familie." },
       { h3: "Vermieter", text: "Nach dem Tod eines Mieters räumen wir die Wohnung in Abstimmung mit den Erben." },
-      { h3: "Betreuer", text: "Für gesetzliche Betreuer übernehmen wir die Räumung und stimmen jeden Schritt ab." },
-      { h3: "Vor dem Hausverkauf", text: "Leere Räume braucht es für Besichtigungen und die Übergabe an die Käufer." },
+      { h3: "Betreuer", text: "Stirbt jemand, den ein Betreuer begleitet hat, räumen wir in Absprache mit Betreuer und Erben." },
+      { h3: "Vor dem Hausverkauf", text: "Makler und Käufer wollen das Haus leer sehen. Wir räumen so, dass der Notartermin nicht wackelt." },
       { h3: "Bei stark vermüllten Wohnungen", text: "Auch wenn eine Wohnung im Nachlass stark vermüllt ist, räumen wir sie diskret." },
     ],
   },
@@ -422,35 +419,35 @@ export const nachlassaufloesung: SubPage = {
   steps: {
     h2: "So läuft die Nachlassauflösung ab",
     items: [
-      { title: "Gespräch", text: "Sie schildern uns die Lage am Telefon oder per WhatsApp, gern mit Fotos." },
+      { title: "Gespräch", text: "Rufen Sie an, wenn es für Sie passt. Ein erstes Gespräch geht auch ohne Fotos." },
       { title: "Besichtigung", text: "Wir sehen uns die Räume an und legen mit Ihnen fest, was bleibt und was beiseitegelegt wird." },
-      { title: "Festpreis", text: "Sie bekommen ein verbindliches Angebot. Der Preis steht vorher fest." },
-      { title: "Räumung und Übergabe", text: "Wir räumen, trennen und entsorgen und übergeben die Räume besenrein." },
+      { title: "Festpreis", text: "Sie bekommen einen Festpreis, den Sie in Ruhe mit Ihren Miterben abstimmen können, bevor Sie zusagen." },
+      { title: "Räumung und Übergabe", text: "Wir räumen, sortieren Verwertbares aus und übergeben Haus oder Wohnung besenrein, bereit für Verkauf oder Vermietung." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Was Erben bei uns erwarten können",
     items: [
       { title: "Mit Rücksicht", text: "Wir nehmen uns Zeit und gehen sorgfältig mit dem um, was der Verstorbene hinterlassen hat." },
-      { title: "Erfahren", text: "Über 270 Projekte in der Region." },
-      { title: "Ein Festpreis", text: "Der Preis steht nach der Besichtigung fest, Abtransport und Entsorgung sind enthalten." },
+      { title: "Für Erbengemeinschaften", text: "Wir sprechen mit allen, die mitentscheiden, und halten fest, was vereinbart ist." },
+      { title: "Auch aus der Ferne", text: "Wohnen Sie weit weg, reicht ein Termin vor Ort. Den Stand erfahren Sie über Fotos per WhatsApp." },
     ],
   },
   local: {
     h2: "Nachlassauflösung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus übernehmen wir Nachlassauflösungen ${region}.`,
+      "Nachlässe räumen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu, oft in Häusern, in denen jemand jahrzehntelang gelebt hat. Dann ist auch der Dachboden voll, und in der Garage steht noch die Werkbank.",
       "Elternhaus am Ammersee, Wohnung in Augsburg oder Bauernhaus im Allgäu: Wir räumen und übergeben besenrein, auch wenn Sie selbst weit weg wohnen.",
     ],
   },
   faqs: [
     {
       q: "Was kostet eine Nachlassauflösung?",
-      a: "Das hängt von Größe, Menge, Zugang und Entsorgung ab. Nach der Besichtigung oder anhand von Fotos bekommen Sie einen verbindlichen Festpreis.",
+      a: "Die Menge entscheidet, und bei einem Nachlass ist es oft ein ganzes Haus mit Keller, Dachboden und Garage. Dazu kommen Zugang und Entsorgung. Nach der Besichtigung steht der Preis fest.",
     },
     {
       q: "Muss ich bei der Räumung dabei sein?",
-      a: "Nein. Nach Besichtigung und Schlüsselübergabe räumen wir allein und halten Sie per Telefon oder WhatsApp auf dem Laufenden.",
+      a: "Nein. Wir gehen vorher gemeinsam durch die Räume und räumen danach allein. Fotos vom Zwischenstand schicken wir Ihnen per WhatsApp.",
     },
     {
       q: "Was passiert mit persönlichen Dokumenten und Fotos?",
@@ -458,7 +455,7 @@ export const nachlassaufloesung: SubPage = {
     },
     {
       q: "Wie schnell können Sie räumen?",
-      a: "Eine Besichtigung geht meist kurzfristig. Den Räumtermin legen wir nach Ihren Wünschen fest, oft sind es nur wenige Tage.",
+      a: "Das bestimmen Sie. Manche Erben brauchen erst Zeit, bei anderen steht schon der Verkauf an. Nach der Besichtigung finden wir einen Räumtag, der passt.",
     },
     {
       q: "Räumen Sie auch ein ganzes Haus?",
@@ -505,7 +502,7 @@ export const kellerEntruempelung: SubPage = {
       },
       {
         h3: "Fachgerechte Entsorgung",
-        text: "Holz, Metall, Elektrogeräte und Restmüll trennen wir und geben sie bei zugelassenen Entsorgern ab. Sie müssen nichts zum Wertstoffhof fahren.",
+        text: "Alte Farbeimer, Fahrräder, Kartons und Bretter sortieren wir nach Abfallart. Sie müssen nichts zum Wertstoffhof fahren.",
       },
     ],
   },
@@ -514,7 +511,7 @@ export const kellerEntruempelung: SubPage = {
     items: [
       { h3: "Wenn es einfach zu viel wird", text: "Über Jahre sammelt sich viel an. Wir räumen es weg, Sie müssen nichts selbst tragen." },
       { h3: "Vor dem Umzug", text: "Was nicht mit in die neue Wohnung soll, holen wir vorher ab." },
-      { h3: "Vor dem Hausverkauf", text: "Leere Nebenräume braucht es für Besichtigungen und die Übergabe." },
+      { h3: "Vor dem Hausverkauf", text: "Ein vollgestellter Keller wirkt kleiner, als er ist. Leer zeigt er sich bei der Besichtigung besser." },
       { h3: "Vor dem Dachausbau", text: "Erst räumen wir den Dachboden, dann kann der Ausbau starten. Den Trockenbau übernehmen wir auf Wunsch auch." },
       { h3: "Auf Wunsch der Hausverwaltung", text: "Wenn Kellerabteile oder Gemeinschaftsräume geräumt werden müssen, erledigen wir das zum Termin." },
       { h3: "Im Erbfall", text: "Keller, Dachboden und Garage im Elternhaus räumen wir auch als Teil einer Nachlassauflösung." },
@@ -539,22 +536,22 @@ export const kellerEntruempelung: SubPage = {
     items: [
       { title: "Fotos schicken", text: "Schicken Sie uns Fotos per WhatsApp. Für kleine Räume reicht das oft für ein Angebot." },
       { title: "Festpreis", text: "Sie bekommen ein verbindliches Angebot, Abtransport und Entsorgung inklusive. Bei größeren Mengen sehen wir es uns vorher an." },
-      { title: "Termin", text: "Wir kommen zum vereinbarten Termin, oft schon innerhalb weniger Tage." },
-      { title: "Räumen und übergeben", text: "Wir räumen, trennen und entsorgen und übergeben besenrein." },
+      { title: "Termin", text: "Ein einzelnes Kellerabteil ist meist schnell erledigt. Den Termin legen wir so, wie es Ihnen passt." },
+      { title: "Räumen und übergeben", text: "Wir tragen alles hinaus, trennen nach Holz, Metall, Elektro und Restmüll und kehren zum Schluss aus." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Warum sich das auch für einen Raum lohnt",
     items: [
       { title: "Auch kleine Aufträge", text: "Ein einzelnes Kellerabteil ist uns nicht zu wenig." },
       { title: "Schnelle Termine", text: "Die Räumung klappt oft schon innerhalb weniger Tage." },
-      { title: "Ein Festpreis", text: "Der Preis steht vorher fest, Abtransport und Entsorgung sind enthalten." },
+      { title: "Wenig Aufwand für Sie", text: "Sie zeigen, was raus soll. Tragen, Sortieren und die Fahrten zu den Annahmestellen erledigen wir." },
     ],
   },
   local: {
     h2: "Entrümpelung in Landsberg, Kaufering und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus räumen wir Keller, Dachböden und Garagen ${region}.`,
+      "Zuletzt haben wir in Schondorf am Ammersee ein Kellerabteil geräumt und in Untermeitingen einen Dachboden entrümpelt. Die Fotos zeigen wir bei den Referenzen unter Entrümpelung.",
       "Kellerabteil in Kaufering, Dachboden am Ammersee oder Doppelgarage in Buchloe: Schicken Sie uns Fotos, wir melden uns mit einem Preis.",
     ],
   },
@@ -565,7 +562,7 @@ export const kellerEntruempelung: SubPage = {
     },
     {
       q: "Was kostet es, einen Keller zu entrümpeln?",
-      a: "Das hängt von Menge, Zugang und Entsorgung ab. Anhand von Fotos oder nach einer Besichtigung bekommen Sie einen verbindlichen Festpreis.",
+      a: "Bei Keller und Dachboden zählen die Menge und die Treppe: Ein Abteil direkt am Ausgang ist schneller leer als ein Spitzboden unter dem Dach. Anhand von Fotos bekommen Sie oft schon einen Festpreis.",
     },
     {
       q: "Muss ich dabei sein?",
@@ -577,7 +574,7 @@ export const kellerEntruempelung: SubPage = {
     },
     {
       q: "Wer entsorgt die Sachen?",
-      a: "Wir. Abtransport, Trennung und fachgerechte Entsorgung sind im Festpreis enthalten.",
+      a: "Wir. Was noch brauchbar ist, legen wir auf Wunsch zur Seite. Alles andere bringen wir getrennt zu den Annahmestellen, die Kosten dafür stecken im Festpreis.",
     },
   ],
 };
@@ -655,7 +652,7 @@ export const containerdienst: SubPage = {
     ],
   },
   steps: {
-    h2: "So läuft es ab",
+    h2: "Vom Stellen bis zur Abholung",
     items: [
       { title: "Besichtigung", text: "Wir sehen uns Räume und Menge an, vor Ort oder anhand Ihrer Fotos per WhatsApp." },
       { title: "Festpreis", text: "Sie bekommen einen Festpreis für die Arbeiten, Container und Entsorgung inklusive." },
@@ -664,17 +661,17 @@ export const containerdienst: SubPage = {
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Warum der Container bei uns mitläuft",
     items: [
-      { title: "Alles aus einer Hand", text: "Wir räumen oder entkernen, befüllen den Container und kümmern uns um die Entsorgung. Sie haben einen Ansprechpartner." },
+      { title: "Von uns befüllt", text: "Wir laden den Container selbst, dicht gepackt und nach Abfallart getrennt. Das spart Volumen und teure Fehlwürfe." },
       { title: "Die richtige Größe", text: "Weil wir die Menge bei der Besichtigung selbst einschätzen, wird weder zu groß bestellt noch nachbestellt." },
-      { title: "Festpreis", text: "Was im Angebot steht, gilt. Container und Entsorgung sind drin." },
+      { title: "Keine Rechnung nach dem Wiegen", text: "Container und Entsorgung stecken im Festpreis, Nachforderungen kommen nicht." },
     ],
   },
   local: {
     h2: "Container und Entsorgung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus übernehmen wir Entrümpelungen und Entkernungen mit Container und Entsorgung ${region}.`,
+      "Container lassen wir von Partnerbetrieben aus der Region stellen, in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu, immer zusammen mit unserer Entrümpelung oder Entkernung.",
       "Bauschutt aus der Entkernung in Kaufering, Sperrmüll aus der Haushaltsauflösung in Augsburg oder Holz vom Schuppen-Abriss im Allgäu: Rufen Sie an, wir besprechen Ihr Projekt.",
     ],
   },
@@ -774,22 +771,22 @@ export const wanddurchbruch: SubPage = {
     items: [
       { title: "Besichtigung", text: "Wir sehen uns Wand, Decke und Leitungen an und klären, ob die Wand trägt." },
       { title: "Statik", text: "Bei tragenden Wänden berechnet ein Statiker die Abfangung, etwa mit Stahlträger oder Sturz." },
-      { title: "Festpreis", text: "Sie bekommen ein verbindliches Angebot, Staubschutz und Entsorgung inklusive." },
+      { title: "Festpreis", text: "Mit der Statik steht auch der Festpreis fest, Staubschutz und Entsorgung inklusive." },
       { title: "Durchbruch und Übergabe", text: "Wir sichern ab, brechen durch, setzen den Träger und übergeben besenrein." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Sicher durch die Wand",
     items: [
-      { title: "Sicher", text: "Tragende Wände nur mit Statiker. An Ihrem Haus wird nicht experimentiert." },
+      { title: "Nur mit Statik", text: "Tragende Wände öffnen wir erst, wenn ein Statiker die Abfangung geplant hat." },
       { title: "Sauber", text: "Staubschutz, Bodenschutz und Absaugung, damit der Rest des Hauses bewohnbar bleibt." },
-      { title: "Aus einer Hand", text: "Durchbruch, Entsorgung und auf Wunsch der neue Boden, alles mit einem Ansprechpartner." },
+      { title: "Danach geht es weiter", text: "Laibungen, Boden und auf Wunsch der neue Belag im Durchgang, alles mit einem Ansprechpartner." },
     ],
   },
   local: {
     h2: "Wanddurchbruch in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Wanddurchbrüche machen wir ${region}: im Altbau in der Landsberger Innenstadt genauso wie im Reihenhaus in Kaufering oder im Einfamilienhaus im Allgäu.`,
+      "Zuletzt haben wir in Hurlach eine Wand entfernt: Erst haben wir die Decke mit Baustützen abgefangen, dann die Wand zurückgebaut.",
       "Altbausanierung mit Durchbruch? Auf Wunsch entkernen wir vorher und verlegen danach den neuen Boden.",
     ],
   },
@@ -804,7 +801,7 @@ export const wanddurchbruch: SubPage = {
     },
     {
       q: "Was kostet ein Wanddurchbruch?",
-      a: "Das hängt von Wandart, Öffnungsbreite und Statik ab. Nach der Besichtigung bekommen Sie einen Festpreis, Staubschutz und Entsorgung inklusive.",
+      a: "Eine Tür in einer nichttragenden Wand ist der einfache Fall. Teurer wird es mit Stahlträger, mit breiter Öffnung oder wenn Leitungen in der Wand liegen. Nach der Besichtigung bekommen Sie einen Festpreis, Staubschutz und Entsorgung inklusive.",
     },
     {
       q: "Wie viel Staub entsteht?",
@@ -888,31 +885,31 @@ export const demontage: SubPage = {
   steps: {
     h2: "So läuft die Demontage ab",
     items: [
-      { title: "Anfrage", text: "Sie sagen uns, was raus soll und bis wann. Per Telefon, WhatsApp oder Formular, gern mit Fotos." },
+      { title: "Anfrage", text: "Schicken Sie uns Fotos von Küche, Bad oder Einbauschränken und sagen Sie, bis wann alles raus sein muss." },
       { title: "Besichtigung", text: "Wir sehen uns die Einbauten an und klären, was entsorgt und was vorsichtig ausgebaut wird." },
-      { title: "Festpreis", text: "Sie bekommen ein schriftliches Angebot mit festem Preis und Termin." },
-      { title: "Demontage und Übergabe", text: "Wir bauen ab, trennen und entsorgen fachgerecht und übergeben die Räume besenrein." },
+      { title: "Festpreis", text: "Sie bekommen einen Festpreis. Teile, die Sie behalten oder verkaufen wollen, stehen extra im Angebot." },
+      { title: "Demontage und Übergabe", text: "Wir bauen ab, tragen alles hinaus und übergeben leere Räume, bereit für Fliesenleger, Installateur oder Küchenbauer." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Was beim Abbau zählt",
     items: [
-      { title: "Alles aus einer Hand", text: "Abbauen, raustragen, entsorgen und auf Wunsch die Entkernung, mit einem Ansprechpartner." },
+      { title: "Raustragen inklusive", text: "Schwere Küchenzeilen, Badewannen oder Heizkörper aus dem dritten Stock zu tragen, gehört bei uns dazu." },
       { title: "Vorsichtig, wo nötig", text: "Was weiterverwendet werden soll, bauen wir so aus, dass es heil bleibt." },
-      { title: "Klare Kosten", text: "Der Preis steht nach der Besichtigung fest, Abtransport und Entsorgung inklusive." },
+      { title: "Danach geht es weiter", text: "Sollen auch Fliesen und Böden raus, machen wir ohne Pause weiter." },
     ],
   },
   local: {
     h2: "Demontage in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus bauen wir Einbauten ab, ${region}.`,
+      "Küchen, Bäder und Einbauschränke bauen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu ab, oft als ersten Schritt vor einer Kernsanierung oder einem Umbau.",
       "Küche im Reihenhaus in Kaufering, Bad im Altbau in Landsberg oder Praxis in Augsburg: Wir bauen ab und übergeben besenrein.",
     ],
   },
   faqs: [
     {
       q: "Was kostet die Demontage einer Küche?",
-      a: "Das hängt von Größe, Zugang und Entsorgung ab. Nach der Besichtigung oder anhand von Fotos bekommen Sie einen verbindlichen Festpreis.",
+      a: "Bei einer Küche zählen Länge, Hochschränke und Geräte, und ob Arbeitsplatte und Fliesenspiegel mit raus sollen. Fotos von der Küche reichen oft für einen Festpreis.",
     },
     {
       q: "Können Sie Teile so ausbauen, dass ich sie wiederverwenden kann?",
@@ -924,7 +921,7 @@ export const demontage: SubPage = {
     },
     {
       q: "Wer kümmert sich um die Entsorgung?",
-      a: "Wir. Abtransport, Trennung und fachgerechte Entsorgung sind im Festpreis enthalten.",
+      a: "Wir. Alte Küchen, Türen und Sanitärobjekte trennen wir nach Holz, Metall, Keramik und Restmüll und bringen sie zu den passenden Annahmestellen. Das ist im Festpreis enthalten.",
     },
     {
       q: "Was passiert nach der Demontage?",
@@ -1003,33 +1000,33 @@ export const bodenEntfernen: SubPage = {
     ],
   },
   steps: {
-    h2: "So läuft es ab",
+    h2: "Vom alten Belag zum freien Untergrund",
     items: [
-      { title: "Anfrage", text: "Sie sagen uns, welche Böden raus sollen und wie groß die Fläche ist. Gern mit Fotos per WhatsApp." },
+      { title: "Anfrage", text: "Nennen Sie uns Räume und ungefähre Quadratmeter. Ein Foto vom Belag hilft, noch besser eines von einer Kante, an der man den Aufbau sieht." },
       { title: "Besichtigung", text: "Wir sehen uns Belag, Aufbau und Untergrund an und sprechen verdächtige Materialien an." },
-      { title: "Festpreis", text: "Sie bekommen ein schriftliches Angebot mit festem Preis und Termin." },
-      { title: "Ausbau und Übergabe", text: "Wir entfernen den Boden, entsorgen den Schutt fachgerecht und übergeben besenrein." },
+      { title: "Festpreis", text: "Im Angebot steht, ob nur der Belag oder auch Estrich und Dämmung rauskommen, mit Festpreis und Termin." },
+      { title: "Ausbau und Übergabe", text: "Wir brechen Belag und Aufbau ab, entfernen Kleberreste und entsorgen den Schutt. Zurück bleibt ein Untergrund, auf dem es weitergehen kann." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Was beim Bodenabbruch zählt",
     items: [
       { title: "Raus und neu aus einer Hand", text: "Alten Boden entfernen und neuen verlegen, mit einem Ansprechpartner." },
       { title: "Sachkunde bei Schadstoffen", text: "Asbesthaltige Beläge und Kleber bauen wir mit Sachkunde nach TRGS 519 aus." },
-      { title: "Klare Kosten", text: "Der Preis steht nach der Besichtigung fest, die Entsorgung ist enthalten." },
+      { title: "Bis zum richtigen Untergrund", text: "Wir nehmen so viel raus, wie der neue Aufbau braucht, und nicht mehr." },
     ],
   },
   local: {
     h2: "Fliesen und Böden entfernen in Landsberg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus entfernen wir Fliesen und Böden, ${region}.`,
+      "Böden nehmen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu heraus, vom einzelnen Bad bis zur ganzen Etage.",
       "Bad in Kaufering, Altbauwohnung in Landsberg oder Einfamilienhaus am Ammersee: Wir nehmen den alten Boden raus und bereiten den Untergrund für das Neue vor.",
     ],
   },
   faqs: [
     {
       q: "Was kostet es, Fliesen oder einen Boden entfernen zu lassen?",
-      a: "Das hängt von Fläche, Belag, Aufbau und Entsorgung ab. Nach der Besichtigung oder anhand von Fotos bekommen Sie einen verbindlichen Festpreis.",
+      a: "Fliesen auf Estrich machen mehr Arbeit als Teppich auf Spanplatte, und mit Estrich und Dämmung wird die Schuttmenge schnell groß. Nach der Besichtigung oder anhand von Fotos bekommen Sie einen Festpreis.",
     },
     {
       q: "Muss der Estrich mit raus?",
@@ -1037,15 +1034,15 @@ export const bodenEntfernen: SubPage = {
     },
     {
       q: "Was ist, wenn im alten Boden Asbest steckt?",
-      a: "Bei Häusern, die vor 1993 gebaut oder modernisiert wurden, sprechen wir verdächtige Beläge und Kleber schon bei der Besichtigung an. Asbesthaltige Materialien bauen wir mit Sachkunde nach TRGS 519 aus und entsorgen sie mit Nachweis.",
+      a: "Verdächtig sind quadratische Floor-Flex-Platten, Cushion-Vinyl und schwarzer Kleber in Häusern, die vor 1993 gebaut oder modernisiert wurden. Bestätigt sich der Verdacht, bauen wir mit Sachkunde nach TRGS 519 aus und entsorgen mit Nachweis.",
     },
     {
       q: "Verlegen Sie danach auch den neuen Boden?",
-      a: "Ja, Laminat und Vinyl verlegen wir selbst. Welche Verlegeart zum Untergrund passt, klären wir bei der Besichtigung.",
+      a: "Ja, Laminat und Vinyl verlegen wir selbst, oft direkt im Anschluss. So liegt der Untergrund nicht lange offen.",
     },
     {
       q: "Wer entsorgt den Schutt?",
-      a: "Wir. Container, Abtransport und fachgerechte Entsorgung sind im Festpreis enthalten.",
+      a: "Wir. Bauschutt ist schwer, deshalb bestellen wir dafür eher kleine Container. Abtransport und Entsorgung sind im Festpreis enthalten.",
     },
   ],
 };
@@ -1096,12 +1093,12 @@ export const rueckbau: SubPage = {
   occasions: {
     h2: "Wann sich ein Rückbau lohnt",
     items: [
-      { h3: "Neue Raumaufteilung", text: "Wände versetzen, Räume zusammenlegen, Durchgänge schaffen. Wo nötig mit Statiker." },
-      { h3: "Vor den Handwerkern", text: "Wir machen den Weg frei für Elektro, Sanitär, Heizung und Trockenbau, damit niemand warten muss." },
+      { h3: "Neue Raumaufteilung", text: "Aus zwei kleinen Zimmern wird ein großes: Die Trennwand kommt raus, bei tragenden Wänden mit Statiker." },
+      { h3: "Vor den Handwerkern", text: "Verkleidungen und Vorsatzschalen kommen ab, damit neue Leitungen verlegt werden können." },
       { h3: "Mieterwechsel", text: "Einbauten des Vormieters zurückbauen, damit die Fläche wieder vermietbar ist." },
       { h3: "Umbau von Gewerbeflächen", text: "Trennwände und Decken raus, damit die Fläche neu geplant werden kann." },
       { h3: "Teilsanierung", text: "Nur ein Raum oder ein Stockwerk wird erneuert, der Rest bleibt unberührt." },
-      { h3: "Nach dem Kauf", text: "Bevor Sie einziehen, bauen wir zurück, was nicht zu Ihren Plänen passt." },
+      { h3: "Nach dem Kauf", text: "Die abgehängte Decke aus den 80ern oder die Holzverkleidung im Flur müssen nicht bleiben." },
     ],
   },
   checklist: {
@@ -1121,31 +1118,31 @@ export const rueckbau: SubPage = {
   steps: {
     h2: "So läuft der Rückbau ab",
     items: [
-      { title: "Anfrage", text: "Sie sagen uns, was weg soll und was stehen bleibt. Per Telefon, WhatsApp oder Formular." },
+      { title: "Anfrage", text: "Markieren Sie auf einem Foto oder Grundriss, was weg soll und was stehen bleibt." },
       { title: "Besichtigung", text: "Wir sehen uns die Bauteile an, klären die Statik und sprechen verdächtige Materialien an." },
-      { title: "Festpreis", text: "Sie bekommen ein schriftliches Angebot mit festem Preis und Termin." },
-      { title: "Rückbau und Übergabe", text: "Wir bauen zurück, trennen und entsorgen fachgerecht und übergeben besenrein." },
+      { title: "Festpreis", text: "Das Angebot listet jedes Bauteil, das zurückgebaut wird, mit Festpreis und Termin. Was stehen bleibt, steht auch drin." },
+      { title: "Rückbau und Übergabe", text: "Wir bauen Bauteil für Bauteil zurück, schützen angrenzende Wände und Böden und übergeben besenrein." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Worauf es beim Rückbau ankommt",
     items: [
       { title: "Schritt für Schritt", text: "Wir bauen kontrolliert zurück, damit der Bestand keinen Schaden nimmt." },
-      { title: "Alles aus einer Hand", text: "Zurückbauen, entsorgen und auf Wunsch neu aufbauen im Trockenbau." },
-      { title: "Klare Kosten", text: "Der Preis steht nach der Besichtigung fest, die Entsorgung ist enthalten." },
+      { title: "Danach neu aufbauen", text: "Wo eine alte Wand rauskam, stellen wir auf Wunsch eine neue im Trockenbau." },
+      { title: "Weg frei für die Gewerke", text: "Elektriker und Installateur finden offene Wände und Decken vor, wenn sie kommen." },
     ],
   },
   local: {
     h2: "Rückbau in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus bauen wir Innenausbau zurück, ${region}.`,
+      "In Türkheim haben wir zuletzt Putz und Schilfrohrmatten von einer alten Holzbalkendecke zurückgebaut, die Fotos stehen bei den Referenzen unter Entkernung.",
       "Altbauwohnung in Landsberg, Büro in Augsburg oder Einfamilienhaus im Allgäu: Wir bauen zurück, was weg muss, und übergeben besenrein.",
     ],
   },
   faqs: [
     {
       q: "Was ist der Unterschied zur Entkernung?",
-      a: "Bei der Entkernung kommt fast der ganze Innenausbau raus, bis der Rohbau frei liegt. Beim Rückbau entfernen wir nur einzelne Bauteile, zum Beispiel eine Wand, eine Decke, eine Treppe oder einen Kamin.",
+      a: "Nach einer Entkernung steht nur noch der Rohbau. Beim Rückbau bestimmen Sie, was geht, etwa eine Wand, eine abgehängte Decke oder eine Treppe. Der Rest bleibt unberührt.",
     },
     {
       q: "Woher wissen Sie, ob eine Wand trägt?",
@@ -1157,7 +1154,7 @@ export const rueckbau: SubPage = {
     },
     {
       q: "Was kostet ein Rückbau?",
-      a: "Das hängt von Bauteilen, Material, Zugang und Schuttmenge ab. Nach der Besichtigung bekommen Sie einen verbindlichen Festpreis.",
+      a: "Den Preis bestimmen Bauteil und Material, also Gipskarton oder Mauerwerk, und ob etwas abgefangen werden muss. Nach der Besichtigung bekommen Sie einen Festpreis.",
     },
     {
       q: "Bauen Sie danach auch neu auf?",
@@ -1242,22 +1239,22 @@ export const abbrucharbeiten: SubPage = {
     items: [
       { title: "Anfrage", text: "Sie sagen uns, was weg soll. Am besten mit Fotos per WhatsApp." },
       { title: "Besichtigung", text: "Wir sehen uns Gebäude, Material und Zufahrt an und sprechen verdächtige Baustoffe an." },
-      { title: "Festpreis", text: "Sie bekommen ein schriftliches Angebot mit festem Preis und Termin." },
-      { title: "Abbruch und Übergabe", text: "Wir brechen ab, trennen und entsorgen fachgerecht und hinterlassen den Platz aufgeräumt." },
+      { title: "Festpreis", text: "Sie bekommen einen Festpreis für Abbruch und Entsorgung, bei einem Eternit-Dach mit dem Asbestausbau." },
+      { title: "Abbruch und Übergabe", text: "Wir brechen ab, trennen Holz, Metall, Dachpappe und Mauerwerk und hinterlassen eine geräumte Fläche." },
     ],
   },
   benefits: {
-    h2: "Was für J&L Bauprojekte spricht",
+    h2: "Was beim Abbruch für uns spricht",
     items: [
-      { title: "Alles aus einer Hand", text: "Ausräumen, abbrechen, Asbest ausbauen und entsorgen, mit einem Ansprechpartner." },
+      { title: "Inhalt und Hülle zusammen", text: "Wir räumen das Gartenhaus aus und brechen es danach ab. Sie müssen vorher nichts rausholen." },
       { title: "Sachkunde nach TRGS 519", text: "Eternit-Platten und andere asbesthaltige Bauteile bauen wir vorschriftsgemäß aus." },
-      { title: "Klare Kosten", text: "Der Preis steht nach der Besichtigung fest, die Entsorgung ist enthalten." },
+      { title: "Platz für Neues", text: "Wir hinterlassen eine geräumte Fläche, auf der Rasen, Beet oder ein neues Gartenhaus folgen kann." },
     ],
   },
   local: {
     h2: "Kleinere Abbrucharbeiten in Landsberg und Umgebung",
     paragraphs: [
-      `Von Landsberg am Lech und Vilgertshofen aus übernehmen wir kleinere Abbrucharbeiten, ${region}.`,
+      "Zuletzt haben wir in Windach einen Holz-Carport abgebaut und in Dießen am Ammersee alte Faserzement-Wellplatten von einem Dach geholt. Kleinere Abbrucharbeiten übernehmen wir in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu.",
       "Gartenhaus in Kaufering, Schuppen am Ammersee oder Nebengebäude im Allgäu: Schicken Sie uns Fotos, wir melden uns mit einem Preis.",
     ],
   },
@@ -1268,7 +1265,7 @@ export const abbrucharbeiten: SubPage = {
     },
     {
       q: "Brauche ich für den Abbruch eine Genehmigung?",
-      a: "Das hängt vom Gebäude ab. Für kleine Gartenhäuser und Schuppen ist oft keine nötig, für größere Gebäude kann eine Anzeige oder Genehmigung bei der Gemeinde vorgeschrieben sein. Im Zweifel fragen Sie beim Bauamt nach, wir sprechen das bei der Besichtigung an.",
+      a: "Für ein freistehendes Gartenhaus meist nicht: Die Bayerische Bauordnung erlaubt den Abbruch niedriger freistehender Gebäude ohne Verfahren. Ist das Gebäude höher oder angebaut, muss der Abbruch einen Monat vorher bei Gemeinde und Bauaufsicht angezeigt werden. Das klären wir bei der Besichtigung.",
     },
     {
       q: "Was passiert mit einem Dach aus Eternit?",
@@ -1280,7 +1277,7 @@ export const abbrucharbeiten: SubPage = {
     },
     {
       q: "Was kostet der Abriss eines Gartenhauses?",
-      a: "Das hängt von Größe, Material, Zufahrt und Entsorgung ab. Anhand von Fotos oder nach der Besichtigung bekommen Sie einen verbindlichen Festpreis.",
+      a: "Ein Holzgartenhaus ist schnell zerlegt. Gemauerte Schuppen oder ein Dach aus Eternit machen mehr Arbeit und kosten in der Entsorgung mehr. Fotos per WhatsApp reichen oft für einen Festpreis.",
     },
   ],
 };
