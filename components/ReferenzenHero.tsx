@@ -19,8 +19,8 @@ export function ReferenzenHero({
   );
 
   return (
-    <section aria-labelledby="seite-titel" className="gallery-wall on-dark bg-putz text-on-dark">
-      <div className="page-x relative mx-auto max-w-page pb-xl pt-[calc(var(--spacing-xxl)+26px)] lg:pt-[calc(var(--spacing-section)+26px)]">
+    <section aria-labelledby="seite-titel" className="gallery-wall on-dark text-on-dark">
+      <div className="page-x relative mx-auto max-w-page pb-xl pt-xxl lg:pt-section">
         <nav aria-label="Brotkrumen" className="text-body-sm text-on-dark-soft">
           <ol className="flex flex-wrap gap-xs">
             {[{ label: "Startseite", href: "/" }, ...crumbs].map((c) => (

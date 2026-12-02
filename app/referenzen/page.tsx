@@ -44,8 +44,8 @@ export default function Referenzen() {
         Zum Inhalt springen
       </a>
       <SiteHeader />
-      <GalleryLights />
-      <main id="inhalt">
+      <main id="inhalt" className="gallery-room bg-putz">
+        <GalleryLights />
         <ReferenzenHero
           crumbs={[{ label: "Referenzen" }]}
           h1="Unsere Referenzen"
@@ -53,7 +53,7 @@ export default function Referenzen() {
           intro="Überzeugen Sie sich von unserer Arbeit. Wählen Sie eine Leistung und sehen Sie Vorher-Nachher-Bilder unserer Projekte aus der Region."
         />
 
-        <section aria-label="Galerien nach Leistung" className="gallery-wall on-dark bg-putz pb-section text-on-dark">
+        <section aria-label="Galerien nach Leistung" className="gallery-wall on-dark pb-section text-on-dark">
           <ul className="gallery-frames page-x mx-auto grid max-w-page gap-xxl md:grid-cols-2 md:gap-xl">
             {leistungen.map((l, i) => {
               const projekte = referenzenFuer(l.slug);

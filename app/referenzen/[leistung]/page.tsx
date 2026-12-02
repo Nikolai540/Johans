@@ -55,8 +55,8 @@ export default async function ReferenzenLeistung({ params }: Props) {
         Zum Inhalt springen
       </a>
       <SiteHeader />
-      <GalleryLights />
-      <main id="inhalt">
+      <main id="inhalt" className="gallery-room bg-putz">
+        <GalleryLights />
         <ReferenzenHero
           crumbs={[{ label: "Referenzen", href: "/referenzen/" }, { label: l.label }]}
           h1={`Referenzen ${l.label}`}
@@ -65,7 +65,7 @@ export default async function ReferenzenLeistung({ params }: Props) {
           aktiv={l.slug}
         />
 
-        <section aria-label={`Projekte ${l.label}`} className="gallery-wall on-dark flow-root bg-putz pb-section text-on-dark">
+        <section aria-label={`Projekte ${l.label}`} className="gallery-wall on-dark flow-root pb-section text-on-dark">
           <div className="page-x mx-auto max-w-page">
             <ReferenzFilter items={items} />
             <p className="mt-xxl text-body-md text-on-dark-soft">
