@@ -51,12 +51,12 @@ export function SiteFooter({ home = "/", bare = false }: { home?: string; bare?:
             <p className="text-title-sm text-on-dark">Unsere Partner</p>
             <ul className="mt-md flex flex-wrap items-center gap-lg">
               <li>
-                <a href="https://awl-zentrum.de" target="_blank" rel="noopener" className="block">
+                <a href="https://awl-zentrum.de" target="_blank" rel="noopener" className="flex min-h-11 items-center">
                   <img src="/images/partner/awl-zentrum.svg" alt="Gelistet bei AWL Zentrum" width={143} height={48} loading="lazy" />
                 </a>
               </li>
               <li>
-                <a href="https://www.auftragsbank.de/" target="_blank" rel="noopener" className="block">
+                <a href="https://www.auftragsbank.de/" target="_blank" rel="noopener" className="flex min-h-11 items-center">
                   <Image src={auftragsbank} alt="auftragsbank" width={143} height={48} className="rounded-[10px] bg-canvas px-xs" />
                 </a>
               </li>

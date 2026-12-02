@@ -104,15 +104,25 @@
 }
 
 :root {
+  /* Putzkacheln, angezeigt in 1536 × 512 px. Unter 1024 px die leichtere 2048er-Fassung, gleicher Maßstab. */
+  --kohleputz: url(/images/allgemein/kohleputz-kachel.webp);
+  --kalkputz: url(/images/allgemein/kalkputz-kachel.webp);
   --t-press: 140ms;
   --t-hover: 180ms;
   --t-ui: 240ms;
   --t-reveal: 800ms;
 }
+@media (width < 64rem) {
+  :root {
+    --kohleputz: url(/images/allgemein/kohleputz-kachel-2048.webp);
+    --kalkputz: url(/images/allgemein/kalkputz-kachel-2048.webp);
+  }
+}
 
 @layer base {
   html {
     scroll-padding-top: var(--spacing-nav);
+    scroll-padding-bottom: var(--consent-h, 0px); /* gesetzt vom Cookie-Banner, solange es offen ist */
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
@@ -120,6 +130,7 @@
     html { scroll-behavior: smooth; }
   }
   body {
+    padding-bottom: var(--consent-h, 0px);
     background-color: var(--color-canvas);
     color: var(--color-body);
     font-family: var(--font-sans);
@@ -209,7 +220,7 @@
      (oder bei Tastaturfokus in der Karte): 1px Rand plus 3px Innenschatten, damit sie dem Radius folgt. */
   /* Dunkle Abschnitte: Kohleputz als nach rechts und unten gespiegelte, nahtlose Kachel (3072 × 1024 px).
      Wiederholt statt gestreckt und in halber Größe gezeigt, damit er auf Retina-Bildschirmen scharf bleibt. */
-  .bg-putz { background: var(--color-surface-dark) url(/images/allgemein/kohleputz-kachel.webp) 0 0 / 1536px 512px repeat; }
+  .bg-putz { background: var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat; }
   /* Karten: helle Putzplatte (::after) liegt auf einer dunklen Putzplatte (::before), die nach rechts unten versetzt ist.
      Die Ecke unten rechts ist abgeschnitten, dort sieht man die dunkle Platte. Der Inhalt liegt über beiden Platten. */
   .card {
@@ -228,7 +239,7 @@
   .card::before {
     inset: 10px -10px -14px 10px;
     z-index: -2;
-    background: var(--color-surface-dark) url(/images/allgemein/kohleputz-kachel.webp) 0 0 / 1536px 512px repeat;
+    background: var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat;
     box-shadow: 0 12px 24px -12px rgb(29 28 26 / 0.5); /* taste-skill-ignore: Plattenschatten auf Kundenwunsch */
   }
   .card::after {
@@ -241,7 +252,7 @@
   /* Bilder, die bis in die Ecke reichen, folgen der Schräge */
   .card-cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%); }
   /* Dunkle Karte: Kohleputz auf noch dunklerem Kohleputz */
-  .card-dark::after { background: var(--color-surface-dark) url(/images/allgemein/kohleputz-kachel.webp) 0 0 / 1536px 512px repeat; }
+  .card-dark::after { background: var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat; }
   .card-dark::before { background-color: #0d0c0b; background-blend-mode: multiply; }
 
   /* Orange Leiste oben bei Hover/Fokus; beim Überfahren hebt sich die helle Platte von der dunklen ab */
@@ -264,7 +275,7 @@
    Außerhalb von @layer, damit es die Farb-Utilities bg-canvas usw. überstimmt. */
 :is(section, footer, div, li, article, aside, details):is(.bg-canvas, .bg-surface-soft, .bg-surface-card),
 .card:not(.card-dark)::after {
-  background: var(--color-surface-soft) url(/images/allgemein/kalkputz-kachel.webp) 0 0 / 1536px 512px repeat;
+  background: var(--color-surface-soft) var(--kalkputz) 0 0 / 1536px 512px repeat;
   background-blend-mode: multiply;
 }
 .card:not(.card-dark)::after { background-color: var(--color-canvas); }
@@ -449,7 +460,7 @@ html:has(dialog[open]) { overflow: hidden; }
   /* Kohleputz wie auf der ganzen Seite, oben etwas dunkler (Deckenschatten), unten Kantenschutzleiste */
   background:
     linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 50%),
-    var(--color-surface-dark) url(/images/allgemein/kohleputz-kachel.webp) 0 0 / 1536px 512px repeat;
+    var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat;
   box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.16), inset 0 -2px 0 rgb(0 0 0 / 0.35);
 }
 .soffit {
@@ -463,7 +474,7 @@ html:has(dialog[open]) { overflow: hidden; }
   /* gleicher Putz, von unten gesehen etwas heller als die Front, zur Wand hin dunkler */
   background:
     linear-gradient(to bottom, rgb(255 255 255 / 0.07), rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.4)),
-    var(--color-surface-dark) url(/images/allgemein/kohleputz-kachel.webp) 0 13px / 1536px 512px repeat;
+    var(--color-surface-dark) var(--kohleputz) 0 13px / 1536px 512px repeat;
 }
 .soffit::after { /* Fuge zwischen Kasten und Wand */
   content: "";
@@ -530,15 +541,14 @@ html:has(dialog[open]) { overflow: hidden; }
   }
 }
 
-/* Instagram-Logo als plastische App-Kachel: leicht gekippt, Glanz oben, Kante unten, Schatten auf der Wand.
-   Beim Überfahren richtet sie sich auf und hebt sich etwas an. */
+/* Instagram-Logo als plastische App-Kachel: Glanz oben, Kante unten, Schatten auf der Wand.
+   Beim Überfahren hebt sie sich etwas an. */
 .ig-tile {
   position: relative;
   display: block;
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  transform: perspective(300px) rotateX(10deg) rotateY(-14deg);
   box-shadow:
     0 2px 0 rgb(80 10 60 / 0.9),        /* Kachelkante */
     0 4px 0 rgb(40 5 30 / 0.7),
@@ -558,7 +568,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (hover: hover) and (pointer: fine) {
   .ig-link:hover .ig-tile {
-    transform: perspective(300px) rotateX(0deg) rotateY(0deg) translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 2px 0 rgb(80 10 60 / 0.9), 0 4px 0 rgb(40 5 30 / 0.7), 0 20px 22px -6px rgb(0 0 0 / 0.75), 0 34px 36px -14px rgb(0 0 0 / 0.5);
   }
 }

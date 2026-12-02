@@ -19,7 +19,7 @@ export function Faq({ extra = [] }: { extra?: { q: string; a: string }[] }) {
         <div className="relative pb-xxl lg:order-2 lg:col-span-6 lg:col-start-7 lg:self-start lg:py-section">
           <div className="lg:sticky lg:top-[calc(var(--spacing-nav)+var(--spacing-xl))]">
             <div className="relative aspect-[4/5] overflow-hidden bg-surface-card lg:aspect-[1/1]">
-              <Image src={tall.src} alt={tall.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" placeholder="blur" className="object-cover object-[60%_50%]" />
+              <Image src={tall.src} alt={tall.alt} fill sizes="(min-width: 1024px) 60vw, 160vw" placeholder="blur" className="object-cover object-[60%_50%]" />
             </div>
           </div>
         </div>

@@ -37,15 +37,21 @@ function linkWords(paragraphs: string[], targets: [string, string][]) {
 
 type Link = { href: string; label: string };
 
-const list = (links: Link[]) =>
-  links.map((l, i) => (
-    <span key={l.href}>
-      <a href={l.href} className="link link-underlined font-bold text-ink">
-        {l.label}
-      </a>
-      {i < links.length - 2 ? ", " : i === links.length - 2 ? " und " : "."}
-    </span>
-  ));
+// Als Liste statt im Fließtext: jeder Link mindestens 44 px hoch, damit man auf dem Handy den richtigen trifft
+const list = (label: string, links: Link[]) => (
+  <div>
+    <p>{label}</p>
+    <ul className="mt-xxs flex flex-wrap gap-x-md">
+      {links.map((l) => (
+        <li key={l.href}>
+          <a href={l.href} className="link link-underlined inline-flex min-h-11 items-center font-bold text-ink">
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 export function LocalSection({
   h2,
@@ -87,8 +93,8 @@ export function LocalSection({
           ]).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          {related && <p>Speziell für Sie: {list(related)}</p>}
-          <p>Ebenfalls im Angebot: {list(others)}</p>
+          {related && list("Speziell für Sie:", related)}
+          {list("Ebenfalls im Angebot:", others)}
         </div>
       </div>
     </section>
