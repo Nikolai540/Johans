@@ -26,7 +26,7 @@ export const schadstoffe = {
       },
       {
         title: "Streng geregelt",
-        text: "Für Arbeiten mit Asbest schreibt die TRGS 519 eine sachkundige Person, Gefährdungsbeurteilung, Schutzmaßnahmen und eine Anzeige bei der Behörde vor. Die Entsorgung läuft nur mit Nachweis.",
+        text: "Für Asbest schreibt die TRGS 519 eine sachkundige Person, Gefährdungsbeurteilung, Schutzmaßnahmen und eine Anzeige bei der Behörde vor. Für alte Mineralwolle gilt eine eigene Regel, die TRGS 521. Entsorgt wird beides nur mit Nachweis.",
       },
       {
         title: "Teuer, wenn es schiefgeht",
@@ -35,7 +35,7 @@ export const schadstoffe = {
     ],
     years: [
       { value: "1993", label: "Seitdem sind Herstellung und Verwendung von Asbest in Deutschland verboten." },
-      { value: "1996", label: "Mineralwolle, die vorher hergestellt wurde, gilt als krebsverdächtig." },
+      { value: "1996", label: "Mineralwolle, die vorher hergestellt wurde, gilt als krebsverdächtig. Seit 2000 ist sie verboten." },
       { value: "1989", label: "Seitdem ist PCB verboten. Vorher steckte es in dauerelastischen Fugen." },
     ],
   },
@@ -76,7 +76,7 @@ export const schadstoffe = {
         recognize:
           "Entscheidend ist das Herstellungsjahr. Mineralwolle, die zwischen 1996 und 2000 ohne RAL-Gütezeichen eingebaut wurde, ist ebenfalls verdächtig. Lässt sich das Alter nicht klären, wird sie wie alte Mineralwolle behandelt.",
         ours:
-          "Den Ausbau erledigen wir nach TRGS 521: staubarm, mit Schutzausrüstung, direkt in reißfeste Säcke verpackt. Alte KMF-Mineralwolle geben wir bei zugelassenen Annahmestellen ab. In den Bauschutt oder auf den Wertstoffhof darf sie nicht.",
+          "Für alte Mineralwolle gilt nicht die Asbest-Regel TRGS 519, sondern die TRGS 521. Vor dem Ausbau beurteilen wir, wie viel Faserstaub entstehen kann. Danach richten sich Schutzausrüstung und Abschottung. Wir arbeiten staubarm und verpacken die Wolle direkt in reißfeste Säcke. Wieder einbauen darf man sie nicht, und in den Bauschutt oder auf den Wertstoffhof darf sie auch nicht. Wir geben sie bei zugelassenen Annahmestellen ab.",
       },
       {
         id: "pak-pcb",
@@ -150,7 +150,7 @@ export const schadstoffe = {
     h2: "Asbestsanierung in Landsberg am Lech und Umgebung",
     paragraphs: [
       "Von Landsberg am Lech und Vilgertshofen aus bauen wir Asbest, alte Mineralwolle und PAK-haltige Kleber aus. Wir fahren nach Kaufering, Buchloe, in die Ammersee-Region, nach Mindelheim, Augsburg, Schongau und ins Allgäu.",
-      "Floor-Flex-Platten im Reihenhaus in Kaufering, Eternitplatten an der Garage in Buchloe oder alte Dämmung im Dachboden am Ammersee: Wir prüfen den Verdacht, zeigen die Arbeiten bei der Behörde an und entsorgen mit Nachweis. Ihr Ort fehlt? Rufen Sie einfach an.",
+      "Floor-Flex-Platten im Reihenhaus in Kaufering, Eternitplatten an der Garage in Buchloe oder alte Dämmung im Dachboden am Ammersee: Wir prüfen den Verdacht und entsorgen mit Nachweis. Asbestarbeiten zeigen wir vorher bei der Behörde an, alte Mineralwolle bauen wir nach TRGS 521 aus.",
     ],
   },
   faqs: [
@@ -164,11 +164,11 @@ export const schadstoffe = {
     },
     {
       q: "Was bedeutet TRGS 519?",
-      a: "Die TRGS 519 ist die Technische Regel für Gefahrstoffe zu Asbest. Sie legt fest, wer mit Asbest arbeiten darf, welche Schutzmaßnahmen nötig sind und wie die Arbeiten angezeigt und dokumentiert werden. Wir arbeiten mit Sachkunde nach TRGS 519, Anlage 4.",
+      a: "Die TRGS 519 ist die Technische Regel für Gefahrstoffe zu Asbest. Sie legt fest, wer mit Asbest arbeiten darf, welche Schutzmaßnahmen nötig sind und wie die Arbeiten angezeigt und dokumentiert werden. Wir arbeiten mit Sachkunde nach TRGS 519, Anlage 4. Für alte Mineralwolle gilt die TRGS 519 nicht, dafür gibt es die TRGS 521.",
     },
     {
       q: "Wie entsorge ich alte KMF-Mineralwolle?",
-      a: "Alte Mineralwolle muss staubdicht in reißfesten Säcken verpackt und bei einer zugelassenen Annahmestelle abgegeben werden. In den Bauschutt oder auf den Wertstoffhof darf sie nicht. Ausbau und Entsorgung übernehmen wir.",
+      a: "Alte Mineralwolle muss staubdicht in reißfesten Säcken verpackt und bei einer zugelassenen Annahmestelle abgegeben werden. In den Bauschutt oder auf den Wertstoffhof darf sie nicht. Für den Ausbau gelten die Schutzmaßnahmen der TRGS 521. Ausbau und Entsorgung übernehmen wir.",
     },
     {
       q: "Ist schwarzer Parkettkleber gefährlich?",

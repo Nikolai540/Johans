@@ -47,7 +47,7 @@ const reasons = [
   },
   {
     title: "Sachkunde nach TRGS 519",
-    text: "Asbest und alte Mineralwolle bauen wir mit nachgewiesener Sachkunde aus, mit Gefährdungsbeurteilung, Anzeige bei der Behörde und Entsorgungsnachweis.",
+    text: "Asbest bauen wir mit nachgewiesener Sachkunde aus, mit Gefährdungsbeurteilung, Anzeige bei der Behörde und Entsorgungsnachweis. Für alte Mineralwolle halten wir die eigenen Vorgaben der TRGS 521 ein.",
   },
   {
     title: "Transparente Preise",

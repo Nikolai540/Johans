@@ -697,7 +697,7 @@ export const containerdienst: SubPage = {
     },
     {
       q: "Was passiert mit Asbest und alter Mineralwolle?",
-      a: "Sie kommen nicht in den Bauschutt-Container, sondern werden getrennt verpackt und gesondert entsorgt. Den Ausbau übernehmen wir mit Sachkunde nach TRGS 519.",
+      a: "Beides kommt nicht in den Bauschutt-Container. Asbest bauen wir mit Sachkunde nach TRGS 519 aus, alte Mineralwolle nach den Vorgaben der TRGS 521. Wir verpacken beides staubdicht und geben es getrennt bei zugelassenen Annahmestellen ab.",
     },
   ],
 };
@@ -1153,7 +1153,7 @@ export const rueckbau: SubPage = {
     },
     {
       q: "Was ist mit alter Mineralwolle in Wänden und Decken?",
-      a: "Alte Mineralwolle kann gesundheitsschädliche Fasern enthalten. Wir sprechen sie bei der Besichtigung an und bauen sie mit den nötigen Schutzmaßnahmen aus.",
+      a: "Mineralwolle, die vor 1996 hergestellt wurde, gilt als krebsverdächtig. Für den Ausbau gilt die TRGS 521: Wir arbeiten staubarm, mit Schutzausrüstung, und verpacken die Wolle direkt in reißfeste Säcke. Wieder einbauen darf man sie nicht.",
     },
     {
       q: "Was kostet ein Rückbau?",

@@ -98,7 +98,7 @@ export const entkernung: SubPage = {
       {
         id: "schadstoffsanierung",
         h3: "Asbest und alte Mineralwolle",
-        text: "Steckt Asbest oder alte Mineralwolle im Bestand, bauen wir sie mit Sachkunde nach TRGS 519 aus. Schutzmaßnahmen und Entsorgungsnachweis gehören dazu. Verdächtige Baustoffe sprechen wir schon bei der Besichtigung an.",
+        text: "Asbest bauen wir mit Sachkunde nach TRGS 519 aus und zeigen die Arbeiten vorher bei der Behörde an. Für alte Mineralwolle gilt die TRGS 521 mit eigenen Schutzmaßnahmen, je nachdem, wie viel Staub entsteht. Verdächtige Baustoffe sprechen wir schon bei der Besichtigung an.",
         link: { href: pages.schadstoffe.href, label: "Alles zur Schadstoffsanierung" },
       },
     ],

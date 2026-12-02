@@ -53,7 +53,7 @@ export const services: Record<ServiceId, Service> = {
     id: "schadstoffsanierung",
     name: "Schadstoffsanierung",
     short: "Asbest und alte Mineralwolle",
-    text: "Asbestsanierung nach TRGS 519: Asbest in alten Bodenbelägen, Klebern, Putz oder Eternit-Platten bauen wir mit Sachkunde nach Anlage 4 aus, alte Mineralwolle ebenso. Mit Gefährdungsbeurteilung, festen Schutzmaßnahmen und Entsorgungsnachweis.",
+    text: "Asbest in alten Bodenbelägen, Klebern, Putz oder Eternit-Platten bauen wir nach TRGS 519 aus: mit Sachkunde nach Anlage 4, Anzeige bei der Behörde und Entsorgungsnachweis. Für alte Mineralwolle gilt eine eigene Regel, die TRGS 521. Danach richten sich Schutzausrüstung und Abschottung nach der Staubbelastung.",
   },
   renovierung: {
     id: "renovierung",
@@ -141,7 +141,7 @@ export const serviceCategories: {
   {
     id: "schadstoffe",
     name: "Schadstoffsanierung",
-    text: "Viele Häuser, die zwischen 1950 und 1995 gebaut oder modernisiert wurden, enthalten heute verbotene Baustoffe. Zum Problem wird das beim Umbau. Asbestsanierung nach TRGS 519 und der Ausbau alter Mineralwolle gehören bei uns dazu, mit Schutzmaßnahmen und Entsorgungsnachweis.",
+    text: "Viele Häuser, die zwischen 1950 und 1995 gebaut oder modernisiert wurden, enthalten heute verbotene Baustoffe. Zum Problem wird das beim Umbau. Asbest bauen wir nach TRGS 519 aus, alte Mineralwolle nach TRGS 521, jeweils mit den vorgeschriebenen Schutzmaßnahmen und Entsorgungsnachweis.",
     items: [
       { name: "Asbest", short: "Bodenbeläge, Kleber, Putz, Eternit-Platten" },
       { name: "Alte Mineralwolle (KMF)", short: "Dämmung aus der Zeit vor 1996" },
