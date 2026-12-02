@@ -36,12 +36,15 @@ export type SubPage = {
   faqs: { q: string; a: string }[];
   /** Spezialseiten zu diesem Bereich, verlinkt im Abschnitt "Lokal" */
   related?: { href: string; label: string }[];
+  /** Referenz-Galerie zur Leistung: „Referenzen“ im Lokal-Text wird dorthin verlinkt */
+  referenzen?: string;
 };
 
 export const entkernung: SubPage = {
   path: pages.entkernung.href,
+  referenzen: "/referenzen/entkernung/",
   name: pages.entkernung.full,
-  title: "Entkernung, Abbruch & Rückbau in Landsberg am Lech | J&L Bauprojekte",
+  title: "Entkernung, Abbruch & Rückbau in Landsberg | J&L Bauprojekte",
   description:
     "Entkernung bis auf den Rohbau, Abbruch und Rückbau in Landsberg am Lech, Kaufering, Buchloe, Augsburg und im Allgäu. Sortenrein entsorgt, besenrein übergeben, Festpreis nach Besichtigung.",
   h1: "Entkernung, Abbruch & Rückbau in Landsberg am Lech",
@@ -206,8 +209,9 @@ export const entkernung: SubPage = {
 
 export const entruempelung: SubPage = {
   path: pages.entruempelung.href,
+  referenzen: "/referenzen/entruempelung/",
   name: pages.entruempelung.full,
-  title: "Entrümpelung & Haushaltsauflösung in Landsberg am Lech | J&L Bauprojekte",
+  title: "Entrümpelung, Haushaltsauflösung Landsberg | J&L Bauprojekte",
   description:
     "Entrümpelung und Haushaltsauflösung in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu. Besenreine Übergabe, Festpreis nach Besichtigung.",
   h1: "Entrümpelung & Haushaltsauflösung in Landsberg am Lech",
@@ -379,8 +383,9 @@ export const entruempelung: SubPage = {
 // Umzüge und Klebevinyl bewusst vorsichtig formuliert: Umfang, Fahrzeuge und Verlegeart werden bei der Besichtigung geklärt.
 export const renovierung: SubPage = {
   path: pages.renovierung.href,
+  referenzen: "/referenzen/renovierung/",
   name: pages.renovierung.full,
-  title: "Renovierung in Landsberg am Lech: Trockenbau, Boden & Umzug | J&L Bauprojekte",
+  title: "Renovierung Landsberg: Trockenbau & Boden | J&L Bauprojekte",
   description:
     "Renovierung aus einer Hand: Trockenbau, Laminat- und Vinylböden, Umzüge. In Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu, Festpreis nach Besichtigung.",
   h1: "Renovierung in Landsberg am Lech: Trockenbau, Böden & Umzug aus einer Hand",

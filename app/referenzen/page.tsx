@@ -13,7 +13,7 @@ import { leistungen, referenzenFuer, titelbilder } from "@/lib/referenzen";
 import { site } from "@/lib/site";
 
 const path = "/referenzen/";
-const title = `Referenzen: Entkernung, Entrümpelung, Renovierung & Sanierung | ${site.name}`;
+const title = `Referenzen: Entrümpelung, Entkernung & mehr | ${site.name}`;
 const description =
   "Vorher-Nachher-Bilder unserer Projekte im Raum Landsberg am Lech: Entkernung, Entrümpelung, Renovierung und Schadstoffsanierung.";
 

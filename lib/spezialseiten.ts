@@ -6,8 +6,9 @@ import type { SubPage } from "./subpages";
 
 export const gewerbeaufloesung: SubPage = {
   path: "/gewerbeaufloesung/",
+  referenzen: "/referenzen/entruempelung/",
   name: "Gewerbeauflösung & Betriebsauflösung",
-  title: "Gewerbeauflösung & Betriebsauflösung in Landsberg und Augsburg | J&L Bauprojekte",
+  title: "Gewerbeauflösung in Landsberg & Augsburg | J&L Bauprojekte",
   description:
     "Gewerbeauflösung, Firmenauflösung und Büroentrümpelung in Landsberg am Lech, Augsburg und im Allgäu: Lager räumen, Demontage, Akten fachgerecht entsorgen, besenreine Übergabe zum Festpreis.",
   h1: "Gewerbeauflösung & Betriebsauflösung in Landsberg am Lech und Augsburg",
@@ -91,7 +92,7 @@ export const gewerbeaufloesung: SubPage = {
   local: {
     h2: "Gewerbeauflösung in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      "Zuletzt haben wir eine Gewerbefläche in München-Laim geräumt: Einrichtung und Restbestände raus aus der Halle, danach war die Fläche leer und besenrein. Meist sind die Wege aber kürzer, in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu.",
+      "Zuletzt haben wir eine Gewerbefläche in München-Laim geräumt: Einrichtung und Restbestände raus aus der Halle, danach war die Fläche leer und besenrein, die Fotos stehen bei den Referenzen. Meist sind die Wege aber kürzer, in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu.",
       "Arztpraxis in Landsberg, Handwerksbetrieb im Allgäu oder Lagerhalle in Augsburg: Wir räumen zum Termin und übergeben besenrein.",
     ],
   },
@@ -122,7 +123,7 @@ export const gewerbeaufloesung: SubPage = {
 export const messie: SubPage = {
   path: "/messie-wohnung-entruempeln/",
   name: "Messie-Wohnung entrümpeln",
-  title: "Messie-Wohnung räumen in Landsberg und Augsburg, diskret | J&L Bauprojekte",
+  title: "Messie-Wohnung räumen in Landsberg | J&L Bauprojekte",
   description:
     "Messie-Entrümpelung und Spezialentrümpelung in Landsberg am Lech, Augsburg und im Allgäu: diskrete Räumung, komplette Entsorgung auch bei Extrem-Müll, fachgerechte Mülltrennung, Festpreis.",
   h1: "Messie-Wohnung räumen in Landsberg am Lech und Augsburg: diskret und respektvoll",
@@ -236,8 +237,9 @@ export const messie: SubPage = {
 
 export const wohnungsaufloesung: SubPage = {
   path: "/wohnungsaufloesung/",
+  referenzen: "/referenzen/entruempelung/",
   name: "Wohnungsauflösung",
-  title: "Wohnungsauflösung in Landsberg am Lech und Augsburg | J&L Bauprojekte",
+  title: "Wohnungsauflösung in Landsberg & Augsburg | J&L Bauprojekte",
   description:
     "Wohnungsauflösung in Landsberg am Lech, Kaufering, Augsburg, am Ammersee und im Allgäu: Mietwohnung oder Eigentumswohnung komplett räumen, Entsorgung inklusive, besenrein zum Übergabetermin, Festpreis nach Besichtigung.",
   h1: "Wohnungsauflösung in Landsberg am Lech: leer und besenrein zum Übergabetermin",
@@ -352,7 +354,7 @@ export const wohnungsaufloesung: SubPage = {
 export const nachlassaufloesung: SubPage = {
   path: "/nachlassaufloesung/",
   name: "Nachlassauflösung nach einem Todesfall",
-  title: "Nachlassauflösung in Landsberg am Lech und Augsburg | J&L Bauprojekte",
+  title: "Nachlassauflösung in Landsberg & Augsburg | J&L Bauprojekte",
   description:
     "Nachlassauflösung und Haushaltsauflösung im Todesfall in Landsberg am Lech, Augsburg, am Ammersee und im Allgäu: Wir räumen mit Rücksicht, legen Dokumente und Erinnerungsstücke beiseite und übergeben besenrein zum Festpreis.",
   h1: "Nachlassauflösung in Landsberg am Lech: in Ruhe und mit Rücksicht",
@@ -466,8 +468,9 @@ export const nachlassaufloesung: SubPage = {
 
 export const kellerEntruempelung: SubPage = {
   path: "/keller-dachboden-garage-entruempeln/",
+  referenzen: "/referenzen/entruempelung/",
   name: "Keller, Dachboden und Garage entrümpeln",
-  title: "Keller, Dachboden & Garage entrümpeln in Landsberg | J&L Bauprojekte",
+  title: "Keller & Dachboden entrümpeln in Landsberg | J&L Bauprojekte",
   description:
     "Kellerentrümpelung, Dachboden räumen und Garage entrümpeln in Landsberg am Lech, Kaufering, Augsburg, am Ammersee und im Allgäu. Auch kleine Aufträge, Entsorgung inklusive, Festpreis nach Fotos oder Besichtigung.",
   h1: "Keller, Dachboden und Garage entrümpeln in Landsberg am Lech",
@@ -583,7 +586,7 @@ export const kellerEntruempelung: SubPage = {
 export const containerdienst: SubPage = {
   path: "/containerdienst/",
   name: "Container & Entsorgung",
-  title: "Container & Entsorgung bei Entrümpelung und Entkernung in Landsberg | J&L Bauprojekte",
+  title: "Container & Entsorgung in Landsberg | J&L Bauprojekte",
   description:
     "Container und Entsorgung inklusive: Bei jeder Entrümpelung und Entkernung in Landsberg am Lech, Augsburg und im Allgäu bestellen wir den passenden Container, befüllen ihn selbst und entsorgen fachgerecht. Im Festpreis enthalten.",
   h1: "Container & Entsorgung bei Entrümpelung und Entkernung",
@@ -701,8 +704,9 @@ export const containerdienst: SubPage = {
 
 export const wanddurchbruch: SubPage = {
   path: "/wanddurchbruch/",
+  referenzen: "/referenzen/entkernung/",
   name: "Wanddurchbruch & Stahlträger",
-  title: "Wanddurchbruch & tragende Wand entfernen in Landsberg | J&L Bauprojekte",
+  title: "Wanddurchbruch & Stahlträger in Landsberg | J&L Bauprojekte",
   description:
     "Wanddurchbruch in Landsberg am Lech, Augsburg und im Allgäu: tragende Wand entfernen mit Statiker, Stahlträger und Sturz einbauen, Grundriss im Altbau ändern. Staubarm, Entsorgung des Bauschutts inklusive.",
   h1: "Wanddurchbruch in Landsberg am Lech: tragende Wände öffnen, Stahlträger einbauen",
@@ -786,7 +790,7 @@ export const wanddurchbruch: SubPage = {
   local: {
     h2: "Wanddurchbruch in Landsberg, Augsburg und Umgebung",
     paragraphs: [
-      "Zuletzt haben wir in Hurlach eine Wand entfernt: Erst haben wir die Decke mit Baustützen abgefangen, dann die Wand zurückgebaut.",
+      "Zuletzt haben wir in Hurlach eine Wand entfernt: Erst haben wir die Decke mit Baustützen abgefangen, dann die Wand zurückgebaut. Vorher und nachher sehen Sie das bei den Referenzen.",
       "Altbausanierung mit Durchbruch? Auf Wunsch entkernen wir vorher und verlegen danach den neuen Boden.",
     ],
   },
@@ -817,7 +821,7 @@ export const wanddurchbruch: SubPage = {
 export const demontage: SubPage = {
   path: "/demontage-einbauten/",
   name: "Demontage von Einbauten",
-  title: "Demontage von Einbauten in Landsberg am Lech | J&L Bauprojekte",
+  title: "Demontage von Einbauten in Landsberg | J&L Bauprojekte",
   description:
     "Küche, Einbauschränke, Türen, Heizkörper und Sanitärobjekte abbauen lassen in Landsberg am Lech, Augsburg, am Ammersee und im Allgäu. Abtransport und Entsorgung inklusive, Festpreis nach Besichtigung.",
   h1: "Demontage von Einbauten in Landsberg am Lech: Küche, Türen, Schränke und mehr",
@@ -933,7 +937,7 @@ export const demontage: SubPage = {
 export const bodenEntfernen: SubPage = {
   path: "/fliesen-boden-entfernen/",
   name: "Fliesen und Boden entfernen",
-  title: "Fliesen & Boden entfernen in Landsberg am Lech | J&L Bauprojekte",
+  title: "Fliesen & Boden entfernen in Landsberg | J&L Bauprojekte",
   description:
     "Fliesen, Estrich, Parkett, Laminat, Teppich und PVC entfernen lassen in Landsberg am Lech, Augsburg, am Ammersee und im Allgäu. Mit Kleber- und Spachtelresten, Entsorgung inklusive, Festpreis nach Besichtigung.",
   h1: "Fliesen und Boden entfernen in Landsberg am Lech",
@@ -1049,8 +1053,9 @@ export const bodenEntfernen: SubPage = {
 
 export const rueckbau: SubPage = {
   path: "/rueckbau-innenausbau/",
+  referenzen: "/referenzen/entkernung/",
   name: "Rückbau von Innenausbau",
-  title: "Rückbau von Innenausbau & Trockenbau in Landsberg | J&L Bauprojekte",
+  title: "Rückbau von Innenausbau in Landsberg | J&L Bauprojekte",
   description:
     "Trockenbauwände, abgehängte Decken, Verkleidungen, Putz und nichttragende Wände zurückbauen in Landsberg am Lech, Augsburg, am Ammersee und im Allgäu. Schritt für Schritt, Entsorgung inklusive, Festpreis nach Besichtigung.",
   h1: "Rückbau von Innenausbau in Landsberg am Lech: Wände, Decken, Verkleidungen",
@@ -1165,8 +1170,9 @@ export const rueckbau: SubPage = {
 
 export const abbrucharbeiten: SubPage = {
   path: "/kleinere-abbrucharbeiten/",
+  referenzen: "/referenzen/",
   name: "Kleinere Abbrucharbeiten",
-  title: "Gartenhaus, Schuppen & Nebengebäude abreißen in Landsberg | J&L Bauprojekte",
+  title: "Gartenhaus & Schuppen abreißen Landsberg | J&L Bauprojekte",
   description:
     "Gartenhaus abreißen, Schuppen abbrechen, kleine Nebengebäude und einzelne Wände abbrechen in Landsberg am Lech, Augsburg, am Ammersee und im Allgäu. Bauschutt entsorgen wir mit, Festpreis nach Besichtigung.",
   h1: "Kleinere Abbrucharbeiten in Landsberg am Lech: Gartenhaus, Schuppen, Nebengebäude",
@@ -1254,7 +1260,7 @@ export const abbrucharbeiten: SubPage = {
   local: {
     h2: "Kleinere Abbrucharbeiten in Landsberg und Umgebung",
     paragraphs: [
-      "Zuletzt haben wir in Windach einen Holz-Carport abgebaut und in Dießen am Ammersee alte Faserzement-Wellplatten von einem Dach geholt. Kleinere Abbrucharbeiten übernehmen wir in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu.",
+      "Zuletzt haben wir in Windach einen Holz-Carport abgebaut und in Dießen am Ammersee alte Faserzement-Wellplatten von einem Dach geholt. Beide Projekte zeigen wir bei den Referenzen. Kleinere Abbrucharbeiten übernehmen wir in Landsberg am Lech, Kaufering, Buchloe, der Ammersee-Region, Mindelheim, Augsburg, Schongau und im Allgäu.",
       "Gartenhaus in Kaufering, Schuppen am Ammersee oder Nebengebäude im Allgäu: Schicken Sie uns Fotos, wir melden uns mit einem Preis.",
     ],
   },

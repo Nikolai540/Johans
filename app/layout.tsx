@@ -16,7 +16,7 @@ const inter = localFont({
   preload: true,
 });
 
-const title = "Entkernung, Entrümpelung & Renovierung in Landsberg am Lech | J&L Bauprojekte";
+const title = "Entkernung & Entrümpelung Landsberg am Lech | J&L Bauprojekte";
 const description =
   "Abbruch, Entkernung, Entrümpelung, Asbestsanierung nach TRGS 519 und Renovierung aus einer Hand. In Landsberg am Lech, Kaufering, Buchloe, Augsburg, Schongau, am Ammersee und im Allgäu. Festpreis nach kostenloser Besichtigung.";
 

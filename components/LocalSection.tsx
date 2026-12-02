@@ -6,7 +6,8 @@ import type { Placeholder } from "@/lib/placeholders";
 import { regionById, type RegionId } from "@/lib/regions";
 
 // "Leistung in Landsberg und Umgebung": Ortsbezug für die Suche plus interne Links.
-// Ortsnamen im Text verlinken auf ihre Einsatzgebiet-Seite, jeder Ort nur beim ersten Vorkommen.
+// Ortsnamen im Text verlinken auf ihre Einsatzgebiet-Seite, „Referenzen“ auf die Referenz-Galerie der Leistung.
+// Jedes Ziel nur beim ersten Vorkommen.
 const towns: [string, RegionId][] = [
   ["Landsberg am Lech", "landsberg"],
   ["Ammersee-Region", "ammersee"],
@@ -16,17 +17,17 @@ const towns: [string, RegionId][] = [
   ["Schongau", "schongau"],
   ["Allgäu", "allgaeu"],
 ];
-const pattern = new RegExp(`(${towns.map(([t]) => t).join("|")})`, "g");
 
-function linkTowns(paragraphs: string[]) {
-  const used = new Set<RegionId>();
+function linkWords(paragraphs: string[], targets: [string, string][]) {
+  const pattern = new RegExp(`(${targets.map(([t]) => t).join("|")})`, "g");
+  const used = new Set<string>();
   return paragraphs.map((p) =>
     p.split(pattern).map((part, i): ReactNode => {
-      const id = towns.find(([t]) => t === part)?.[1];
-      if (!id || used.has(id)) return part;
-      used.add(id);
+      const href = targets.find(([t]) => t === part)?.[1];
+      if (!href || used.has(href)) return part;
+      used.add(href);
       return (
-        <a key={i} href={regionById(id).href} className="link link-underlined text-ink">
+        <a key={i} href={href} className="link link-underlined text-ink">
           {part}
         </a>
       );
@@ -50,12 +51,15 @@ export function LocalSection({
   h2,
   paragraphs,
   related,
+  referenzen,
   others,
   photo,
 }: {
   h2: string;
   paragraphs: string[];
   related?: Link[];
+  /** Referenz-Galerie dieser Leistung */
+  referenzen?: string;
   others: Link[];
   /** zweites Foto der Seite, links unter der Überschrift */
   photo?: Placeholder;
@@ -77,7 +81,10 @@ export function LocalSection({
           )}
         </div>
         <div data-reveal style={{ ["--i" as string]: 1 }} className="space-y-md text-body-md lg:col-span-6 lg:col-start-7">
-          {linkTowns(paragraphs).map((p, i) => (
+          {linkWords(paragraphs, [
+            ...towns.map(([t, id]): [string, string] => [t, regionById(id).href]),
+            ...(referenzen ? [["Referenzen", referenzen] as [string, string]] : []),
+          ]).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
           {related && <p>Speziell für Sie: {list(related)}</p>}

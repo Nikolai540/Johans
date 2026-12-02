@@ -290,6 +290,7 @@ export function ServicePage({ page }: { page: SubPage }) {
           h2={page.local.h2}
           paragraphs={page.local.paragraphs}
           related={page.related}
+          referenzen={page.referenzen}
           others={others.map((o) => ({ href: o.href, label: o.full }))}
           photo={zweitbilder[folderOf(page.path)]}
         />

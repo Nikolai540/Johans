@@ -14,7 +14,7 @@ import { aboutPage, locations, pages, site } from "@/lib/site";
 
 const path = aboutPage.href;
 const firstName = site.owner.split(" ")[0];
-const title = `Über uns: ${site.name} aus Landsberg am Lech | Abbruch, Entkernung & Sanierung`;
+const title = `Über uns: ${site.name} aus Landsberg am Lech`;
 const description = `${site.owner} und ${site.name}: Entrümpelung, Entkernung, Abbruch, Asbestsanierung nach TRGS 519 und neue Böden aus einer Hand, zum Festpreis. Aus Landsberg am Lech für die Region bis ins Allgäu.`;
 
 export const metadata: Metadata = {

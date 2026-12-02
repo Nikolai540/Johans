@@ -96,7 +96,7 @@ export type RegionPage = {
 export const landsbergPage: RegionPage = {
   region: "landsberg",
   locations: ["branch", "main"],
-  title: "Entrümpelung, Entkernung & Renovierung in Landsberg am Lech | J&L Bauprojekte",
+  title: "Entrümpelung & Renovierung in Landsberg | J&L Bauprojekte",
   description:
     "Entrümpelung, Entkernung, Abbruch und Renovierung in Landsberg am Lech, Kaufering, Penzing & Umgebung. Kostenlose Besichtigung, Festpreis.",
   h1: "Entrümpelung, Entkernung & Renovierung in Landsberg am Lech",
@@ -225,7 +225,7 @@ export const landsbergPage: RegionPage = {
 export const ammerseePage: RegionPage = {
   region: "ammersee",
   locations: ["branch", "main"],
-  title: "Haushaltsauflösung & Renovierung am Ammersee | J&L Bauprojekte",
+  title: "Haushaltsauflösung & Renovierung Ammersee | J&L Bauprojekte",
   description:
     "Haushaltsauflösung, Entrümpelung, Renovierung & Bodenverlegung in Dießen, Utting, Schondorf, Greifenberg, Windach & Geltendorf. Diskret, besenrein, Festpreis.",
   h1: "Haushalts\u00adauflösung & Renovierung am Ammersee",
@@ -348,7 +348,7 @@ export const ammerseePage: RegionPage = {
 export const buchloePage: RegionPage = {
   region: "buchloe",
   locations: ["main"],
-  title: "Abbruch, Entrümpelung & Renovierung in Buchloe & Fuchstal | J&L Bauprojekte",
+  title: "Abbruch & Entrümpelung Buchloe, Fuchstal | J&L Bauprojekte",
   description:
     "Abbruch, Entrümpelung & Renovierung in Buchloe, Fuchstal, Denklingen & Vilgertshofen, vom Firmensitz um die Ecke. Kostenlose Besichtigung, Festpreis.",
   h1: "Abbruch, Entrümpelung & Renovierung in Buchloe und Fuchstal",
@@ -472,7 +472,7 @@ export const buchloePage: RegionPage = {
 export const augsburgPage: RegionPage = {
   region: "augsburg",
   locations: ["branch", "main"],
-  title: "Wohnungsauflösung, Entkernung & Renovierung in Augsburg | J&L Bauprojekte",
+  title: "Wohnungsauflösung & Entkernung in Augsburg | J&L Bauprojekte",
   description:
     "Wohnungsauflösung, Entrümpelung, Entkernung & Renovierung in Augsburg, Königsbrunn, Bobingen, Schwabmünchen & Friedberg. Kostenlose Besichtigung, Festpreis.",
   h1: "Wohnungs\u00adauflösung, Entkernung & Renovierung in Augsburg",
@@ -596,7 +596,7 @@ export const augsburgPage: RegionPage = {
 export const schongauPage: RegionPage = {
   region: "schongau",
   locations: ["main", "branch"],
-  title: "Haushaltsauflösung, Rückbau & Renovierung in Schongau | J&L Bauprojekte",
+  title: "Haushaltsauflösung & Rückbau in Schongau | J&L Bauprojekte",
   description:
     "Haushaltsauflösung, Entrümpelung, Rückbau & Renovierung in Schongau, Peiting, Altenstadt, Hohenfurch & Peißenberg. Kostenlose Besichtigung, Festpreis.",
   h1: "Haushalts\u00adauflösung, Rückbau & Renovierung in Schongau",
@@ -712,7 +712,7 @@ export const schongauPage: RegionPage = {
 export const allgaeuPage: RegionPage = {
   region: "allgaeu",
   locations: ["main", "branch"],
-  title: "Entkernung, Entrümpelung & Bodenverlegung im Allgäu | J&L Bauprojekte",
+  title: "Entkernung & Entrümpelung im Allgäu | J&L Bauprojekte",
   description:
     "Entkernung, Entrümpelung, Renovierung & Bodenverlegung in Kaufbeuren, Mindelheim, Marktoberdorf, Bad Wörishofen & Türkheim. Kostenlose Besichtigung, Festpreis.",
   h1: "Entkernung, Entrümpelung & neue Böden im Allgäu",

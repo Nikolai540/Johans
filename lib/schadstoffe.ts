@@ -4,7 +4,7 @@
 // PLATZHALTER: Bestätigen, ob J&L PAK- und PCB-haltige Bauteile selbst ausbaut – dann den Abschnitt "Unser Part" dort konkreter fassen.
 
 export const schadstoffe = {
-  title: "Asbestsanierung nach TRGS 519 in Landsberg: Asbest, KMF & PAK | J&L Bauprojekte",
+  title: "Asbestsanierung nach TRGS 519 in Landsberg | J&L Bauprojekte",
   description:
     "Asbest erkennen, KMF-Mineralwolle entsorgen, PAK im Parkettkleber: Wo Schadstoffe im Altbau stecken und wie eine Asbestsanierung nach TRGS 519 abläuft. Schadstoffsanierung in Landsberg am Lech, Augsburg und im Allgäu.",
   h1: "Asbest und andere Schadstoffe im Altbau: erkennen und sicher sanieren",

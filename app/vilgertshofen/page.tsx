@@ -4,7 +4,7 @@ import { HomePage } from "@/components/HomePage";
 import { locationById, site } from "@/lib/site";
 
 const loc = locationById("vilgertshofen");
-const title = `Entkernung, Entrümpelung & Renovierung in ${loc.town} | ${site.name}`;
+const title = `Abbruch & Entrümpelung in ${loc.town} | ${site.name}`;
 const description =
   "Abbruch, Entkernung, Entrümpelung, Asbestsanierung nach TRGS 519 und Renovierung aus einer Hand. Vom Firmensitz in Vilgertshofen aus in Landsberg am Lech, Kaufering, Buchloe, Augsburg, Schongau, am Ammersee und im Allgäu. Festpreis nach kostenloser Besichtigung.";
 

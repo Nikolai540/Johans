@@ -12,7 +12,7 @@ import { euro, prices } from "@/lib/preise";
 import { pricesPage, site } from "@/lib/site";
 
 const path = pricesPage.href;
-const title = `Preise für Entrümpelung, Entkernung & Sanierung in Landsberg am Lech | ${site.name}`;
+const title = `Preise: Entrümpelung & Entkernung Landsberg | ${site.name}`;
 const description = `Ab-Preise von ${site.name} für Entrümpelung, Haushaltsauflösung, Entkernung, Abbruch, Asbestsanierung, Renovierung, Böden und Container. Inklusive MwSt., verbindlicher Festpreis nach kostenloser Besichtigung.`;
 
 export const metadata: Metadata = {
