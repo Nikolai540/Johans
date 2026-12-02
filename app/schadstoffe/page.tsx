@@ -16,6 +16,7 @@ import { placeholders } from "@/lib/placeholders";
 import { schadstoffe as page } from "@/lib/schadstoffe";
 import { pages, site } from "@/lib/site";
 import { zweitbilder } from "@/lib/zweitbilder";
+import { openGraph } from "@/lib/meta";
 
 const path = pages.schadstoffe.href;
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   title: { absolute: page.title },
   description: page.description,
   alternates: { canonical: path },
-  openGraph: { type: "article", locale: "de_DE", url: path, title: page.title, description: page.description },
+  openGraph: openGraph(path, page.title, page.description, "article"),
 };
 
 export default function Schadstoffe() {

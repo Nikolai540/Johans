@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { serviceOrder, services } from "@/lib/content";
 import { euro, prices } from "@/lib/preise";
 import { pricesPage, site } from "@/lib/site";
+import { openGraph } from "@/lib/meta";
 
 const path = pricesPage.href;
 const title = `Preise: Entrümpelung & Entkernung Landsberg | ${site.name}`;
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { type: "website", locale: "de_DE", url: path, title, description },
+  openGraph: openGraph(path, title, description),
 };
 
 // Einheit als UN/CEFACT-Code für schema.org (MTK = m², MTQ = m³), pauschal ohne Code
