@@ -1,6 +1,10 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+
+// Cloudflare-Bindings (R2, Images) auch unter "next dev" verfügbar machen
+if (isDev) initOpenNextCloudflareForDev();
 
 // Erst nur beobachten (Report-Only): Verstöße erscheinen in der Browser-Konsole, blockiert wird nichts.
 // 'unsafe-inline' bei Skripten, weil Next.js Inline-Skripte schreibt und Nonces alle Seiten dynamisch machen würden.
@@ -53,7 +57,8 @@ const nextConfig: NextConfig = {
     // So sind mehr Anfragen Cache-Treffer, und das Kontingent der Bildoptimierung wird geschont.
     deviceSizes: [640, 828, 1080, 1200, 1920],
     imageSizes: [96, 256, 384],
-    // Statische Importe tragen einen Inhalts-Hash, ändern sich also nie unter derselben URL
+    // Statische Importe tragen einen Inhalts-Hash, ändern sich also nie unter derselben URL.
+    // Auf Cloudflare wird der Wert ignoriert, dort zählt nur "immutable" im Cache-Control.
     minimumCacheTTL: 31536000,
     // Profilbilder der Google-Bewertungen, Next lädt sie auf dem Server und liefert sie von der eigenen Domain aus
     remotePatterns: [new URL("https://lh3.googleusercontent.com/**")],

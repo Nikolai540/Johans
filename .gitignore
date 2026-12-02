@@ -5,6 +5,12 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 .env
+.dev.vars
+
+# Cloudflare (OpenNext, Wrangler)
+.open-next/
+.wrangler/
+cloudflare-env.d.ts
 .taste-skill/inspect/
 .DS_Store
 
