@@ -1,0 +1,27 @@
+// Cloudflare Worker für die Website (Next.js über @opennextjs/cloudflare).
+// Einrichtung und Bereitstellung: README.md, Abschnitt "Bereitstellung auf Cloudflare".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jl-bauprojekte",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // muss gleich "name" sein
+    { "binding": "WORKER_SELF_REFERENCE", "service": "jl-bauprojekte" }
+  ],
+  // Zwischenspeicher für die vorab erzeugten Seiten und den täglichen Neuabruf der Google-Bewertungen
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "jl-bauprojekte-cache" }],
+  // Warteschlange für die zeitgesteuerte Neuerzeugung (revalidate)
+  "durable_objects": {
+    "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
+  // Bildgrößen für next/image über Cloudflare Images
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}

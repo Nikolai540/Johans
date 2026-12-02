@@ -1,4 +1,4 @@
-// Nimmt CSP-Verstöße der Browser an und schreibt sie ins Server-Log (Vercel: Logs, Suche nach "csp-violation").
+// Nimmt CSP-Verstöße der Browser an und schreibt sie ins Server-Log (Cloudflare: Worker, Observability, Suche nach "csp-violation").
 // Zwei Formate: report-to (Chrome, Edge, Safari) schickt ein Array, report-uri (Firefox) ein Objekt mit "csp-report".
 export async function POST(req: Request) {
   const text = await req.text();
