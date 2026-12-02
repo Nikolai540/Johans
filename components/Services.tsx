@@ -69,7 +69,7 @@ export function Services() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes="(min-width: 1024px) 25vw, 100vw"
+                    sizes="(min-width: 1024px) 720px, 100vw"
                     placeholder="blur"
                     className="object-cover [mask-image:linear-gradient(to_bottom,transparent,black_40%)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
                   />

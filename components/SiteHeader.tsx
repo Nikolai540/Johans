@@ -153,17 +153,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-xs">
-          <a href={site.phone.href} className="btn btn-primary hidden xl:inline-flex">
+          <a href={site.phone.href} className="btn btn-primary hidden md:inline-flex">
             <PhoneIcon className="size-4" />
             Jetzt anrufen
           </a>
-          <a href={site.whatsapp} target="_blank" rel="noopener" className="btn btn-whatsapp hidden xl:inline-flex">
+          <a href={site.whatsapp} target="_blank" rel="noopener" className="btn btn-whatsapp hidden md:inline-flex">
             <WhatsAppIcon className="size-5" />
             WhatsApp
           </a>
           <a
             href={site.phone.href}
-            className="btn btn-primary size-11 min-h-11 p-0 xl:hidden"
+            className="btn btn-primary size-11 min-h-11 p-0 md:hidden"
             aria-label={`Jetzt anrufen: ${site.phone.display}`}
           >
             <PhoneIcon className="size-5" />

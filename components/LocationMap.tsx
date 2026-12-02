@@ -24,7 +24,7 @@ export function LocationMap({ location, className }: { location: LocationId; cla
       <button type="button" className="btn btn-primary" onClick={() => setConsent("granted")}>
         Karte laden
       </button>
-      <a href={open} target="_blank" rel="noopener" className="link link-underlined text-title-sm text-ink">
+      <a href={open} target="_blank" rel="noopener" className="link link-underlined inline-flex min-h-11 items-center text-title-sm text-ink">
         In Google Maps öffnen
       </a>
     </div>

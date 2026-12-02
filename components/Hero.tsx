@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { HeroVideo } from "@/components/HeroVideo";
 import { homeCopy } from "@/lib/homes";
 import { photo } from "@/lib/images";
 import { locationById, type LocationId } from "@/lib/site";
@@ -37,17 +36,16 @@ export function Hero({ location }: { location: LocationId }) {
             alt={i === 0 ? p.alt : ""}
             fill
             preload={i === 0}
-            sizes="100vw"
+            // Hochkant füllt das Foto die Bildschirmhöhe: Breite = Höhe × Seitenverhältnis
+            sizes={`(orientation: portrait) ${Math.ceil((100 * p.src.width) / p.src.height)}vh, 100vw`}
             placeholder="blur"
             className={`object-cover ${p.position}`}
           />
         </div>
       ))}
-      {/* Auf hochkant gehaltenen Bildschirmen läuft stattdessen ein kurzes Video ohne Ton (liegt über den Fotos) */}
-      <HeroVideo src="/videos/startseite-hero.mp4" poster="/images/startseite/hero/video-standbild.jpg" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-surface-dark/85 via-surface-dark/50 to-surface-dark/25" />
       {/* Bildtexte über der Abdunklung, mit den Fotos synchron */}
-      <ul aria-hidden className="absolute right-md bottom-xs hidden text-body-sm text-on-dark-soft md:block md:portrait:hidden lg:right-xl">
+      <ul aria-hidden className="absolute right-md bottom-xs hidden text-body-sm text-on-dark-soft md:block lg:right-xl">
         {slides.map((p, i) => (
           <li key={p.caption} className="hero-slide absolute right-0 bottom-0 whitespace-nowrap" style={{ ["--i" as string]: i }}>
             {p.caption}
