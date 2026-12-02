@@ -182,7 +182,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Unterseite der Abkofferung, perspektivisch, mit eingelassenen LED-Spots */}
+      {/* Unterseite der Abkofferung mit eingelassenen LED-Spots */}
       {soffit && (
         <div aria-hidden className="soffit" style={{ opacity: open ? 0 : 1 }}>
           {spotPositions.map((left, i) => (
