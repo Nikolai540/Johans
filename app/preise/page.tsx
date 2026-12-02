@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Contact } from "@/components/Contact";
 import { ArrowIcon } from "@/components/Icons";
-import { JsonLd } from "@/components/JsonLd";
+import { businessId, JsonLd } from "@/components/JsonLd";
 import { MobileActions } from "@/components/MobileActions";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "de_DE", url: path, title, description },
 };
 
+// Einheit als UN/CEFACT-Code für schema.org (MTK = m², MTQ = m³), pauschal ohne Code
+const unitCode = (unit: string) => (unit.startsWith("pro m²") ? "MTK" : unit.startsWith("pro m³") ? "MTQ" : undefined);
+
 const rows = serviceOrder.flatMap((id) => {
   const price = prices[id];
   return price ? [{ id, name: services[id].name, ...price }] : [];
@@ -30,7 +33,26 @@ const rows = serviceOrder.flatMap((id) => {
 export default function Preise() {
   const url = `${site.url}${path}`;
   const schema = [
-    { "@type": "WebPage", "@id": `${url}#seite`, url, name: title, description },
+    { "@type": "WebPage", "@id": `${url}#seite`, url, name: title, description, mainEntity: { "@id": `${url}#preise` } },
+    {
+      // Ab-Preise wie in der Tabelle: minPrice, inklusive MwSt.
+      "@type": "OfferCatalog",
+      "@id": `${url}#preise`,
+      name: "Ab-Preise je Leistung",
+      url,
+      itemListElement: rows.map((r) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: r.name, description: r.note, provider: { "@id": businessId } },
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          minPrice: r.from,
+          priceCurrency: "EUR",
+          valueAddedTaxIncluded: true,
+          unitText: r.unit,
+          unitCode: unitCode(r.unit),
+        },
+      })),
+    },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
