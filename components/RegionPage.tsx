@@ -2,14 +2,16 @@ import Image from "next/image";
 
 import { Contact } from "@/components/Contact";
 import { FaqList } from "@/components/FaqList";
-import { ArrowIcon, PhoneIcon } from "@/components/Icons";
+import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/Icons";
 import { branchId, businessId, faqGraph, JsonLd } from "@/components/JsonLd";
 import { MobileActions } from "@/components/MobileActions";
 import { ServiceLink } from "@/components/ServiceLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { VorherNachher } from "@/components/VorherNachher";
 import { services, type ServiceId } from "@/lib/content";
 import { folderOf, photo } from "@/lib/images";
+import { leistungBySlug, referenzenInRegion } from "@/lib/referenzen";
 import { regionById, regions, type RegionPage as RegionPageData } from "@/lib/regions";
 import { locationById, pages, site } from "@/lib/site";
 
@@ -47,6 +49,7 @@ export function RegionPage({ page }: { page: RegionPageData }) {
   const others = regions.filter((r) => r.id !== region.id);
   const hero = photo(folderOf(region.href), page.hero);
   const local = photo(folderOf(region.href), page.local.photo);
+  const projekte = referenzenInRegion(region.id);
   const url = `${site.url}${region.href}`;
 
   const schema = [
@@ -283,6 +286,56 @@ export function RegionPage({ page }: { page: RegionPageData }) {
               </div>
               <figcaption className="mt-xs text-body-sm text-body">{local.caption}</figcaption>
             </figure>
+          </div>
+        </section>
+
+        {/* Echte Projekte aus der Region (aus lib/referenzen.ts), ohne Projekte entfällt der Abschnitt */}
+        {projekte.length > 0 && (
+          <section aria-labelledby="projekte-titel" className="on-dark bg-putz py-section text-on-dark">
+            <div className="page-x mx-auto max-w-page">
+              <h2 id="projekte-titel" data-reveal className="text-display-md text-on-dark lg:text-display-lg">
+                Projekte aus der Region
+              </h2>
+              <ul className="mt-xxl grid gap-xl lg:grid-cols-2">
+                {projekte.map((r, i) => {
+                  const leistung = leistungBySlug(r.leistung)!;
+                  return (
+                    <li key={r.id} data-reveal style={{ ["--i" as string]: i % 2 }} className="card card-dark flex flex-col">
+                      <VorherNachher r={r} sizes="(min-width: 64rem) 25vw, 50vw" />
+                      <div className="flex flex-1 flex-col gap-xs p-lg">
+                        <h3 className="text-title-lg text-on-dark">{r.titel}</h3>
+                        <p className="flex items-center gap-xs text-body-md text-on-dark">
+                          <PinIcon className="size-4 shrink-0 text-primary" />
+                          {r.ortName}
+                        </p>
+                        <p className="text-body-md text-on-dark-soft">{r.umfang}</p>
+                        <a href={`/referenzen/${r.leistung}/`} className="link link-underlined mt-auto inline-flex min-h-11 items-center gap-xs pt-sm text-title-sm text-on-dark">
+                          Weitere Referenzen {leistung.label}
+                          <ArrowIcon className="size-4" />
+                        </a>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* Gut zu wissen vor Ort */}
+        <section aria-labelledby="vorort-titel" className="bg-canvas py-section">
+          <div className="page-x mx-auto grid max-w-page gap-xxl lg:grid-cols-12 lg:gap-lg">
+            <h2 id="vorort-titel" data-reveal className="text-display-md lg:col-span-4 lg:text-display-lg">
+              {page.facts.h2}
+            </h2>
+            <dl className="grid gap-xl lg:col-span-7 lg:col-start-6">
+              {page.facts.items.map((f, i) => (
+                <div key={f.title} data-reveal style={{ ["--i" as string]: i }} className="border-t border-hairline-strong pt-lg">
+                  <dt className="text-title-lg text-ink">{f.title}</dt>
+                  <dd className="mt-xs max-w-[64ch] text-body-md">{f.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
