@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { leistungBySlug, leistungen, referenzenFuer } from "@/lib/referenzen";
 import { site } from "@/lib/site";
+import { openGraph } from "@/lib/meta";
 
 type Props = { params: Promise<{ leistung: string }> };
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", locale: "de_DE", url: path, title, description },
+    openGraph: openGraph(path, title, description),
   };
 }
 

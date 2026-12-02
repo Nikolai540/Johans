@@ -11,6 +11,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { placeholders } from "@/lib/placeholders";
 import { regions } from "@/lib/regions";
 import { aboutPage, locations, pages, site } from "@/lib/site";
+import { openGraph } from "@/lib/meta";
 
 const path = aboutPage.href;
 const firstName = site.owner.split(" ")[0];
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { type: "website", locale: "de_DE", url: path, title, description },
+  openGraph: openGraph(path, title, description),
 };
 
 // PLATZHALTER: Aussagen zur Arbeitsweise mit dem Inhaber abstimmen; ein persönliches Zitat kann im Abschnitt Philosophie ergänzt werden.

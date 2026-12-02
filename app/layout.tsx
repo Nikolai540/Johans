@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 
 import { CookieBanner } from "@/components/CookieBanner";
 import { businessGraph, JsonLd } from "@/components/JsonLd";
+import { openGraph } from "@/lib/meta";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -25,7 +26,6 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${site.name}` },
   description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
   keywords: [
     "Entkernung Landsberg am Lech",
     "Entrümpelung Landsberg",
@@ -39,16 +39,9 @@ export const metadata: Metadata = {
     "Entrümpelung Schongau",
     "Renovierung Kaufbeuren",
   ],
-  openGraph: {
-    type: "website",
-    locale: "de_DE",
-    url: "/",
-    siteName: site.name,
-    title,
-    description,
-    images: [{ url: "/images/allgemein/landsberg-lechwehr.jpg", width: 1920, height: 989, alt: "Lechwehr in Landsberg am Lech" }],
-  },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/allgemein/landsberg-lechwehr.jpg"] },
+  openGraph: openGraph("/", title, description),
+  // Titel, Text und Bild der Karte leitet Next je Seite aus openGraph ab
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   formatDetection: { telephone: true, email: true, address: true },
   other: {

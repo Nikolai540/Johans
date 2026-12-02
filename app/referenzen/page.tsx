@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { leistungen, referenzenFuer, titelbilder } from "@/lib/referenzen";
 import { site } from "@/lib/site";
+import { openGraph } from "@/lib/meta";
 
 const path = "/referenzen/";
 const title = `Referenzen: Entrümpelung, Entkernung & mehr | ${site.name}`;
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { type: "website", locale: "de_DE", url: path, title, description },
+  openGraph: openGraph(path, title, description),
 };
 
 export default function Referenzen() {
