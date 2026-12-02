@@ -1,9 +1,8 @@
 // Zentrale Firmendaten (NAP: Name, Adresse, Telefon) – übernommen von jlbauprojekte.de.
-// Mit "PLATZHALTER" markierte Werte vor dem Livegang bestätigen bzw. ergänzen.
 
 export const site = {
   name: "J&L Bauprojekte",
-  legalName: "J&L Bauprojekte, Inhaber Johann Schmidt", // PLATZHALTER: Rechtsform bestätigen
+  legalName: "J&L Bauprojekte, Inhaber Johann Schmidt",
   owner: "Johann Schmidt",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://jlbauprojekte.de").replace(/\/$/, ""),
   phone: {
@@ -32,7 +31,6 @@ export const site = {
   },
   // Angaben von der bisherigen Website
   proof: { years: 7, projects: 270, rating: "4,8", reviews: 40 },
-  // PLATZHALTER: Erreichbarkeit bestätigen
   hours: [
     { label: "Montag – Freitag", value: "8:00 – 20:00", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
     { label: "Samstag", value: "8:00 – 17:00", days: ["Saturday"], opens: "08:00", closes: "17:00" },
