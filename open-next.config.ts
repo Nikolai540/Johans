@@ -1,10 +1,9 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
-import doQueue from "@opennextjs/cloudflare/overrides/queue/do-queue";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
-// R2 hält die Seiten, die Warteschlange erzeugt sie nach Ablauf von revalidate neu (Google-Bewertungen, einmal am Tag).
-// Ein Tag-Cache ist nicht nötig, die Seite nutzt kein revalidateTag oder revalidatePath.
+// Alle Seiten entstehen beim Build und liegen als statische Dateien im Worker, ein R2-Speicher ist nicht nötig.
+// Dafür darf keine Seite per revalidate neu erzeugt werden (dieser Cache ist schreibgeschützt).
 export default defineCloudflareConfig({
-  incrementalCache: r2IncrementalCache,
-  queue: doQueue,
+  incrementalCache: staticAssetsIncrementalCache,
+  enableCacheInterception: true,
 });

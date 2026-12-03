@@ -27,21 +27,21 @@ Alle Platzhalter sind im Code mit `PLATZHALTER` markiert:
 
 Die Seite läuft als Cloudflare Worker über [OpenNext](https://opennext.js.org/cloudflare). Konfiguration:
 `wrangler.jsonc` (Worker, Bindings) und `open-next.config.ts` (Zwischenspeicher). Der Worker ist komprimiert
-etwa 1,4 MB groß und passt damit auch in den kostenlosen Workers-Tarif (Grenze 3 MB).
+etwa 6,5 MB groß (komprimiert 1,4 MB). Cloudflare zählt die unkomprimierte Größe, im kostenlosen Tarif
+sind es bis zu 64 MiB.
 
 Einmalig einrichten:
 
-1. Cloudflare-Konto anlegen, im Dashboard R2 aktivieren und den Speicher für die Seiten anlegen:
-   `npx wrangler r2 bucket create jl-bauprojekte-cache`. Der Name muss zu `wrangler.jsonc` passen.
+1. Cloudflare-Konto anlegen. R2 und ein Zahlungsmittel sind nicht nötig, die Seiten liegen als statische Dateien im Worker.
 2. Workers & Pages → Erstellen → Repository importieren, dieses GitHub-Repo wählen.
    - Production Branch: `claude/epic-hypatia-0j2aat`
    - Build-Befehl: `npx opennextjs-cloudflare build`
    - Deploy-Befehl: `npx opennextjs-cloudflare deploy -- --keep-vars`
 3. Variablen eintragen (Namen und Bedeutung in `.env.example`):
    - Unter „Build-Variablen“: `NEXT_PUBLIC_SITE_URL`, `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID`,
-     `GOOGLE_PLACE_ID_VILGERTSHOFEN`. Die Startseiten werden beim Build erzeugt und brauchen die Bewertungen dort schon.
+     `GOOGLE_PLACE_ID_VILGERTSHOFEN`. Die Startseiten holen die Bewertungen beim Build.
    - Im Worker unter Einstellungen → Variablen und Secrets, jeweils als Secret: `RESEND_API_KEY`,
-     `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` und noch einmal die drei Google-Werte für den täglichen Neuabruf.
+     `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Nur das Kontaktformular liest sie zur Laufzeit.
 4. Nach dem ersten Build die Seite unter der Adresse `….workers.dev` prüfen, vor allem das Kontaktformular.
 5. Domain umziehen, die Registrierung und das Postfach bleiben bei all-inkl:
    - In Cloudflare „Domain hinzufügen“, `jlbauprojekte.de`, kostenloser Tarif. Cloudflare übernimmt die
@@ -52,6 +52,13 @@ Einmalig einrichten:
      `www.jlbauprojekte.de` als eigene Domain hinzufügen. Unter Regeln → Redirect Rules die Vorlage
      „Redirect from WWW to root“ anlegen, die Website rechnet mit der Adresse ohne www.
 6. Danach das Projekt bei Vercel trennen, sonst baut jeder Merge doppelt.
+
+Neue Google-Bewertungen erscheinen mit dem nächsten Build, jeder Merge löst einen aus. Einen Zeitplan für Neubauten
+gibt es nicht. Deshalb darf keine Seite `revalidate` nutzen: Der Zwischenspeicher (`open-next.config.ts`) ist
+schreibgeschützt. Soll die Seite einmal am Tag neu entstehen, braucht sie dafür einen R2-Speicher mit Warteschlange.
+
+Im kostenlosen Workers-Tarif darf der Worker 10 ms Rechenzeit pro Anfrage nutzen. Erscheinen im Log Meldungen
+„Worker exceeded resource limits“, wechselt man auf den bezahlten Tarif (5 $ im Monat), am Code ändert sich nichts.
 
 Logs (Fehler beim Mailversand, CSP-Berichte) stehen im Worker unter Observability.
 
