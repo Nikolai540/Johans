@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// Cloudflare-Bindings (R2, Images) auch unter "next dev" verfügbar machen
+// Cloudflare-Bindings (Images) auch unter "next dev" verfügbar machen
 if (isDev) initOpenNextCloudflareForDev();
 
 // Erst nur beobachten (Report-Only): Verstöße erscheinen in der Browser-Konsole, blockiert wird nichts.

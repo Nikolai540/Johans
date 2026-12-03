@@ -22,8 +22,8 @@ export async function getReviews(location: LocationId): Promise<Reviews | null> 
   try {
     const res = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(id)}?languageCode=de`, {
       headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": "rating,userRatingCount,googleMapsUri,reviews" },
-      // Einmal am Tag neu, so bleiben die Abrufe im kostenlosen Kontingent
-      next: { revalidate: 86400 },
+      // Nur beim Build, die Seiten bleiben dadurch ganz statisch. Neue Bewertungen kommen mit dem nächsten Build.
+      cache: "force-cache",
     });
     if (!res.ok) {
       console.error("Google-Bewertungen:", res.status, await res.text());
