@@ -4,13 +4,6 @@ import { regions, type RegionId } from "@/lib/regions";
 import { homeCopy } from "@/lib/homes";
 import { locationById, locations, site, type LocationId } from "@/lib/site";
 
-const facts = [
-  { label: "Standorte", value: `${site.branch.locality} und ${site.address.locality}` },
-  { label: "Erfahrung", value: `${site.proof.years} Jahre, über ${site.proof.projects} Projekte` },
-  { label: "Google-Bewertung", value: `${site.proof.rating} von 5 (${site.proof.reviews} Bewertungen)` },
-  { label: "Ansprechpartner", value: site.owner },
-];
-
 const icons: Record<RegionId, typeof GateIcon> = {
   landsberg: GateIcon,
   ammersee: SailIcon,
@@ -25,6 +18,12 @@ export function Region({ location }: { location: LocationId }) {
   const loc = locationById(location);
   const other = locations.find((l) => l.id !== location)!;
   const copy = homeCopy[location];
+  const facts = [
+    { label: "Standorte", value: `${site.branch.locality} und ${site.address.locality}` },
+    { label: "Erfahrung", value: `${site.proof.years} Jahre, über ${site.proof.projects} Projekte` },
+    { label: "Google-Bewertung", value: copy.rating },
+    { label: "Ansprechpartner", value: site.owner },
+  ];
   return (
     <section id="einsatzgebiet" aria-labelledby="einsatzgebiet-title" className="bg-canvas py-section">
       <div className="page-x mx-auto max-w-page">
@@ -98,7 +97,7 @@ export function Region({ location }: { location: LocationId }) {
                 className="card group flex flex-col p-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink sm:p-xl"
               >
                 <span className="flex items-start justify-between gap-md">
-                  <span className="flex size-14 items-center justify-center rounded-sm bg-surface-soft text-on-primary">
+                  <span className="flex size-14 items-center justify-center rounded-sm bg-surface-strong text-on-primary">
                     <Icon className="size-7" />
                   </span>
                   {r.badge && (

@@ -1,17 +1,21 @@
 import Image from "next/image";
 
 import { Contact } from "@/components/Contact";
+import { FaqList } from "@/components/FaqList";
 import { Gallery } from "@/components/Gallery";
 import { ContainerSizes } from "@/components/ContainerSizes";
-import { ArrowIcon, ChevronIcon, PhoneIcon } from "@/components/Icons";
+import { ArrowIcon, PhoneIcon } from "@/components/Icons";
 import { areaServed, businessId, faqGraph, JsonLd } from "@/components/JsonLd";
+import { LocalSection } from "@/components/LocalSection";
 import { MobileActions } from "@/components/MobileActions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Steps } from "@/components/Steps";
 import { galleries } from "@/lib/gallery";
-import { folderOf, photo } from "@/lib/images";
+import { folderOf, keepRatio, photo } from "@/lib/images";
 import { pages, site } from "@/lib/site";
 import type { SubPage } from "@/lib/subpages";
+import { zweitbilder } from "@/lib/zweitbilder";
 
 export function ServicePage({ page }: { page: SubPage }) {
   const hero = photo(folderOf(page.path), page.hero);
@@ -88,12 +92,11 @@ export function ServicePage({ page }: { page: SubPage }) {
                 </a>
               </div>
               <p data-rise style={{ ["--i" as string]: 3 }} className="mt-lg text-body-sm text-on-dark-soft">
-                {site.proof.rating} von 5 bei {site.proof.reviews} Google-Bewertungen · {site.proof.years} Jahre Erfahrung ·
-                über {site.proof.projects} Projekte
+                {site.proof.years} Jahre Erfahrung · über {site.proof.projects} Projekte
               </p>
             </div>
             <figure className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface-dark-elevated">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface-dark-elevated" style={keepRatio(hero.src)}>
                 <Image src={hero.src} alt={hero.alt} fill preload sizes="(min-width: 1024px) 50vw, 100vw" placeholder="blur" className="object-cover" />
               </div>
               <figcaption className="mt-xs text-body-sm text-on-dark-soft">{hero.caption}</figcaption>
@@ -210,16 +213,44 @@ export function ServicePage({ page }: { page: SubPage }) {
             <h2 id="ablauf-titel" data-reveal className="text-display-md text-on-dark lg:text-display-lg">
               {page.steps.h2}
             </h2>
-            <ol className="mt-xxl grid gap-xl sm:grid-cols-2 lg:grid-cols-4 lg:gap-lg">
-              {page.steps.items.map((s, i) => (
-                <li key={s.title} data-reveal style={{ ["--i" as string]: i % 4 }} className="card card-dark p-lg">
-                  <h3 className="text-title-lg text-on-dark">{s.title}</h3>
-                  <p className="mt-xs text-body-md text-on-dark">{s.text}</p>
-                </li>
-              ))}
-            </ol>
+            <Steps items={page.steps.items} cols="sm:grid-cols-2 lg:grid-cols-4" />
           </div>
         </section>
+
+        {/* Für wen wir arbeiten */}
+        {page.audiences && (
+          <section aria-labelledby="zielgruppen-titel" className="bg-surface-soft py-section">
+            <div className="page-x mx-auto grid max-w-page gap-xxl lg:grid-cols-12 lg:gap-lg">
+              <div className="lg:col-span-5">
+                <div className="lg:sticky lg:top-[calc(var(--spacing-nav)+var(--spacing-xxl))]">
+                  <h2 id="zielgruppen-titel" data-reveal className="text-display-md">
+                    {page.audiences.h2}
+                  </h2>
+                  <p data-reveal style={{ ["--i" as string]: 1 }} className="mt-md max-w-[48ch] text-body-md">
+                    {page.audiences.intro}
+                  </p>
+                </div>
+              </div>
+              <ul className="border-t border-hairline-strong lg:col-span-6 lg:col-start-7">
+                {page.audiences.items.map((a, i) => (
+                  <li key={a.h3} data-reveal style={{ ["--i" as string]: i % 3 }} className="flex gap-md border-b border-hairline-strong py-lg">
+                    <span aria-hidden className="mt-[0.5em] size-2 shrink-0 bg-primary" />
+                    <div>
+                      <h3 className="text-title-md">{a.h3}</h3>
+                      <p className="mt-xxs max-w-[60ch] text-body-md">{a.text}</p>
+                      {a.link && (
+                        <a href={a.link.href} className="link link-underlined mt-xs inline-flex min-h-11 items-center gap-xs text-title-sm text-ink">
+                          {a.link.label}
+                          <ArrowIcon className="size-4" />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* Vorteile + Zahlen */}
         <section aria-labelledby="vorteile-titel" className="bg-canvas py-section">
@@ -230,23 +261,22 @@ export function ServicePage({ page }: { page: SubPage }) {
               </h2>
               <div className="mt-xxl grid gap-xl">
                 {page.benefits.items.map((b, i) => (
-                  <div key={b.title} data-reveal style={{ ["--i" as string]: i }} className="card p-lg">
+                  <div key={b.title} data-reveal style={{ ["--i" as string]: i }} className="border-t border-hairline-strong pt-lg">
                     <h3 className="text-display-sm">{b.title}</h3>
                     <p className="mt-xs max-w-[56ch] text-body-md">{b.text}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <dl className="grid content-start gap-xl lg:col-span-4 lg:col-start-9">
+            <dl className="grid content-start gap-xxl lg:col-span-4 lg:col-start-9 lg:pt-xxl">
               {[
-                { v: site.proof.rating, l: `von 5 Sternen bei ${site.proof.reviews} Google-Bewertungen` },
                 { v: String(site.proof.years), l: "Jahre Erfahrung im Landkreis Landsberg" },
                 { v: `${site.proof.projects}+`, l: "abgeschlossene Projekte" },
               ].map((f, i) => (
-                <div key={f.l} data-reveal style={{ ["--i" as string]: i }} className="card p-lg">
+                <div key={f.l} data-reveal style={{ ["--i" as string]: i }} className="border-l-4 border-primary pl-lg">
                   <dt className="sr-only">{f.l}</dt>
                   <dd>
-                    <span className="block text-display-lg text-ink tabular">{f.v}</span>
+                    <span className="block text-display-xl text-ink tabular">{f.v}</span>
                     <span className="mt-xxs block text-body-md">{f.l}</span>
                   </dd>
                 </div>
@@ -256,42 +286,14 @@ export function ServicePage({ page }: { page: SubPage }) {
         </section>
 
         {/* Lokal */}
-        <section aria-labelledby="lokal-titel" className="bg-surface-soft py-section">
-          <div className="page-x mx-auto grid max-w-page gap-xl lg:grid-cols-12 lg:gap-lg">
-            <h2 id="lokal-titel" data-reveal className="text-display-md lg:col-span-5">
-              {page.local.h2}
-            </h2>
-            <div data-reveal style={{ ["--i" as string]: 1 }} className="space-y-md text-body-md lg:col-span-6 lg:col-start-7">
-              {page.local.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              {page.related && (
-                <p>
-                  Speziell für Sie:{" "}
-                  {page.related.map((r, i) => (
-                    <span key={r.href}>
-                      <a href={r.href} className="link link-underlined font-bold text-ink">
-                        {r.label}
-                      </a>
-                      {i < page.related!.length - 2 ? ", " : i === page.related!.length - 2 ? " und " : "."}
-                    </span>
-                  ))}
-                </p>
-              )}
-              <p>
-                Ebenfalls im Angebot:{" "}
-                {others.map((o, i) => (
-                  <span key={o.href}>
-                    <a href={o.href} className="link link-underlined font-bold text-ink">
-                      {o.full}
-                    </a>
-                    {i < others.length - 2 ? ", " : i === others.length - 2 ? " und " : "."}
-                  </span>
-                ))}
-              </p>
-            </div>
-          </div>
-        </section>
+        <LocalSection
+          h2={page.local.h2}
+          paragraphs={page.local.paragraphs}
+          related={page.related}
+          referenzen={page.referenzen}
+          others={others.map((o) => ({ href: o.href, label: o.full }))}
+          photo={zweitbilder[folderOf(page.path)]}
+        />
 
         {gallery && <Gallery items={gallery} />}
 
@@ -301,16 +303,8 @@ export function ServicePage({ page }: { page: SubPage }) {
             <h2 id="faq-titel" data-reveal className="text-display-md lg:col-span-4 lg:text-display-lg">
               Häufige Fragen
             </h2>
-            <div className="flex flex-col gap-sm lg:col-span-7 lg:col-start-6">
-              {page.faqs.map((f, i) => (
-                <details key={f.q} data-reveal style={{ ["--i" as string]: i % 3 }} className="card group px-lg py-xs">
-                  <summary className="flex min-h-11 cursor-pointer items-start justify-between gap-md py-xs text-ink">
-                    <h3 className="text-title-md">{f.q}</h3>
-                    <ChevronIcon className="mt-xxs size-5 shrink-0 transition-transform duration-[180ms] group-open:rotate-180" />
-                  </summary>
-                  <p className="max-w-[64ch] pt-xs pb-md text-body-md">{f.a}</p>
-                </details>
-              ))}
+            <div className="lg:col-span-7 lg:col-start-6">
+              <FaqList items={page.faqs} name="faq" />
             </div>
           </div>
         </section>

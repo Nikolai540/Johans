@@ -3,17 +3,22 @@ import Image from "next/image";
 import { ConsentSettingsButton } from "@/components/CookieBanner";
 import { Logo } from "@/components/Logo";
 import auftragsbank from "@/public/images/partner/auftragsbank.png";
-import { photo, photos } from "@/lib/images";
+import lnDigital from "@/public/images/partner/ln-digital.png";
+import solaris from "@/public/images/partner/solaris.png";
+import { photos } from "@/lib/images";
 import { nav, serviceNav, site } from "@/lib/site";
 
-/** home: Startseite, auf der der Footer steht – Sprungmarken wie "/#faq" bleiben dann auf dieser Seite */
-export function SiteFooter({ home = "/" }: { home?: string }) {
-  const stamp = photo("allgemein", "landsbergBayertor");
-  const credits = Object.values(photos).map((p) => p.credit);
+/** home: Startseite, auf der der Footer steht – Sprungmarken wie "/#faq" bleiben dann auf dieser Seite.
+ *  bare: ohne den dunklen Block mit Gruß, Adresse und Partnern (Referenzseiten) */
+export function SiteFooter({ home = "/", bare = false }: { home?: string; bare?: boolean }) {
+  // Nur Fotos, die noch wirklich von Wikimedia stammen und genutzt werden: Bayertor (FAQ der Startseite)
+  // und Lechwehr (Vorschaubild beim Teilen). Alle übrigen Bilddateien sind inzwischen eigene Fotos.
+  const credits = [photos.landsbergBayertor, photos.landsbergLechwehr].map((p) => p.credit);
 
   return (
     <footer className="bg-surface-soft pt-section pb-[calc(var(--spacing-xxl)+88px)] lg:pb-xxl">
       <div className="page-x mx-auto max-w-page">
+        {!bare && (
         <div className="on-dark bg-putz relative grid gap-xxl p-lg text-on-dark sm:p-xxl lg:grid-cols-2">
           <div>
             <Logo alt={site.name} className="mb-xl h-auto w-64 max-w-full" />
@@ -46,20 +51,29 @@ export function SiteFooter({ home = "/" }: { home?: string }) {
             <p className="text-title-sm text-on-dark">Unsere Partner</p>
             <ul className="mt-md flex flex-wrap items-center gap-lg">
               <li>
-                <a href="https://awl-zentrum.de" target="_blank" rel="noopener" className="block">
+                <a href="https://awl-zentrum.de" target="_blank" rel="noopener" className="flex min-h-11 items-center">
                   <img src="/images/partner/awl-zentrum.svg" alt="Gelistet bei AWL Zentrum" width={143} height={48} loading="lazy" />
                 </a>
               </li>
               <li>
-                <a href="https://www.auftragsbank.de/" target="_blank" rel="noopener" className="block">
+                <a href="https://www.auftragsbank.de/" target="_blank" rel="noopener" className="flex min-h-11 items-center">
                   <Image src={auftragsbank} alt="auftragsbank" width={143} height={48} className="rounded-[10px] bg-canvas px-xs" />
                 </a>
+              </li>
+              {/* PLATZHALTER: Links zu Solaris und LN digital fehlen noch, dann wie oben in <a target="_blank" rel="noopener"> einpacken */}
+              <li>
+                {/* Helles Logo für dunkle Flächen, darum als einziges ohne weiße Fläche */}
+                <Image src={solaris} alt="Solaris Landsberg am Lech" width={188} height={48} />
+              </li>
+              <li>
+                <Image src={lnDigital} alt="Website von LN digital" width={169} height={48} className="rounded-[10px] bg-canvas px-xs py-xxs" />
               </li>
             </ul>
           </div>
         </div>
+        )}
 
-        <div className="mt-xxl grid gap-xl lg:grid-cols-12">
+        <div className={`grid gap-xl lg:grid-cols-12 ${bare ? "" : "mt-xxl"}`}>
           <nav aria-label="Fußnavigation" className="lg:col-span-4">
             <ul className="grid grid-cols-2 gap-x-lg text-body-md text-ink">
               {[...serviceNav, ...nav].map((l) => (
@@ -87,7 +101,7 @@ export function SiteFooter({ home = "/" }: { home?: string }) {
           <div className="lg:col-span-8">
             <p className="text-title-sm text-ink">Bildnachweise</p>
             <p className="mt-xs text-body-sm text-body">
-              Alle Fotos via Wikimedia Commons; Gewerke-Fotos sind Symbolbilder und zeigen keine Projekte von{" "}
+              Diese Fotos stammen von Wikimedia Commons. Die mit „Symbolbild“ gekennzeichneten zeigen keine Projekte von{" "}
               {site.name}.{" "}
               {credits.map((c, i) => (
                 <span key={c.source}>

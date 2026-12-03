@@ -8,6 +8,7 @@ Next.js 16 (App Router) + Tailwind CSS 4. Design-Tokens aus `DESIGN.md` (BMW cor
 npm install
 npm run dev      # http://localhost:3000
 npm run build && npm start
+npm run preview  # wie auf Cloudflare, http://localhost:8787
 ```
 
 ## Vor dem Livegang ersetzen
@@ -21,6 +22,38 @@ Alle Platzhalter sind im Code mit `PLATZHALTER` markiert:
 | Fotos Schadstoffe und Über uns (einfarbige Platzhalter) | `lib/placeholders.ts`, `public/images/platzhalter/` |
 | Impressum, Datenschutzerklärung | `app/impressum/page.tsx`, `app/datenschutz/page.tsx` |
 | Domain | `.env` → `NEXT_PUBLIC_SITE_URL` |
+
+## Bereitstellung auf Cloudflare
+
+Die Seite läuft als Cloudflare Worker über [OpenNext](https://opennext.js.org/cloudflare). Konfiguration:
+`wrangler.jsonc` (Worker, Bindings) und `open-next.config.ts` (Zwischenspeicher). Der Worker ist komprimiert
+etwa 1,4 MB groß und passt damit auch in den kostenlosen Workers-Tarif (Grenze 3 MB).
+
+Einmalig einrichten:
+
+1. Cloudflare-Konto anlegen, im Dashboard R2 aktivieren und den Speicher für die Seiten anlegen:
+   `npx wrangler r2 bucket create jl-bauprojekte-cache`. Der Name muss zu `wrangler.jsonc` passen.
+2. Workers & Pages → Erstellen → Repository importieren, dieses GitHub-Repo wählen.
+   - Production Branch: `claude/epic-hypatia-0j2aat`
+   - Build-Befehl: `npx opennextjs-cloudflare build`
+   - Deploy-Befehl: `npx opennextjs-cloudflare deploy -- --keep-vars`
+3. Variablen eintragen (Namen und Bedeutung in `.env.example`):
+   - Unter „Build-Variablen“: `NEXT_PUBLIC_SITE_URL`, `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID`,
+     `GOOGLE_PLACE_ID_VILGERTSHOFEN`. Die Startseiten werden beim Build erzeugt und brauchen die Bewertungen dort schon.
+   - Im Worker unter Einstellungen → Variablen und Secrets, jeweils als Secret: `RESEND_API_KEY`,
+     `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` und noch einmal die drei Google-Werte für den täglichen Neuabruf.
+4. Nach dem ersten Build die Seite unter der Adresse `….workers.dev` prüfen, vor allem das Kontaktformular.
+5. Domain umziehen, die Registrierung und das Postfach bleiben bei all-inkl:
+   - In Cloudflare „Domain hinzufügen“, `jlbauprojekte.de`, kostenloser Tarif. Cloudflare übernimmt die
+     bestehenden DNS-Einträge. Prüfen, dass MX (`w021ea4c.kasserver.com`), der SPF-TXT und `_dmarc` dabei sind,
+     sonst kommt keine Mail mehr an.
+   - Im KAS die Nameserver der Domain auf die zwei umstellen, die Cloudflare anzeigt.
+   - Ist die Domain in Cloudflare aktiv: im Worker unter Einstellungen → Domains `jlbauprojekte.de` und
+     `www.jlbauprojekte.de` als eigene Domain hinzufügen. Unter Regeln → Redirect Rules die Vorlage
+     „Redirect from WWW to root“ anlegen, die Website rechnet mit der Adresse ohne www.
+6. Danach das Projekt bei Vercel trennen, sonst baut jeder Merge doppelt.
+
+Logs (Fehler beim Mailversand, CSP-Berichte) stehen im Worker unter Observability.
 
 ## Kontaktformular
 

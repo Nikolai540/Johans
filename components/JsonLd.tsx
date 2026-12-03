@@ -42,6 +42,8 @@ export function businessGraph() {
       email: site.email,
       image: `${site.url}/images/allgemein/landsberg-lechwehr.jpg`,
       logo: `${site.url}/logo.svg`,
+      // Profile in sozialen Netzwerken, damit Google sie dem Unternehmen zuordnet
+      sameAs: [site.instagram],
       description:
         "Entkernung, Abbruch und Rückbau, Entrümpelung, Haushaltsauflösung und Renovierung mit Trockenbau, Bodenverlegung und Umzügen. Firmensitz in Vilgertshofen, Standort in Landsberg am Lech.",
       address,

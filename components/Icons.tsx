@@ -61,22 +61,6 @@ export function ChevronIcon({ className }: IconProps) {
   );
 }
 
-export function PauseIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M8 5v14M16 5v14" />
-    </svg>
-  );
-}
-
-export function PlayIcon({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M7 4l13 8-13 8z" />
-    </svg>
-  );
-}
-
 /** Stadttor – Landsberg am Lech */
 export function GateIcon({ className }: IconProps) {
   return (
@@ -127,6 +111,60 @@ export function HomeIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
       <path d="M3 11l9-7 9 7M5 9.5V21h14V9.5M10 21v-6h4v6" />
+    </svg>
+  );
+}
+
+export function PinIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" />
+      <circle cx="12" cy="9" r="2.5" />
+    </svg>
+  );
+}
+
+export function LayersIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 3 2 8l10 5 10-5-10-5ZM2 13l10 5 10-5M2 18l10 5 10-5" />
+    </svg>
+  );
+}
+
+export function ClockIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+/** Originales Instagram-Logo: Kachel mit Farbverlauf, weißes Kamera-Symbol */
+export function InstagramIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden focusable={false} className={className}>
+      <defs>
+        <radialGradient id="ig-a" cx="0.3" cy="1.07" r="1.3">
+          <stop offset="0" stopColor="#fd5" />
+          <stop offset="0.1" stopColor="#fd5" />
+          <stop offset="0.5" stopColor="#ff543e" />
+          <stop offset="1" stopColor="#c837ab" />
+        </radialGradient>
+        <radialGradient id="ig-b" cx="-0.17" cy="0.07" r="1.15">
+          <stop offset="0" stopColor="#3771c8" />
+          <stop offset="0.13" stopColor="#3771c8" />
+          <stop offset="1" stopColor="#6600ff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="24" height="24" rx="6" fill="url(#ig-a)" />
+      <rect width="24" height="24" rx="6" fill="url(#ig-b)" />
+      <g fill="none" stroke="#fff" strokeWidth="1.9">
+        <rect x="5" y="5" width="14" height="14" rx="4.2" />
+        <circle cx="12" cy="12" r="3.4" />
+      </g>
+      <circle cx="16.3" cy="7.7" r="1.05" fill="#fff" />
     </svg>
   );
 }

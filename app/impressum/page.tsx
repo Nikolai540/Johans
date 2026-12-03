@@ -26,6 +26,13 @@ export default function Impressum() {
         <br />
         E-Mail: <a href="mailto:info@jlbauprojekte.de" className="link link-underlined text-ink">info@jlbauprojekte.de</a>
       </p>
+      <h2>Hinweis zu den Bildern</h2>
+      <p>
+        Einige Fotos auf dieser Website wurden mit Hilfe künstlicher Intelligenz (KI) verbessert oder bearbeitet. Einzelne
+        Bilder wurden vollständig mit KI erstellt. Sie dienen der Veranschaulichung und zeigen keine konkreten Projekte von
+        J&amp;L Bauprojekte.
+      </p>
+      <p>Fotos von Wikimedia Commons sind im Fußbereich der übrigen Seiten unter „Bildnachweise“ mit Urheber und Lizenz aufgeführt.</p>
       <h2>EU-Streitschlichtung</h2>
       <p>
         Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}

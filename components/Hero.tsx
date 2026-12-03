@@ -1,11 +1,25 @@
 import Image from "next/image";
 
-import { photo } from "@/lib/images";
 import { homeCopy } from "@/lib/homes";
+import { photo } from "@/lib/images";
 import { locationById, type LocationId } from "@/lib/site";
+import { startseiteFotos } from "@/lib/startseite-fotos";
+import demontage from "@/public/images/startseite/hero/demontage-stahltank.jpg";
 
-// Überblendung der vorhandenen Fotos; nur das erste lädt sofort, die anderen danach
-const slides = [photo("startseite", "landsbergLechwehr"), photo("startseite", "entkernung"), photo("startseite", "sperrmuell"), photo("startseite", "abbruch")];
+// Überblendung; nur das erste Foto lädt sofort, die anderen danach.
+// Eigenes Foto aus public/images/startseite/hero/, das Lechwehr und das Entkernungsfoto aus lib/startseite-fotos.ts.
+// position: Bildausschnitt, damit Person und Motiv quer (Desktop) und hochkant (Handy) im Bild bleiben.
+const slides = [
+  {
+    src: demontage,
+    alt: "Mitarbeiter mit Gehörschutz und Schutzbrille zerlegt im Keller einen Stahltank mit dem Winkelschleifer, Funken sprühen",
+    caption: "Demontage eines Stahltanks im Keller",
+    position: "object-[62%_38%]",
+  },
+  // Lechwehr in Landsberg (Wikimedia, Bildnachweis im Footer)
+  { ...photo("startseite", "landsbergLechwehr"), position: "object-[50%_50%]" },
+  { ...startseiteFotos.entkernung, position: "object-[50%_40%]" },
+];
 
 export function Hero({ location }: { location: LocationId }) {
   const copy = homeCopy[location];
@@ -22,13 +36,14 @@ export function Hero({ location }: { location: LocationId }) {
             alt={i === 0 ? p.alt : ""}
             fill
             preload={i === 0}
-            sizes="100vw"
+            // Hochkant füllt das Foto die Bildschirmhöhe: Breite = Höhe × Seitenverhältnis
+            sizes={`(orientation: portrait) ${Math.ceil((100 * p.src.width) / p.src.height)}vh, 100vw`}
             placeholder="blur"
-            className="object-cover object-[50%_35%]"
+            className={`object-cover ${p.position}`}
           />
         </div>
       ))}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-surface-dark/60" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-surface-dark/85 via-surface-dark/50 to-surface-dark/25" />
       {/* Bildtexte über der Abdunklung, mit den Fotos synchron */}
       <ul aria-hidden className="absolute right-md bottom-xs hidden text-body-sm text-on-dark-soft md:block lg:right-xl">
         {slides.map((p, i) => (

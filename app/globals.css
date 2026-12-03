@@ -88,7 +88,7 @@
   --spacing-xl: 32px;
   --spacing-xxl: 48px;
   --spacing-section: 80px;
-  --spacing-nav: 64px;
+  --spacing-nav: 90px; /* Navbar-Kasten: 64px Front (h-16) + 26px Unterseite (.soffit) */
 
   --breakpoint-*: initial;
   --breakpoint-sm: 40rem;
@@ -104,15 +104,25 @@
 }
 
 :root {
+  /* Putzkacheln, angezeigt in 1536 × 512 px. Unter 1024 px die leichtere 2048er-Fassung, gleicher Maßstab. */
+  --kohleputz: url(/images/allgemein/kohleputz-kachel.webp);
+  --kalkputz: url(/images/allgemein/kalkputz-kachel.webp);
   --t-press: 140ms;
   --t-hover: 180ms;
   --t-ui: 240ms;
   --t-reveal: 800ms;
 }
+@media (width < 64rem) {
+  :root {
+    --kohleputz: url(/images/allgemein/kohleputz-kachel-2048.webp);
+    --kalkputz: url(/images/allgemein/kalkputz-kachel-2048.webp);
+  }
+}
 
 @layer base {
   html {
     scroll-padding-top: var(--spacing-nav);
+    scroll-padding-bottom: var(--consent-h, 0px); /* gesetzt vom Cookie-Banner, solange es offen ist */
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
@@ -120,6 +130,7 @@
     html { scroll-behavior: smooth; }
   }
   body {
+    padding-bottom: var(--consent-h, 0px);
     background-color: var(--color-canvas);
     color: var(--color-body);
     font-family: var(--font-sans);
@@ -207,44 +218,49 @@
 
   /* Karten: heben sich durch Fläche, Rand und Schatten ab. Die gelbe Kante erscheint erst beim Überfahren
      (oder bei Tastaturfokus in der Karte): 1px Rand plus 3px Innenschatten, damit sie dem Radius folgt. */
-  /* Dunkle Abschnitte: Putz-Relief als Vektorgrafik, rechnet sich in jeder Größe scharf */
-  .bg-putz { background: var(--color-surface-dark) url(/images/allgemein/hintergrund.svg) center / cover; }
-
+  /* Dunkle Abschnitte: Kohleputz als nach rechts und unten gespiegelte, nahtlose Kachel (3072 × 1024 px).
+     Wiederholt statt gestreckt und in halber Größe gezeigt, damit er auf Retina-Bildschirmen scharf bleibt. */
+  .bg-putz { background: var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat; }
+  /* Karten: helle Putzplatte (::after) liegt auf einer dunklen Putzplatte (::before), die nach rechts unten versetzt ist.
+     Die Ecke unten rechts ist abgeschnitten, dort sieht man die dunkle Platte. Der Inhalt liegt über beiden Platten. */
   .card {
+    --cut: 40px; /* abgeschnittene Ecke; Innenabstand ab 24px hält Text aus der Schräge */
     position: relative;
-    background-color: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-sm);
-    box-shadow: 0 1px 2px rgb(29 28 26 / 0.06), 0 12px 32px -16px rgb(29 28 26 / 0.28); /* taste-skill-ignore: Karten-Schatten auf Kundenwunsch */
-    transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out);
+    isolation: isolate;
+    transition: transform var(--t-ui) var(--ease-out);
   }
-  /* Orange Leiste oben bei Hover/Fokus. Als eigene Ebene über dem Inhalt, sonst verdecken randlose Bilder sie */
+  .card::before,
   .card::after {
     content: "";
     position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    box-shadow: inset 0 3px 0 var(--color-primary);
-    opacity: 0;
     pointer-events: none;
-    transition: opacity var(--t-ui) var(--ease-out);
+    transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
   }
-  .card-dark {
-    background-color: var(--color-surface-dark-elevated);
-    border-color: var(--color-surface-dark-elevated);
-    box-shadow: 0 12px 32px -16px rgb(0 0 0 / 0.6); /* taste-skill-ignore: Karten-Schatten auf Kundenwunsch */
+  .card::before {
+    inset: 10px -10px -14px 10px;
+    z-index: -2;
+    background: var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat;
+    box-shadow: 0 12px 24px -12px rgb(29 28 26 / 0.5); /* taste-skill-ignore: Plattenschatten auf Kundenwunsch */
   }
-  .card:has(:focus-visible) { border-top-color: var(--color-primary); }
-  .card:has(:focus-visible)::after { opacity: 1; }
+  .card::after {
+    inset: 0;
+    z-index: -1;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+    /* Plattenstärke: Unterkante etwas dunkler */
+    box-shadow: inset 0 -4px 0 rgb(29 28 26 / 0.12); /* taste-skill-ignore */
+  }
+  /* Bilder, die bis in die Ecke reichen, folgen der Schräge */
+  .card-cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%); }
+  /* Dunkle Karte: Kohleputz auf noch dunklerem Kohleputz */
+  .card-dark::after { background: var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat; }
+  .card-dark::before { background-color: #0d0c0b; background-blend-mode: multiply; }
+
+  /* Orange Leiste oben bei Hover/Fokus; beim Überfahren hebt sich die helle Platte von der dunklen ab */
+  .card:has(:focus-visible)::after { box-shadow: inset 0 3px 0 var(--color-primary), inset 0 -4px 0 rgb(29 28 26 / 0.12); }
   @media (hover: hover) and (pointer: fine) {
-    .card:hover {
-      transform: translateY(-3px);
-      border-top-color: var(--color-primary);
-      box-shadow: 0 2px 4px rgb(29 28 26 / 0.06), 0 20px 40px -18px rgb(29 28 26 / 0.35); /* taste-skill-ignore */
-    }
-    .card:hover::after { opacity: 1; }
-    .card-dark:hover { box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.7); } /* taste-skill-ignore */
+    .card:hover { transform: translate(-2px, -2px); }
+    .card:hover::before { transform: translate(3px, 3px); }
+    .card:hover::after { box-shadow: inset 0 3px 0 var(--color-primary), inset 0 -4px 0 rgb(29 28 26 / 0.12); }
   }
 
   /* Neutrale Abdunklung unter Text auf Fotos (Ink mit Alpha) */
@@ -252,6 +268,18 @@
     background-image: linear-gradient(to top, color-mix(in srgb, var(--color-ink) 90%, transparent), color-mix(in srgb, var(--color-ink) 55%, transparent) 45%, transparent); /* taste-skill-ignore: Scrim */
   }
 }
+
+/* Helle Flächen: überall derselbe Ton wie der Leistungen-Abschnitt (Stein mit Kalkputz, dunkelste Stelle hält
+   4,5:1 für grauen Text). Karten sind heller (Weiß mit Kalkputz), damit sie sich vom Hintergrund abheben.
+   Nur auf Flächen-Elementen, nicht auf Bildern, Eingabefeldern oder Logo-Hintergründen.
+   Außerhalb von @layer, damit es die Farb-Utilities bg-canvas usw. überstimmt. */
+:is(section, footer, div, li, article, aside, details):is(.bg-canvas, .bg-surface-soft, .bg-surface-card),
+.card:not(.card-dark)::after {
+  background: var(--color-surface-soft) var(--kalkputz) 0 0 / 1536px 512px repeat;
+  background-blend-mode: multiply;
+}
+.card:not(.card-dark)::after { background-color: var(--color-canvas); }
+
 
 /* ------------------------------------------------------------------
    Motion. Versteckte Startzustände gelten nur mit aktivem JavaScript
@@ -277,19 +305,20 @@
 
 @keyframes rise { to { opacity: 1; transform: none; } }
 
-/* Hero: 4 Fotos je 6 s, 1,5 s Überblendung. Ohne Animation (Bewegung reduziert) bleibt das erste stehen. */
+/* Hero: 3 Fotos je 6 s, 1,5 s Überblendung. Ohne Animation (Bewegung reduziert) bleibt das erste stehen.
+   Bei anderer Anzahl Dauer (Anzahl × 6 s) und Prozentwerte (je Foto 100 % / Anzahl) anpassen. */
 .hero-slide:not(:first-child) { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-slide {
     opacity: 0;
-    animation: hero-fade 24s linear infinite;
+    animation: hero-fade 18s linear infinite;
     animation-delay: calc(var(--i) * 6s - 1.5s);
   }
 }
 @keyframes hero-fade {
   0% { opacity: 0; }
-  6.25%, 25% { opacity: 1; }
-  31.25%, 100% { opacity: 0; }
+  8.33%, 33.33% { opacity: 1; }
+  41.67%, 100% { opacity: 0; }
 }
 
 
@@ -313,3 +342,252 @@
 
 /* Offene Großansicht der Galerie: Seite dahinter scrollt nicht mit */
 html:has(dialog[open]) { overflow: hidden; }
+
+
+/* ------------------------------------------------------------------
+   Goldener Bilderrahmen (Referenzen), Aufbau in components/GoldFrame.tsx.
+   Vier Leisten mit Gehrung in den Ecken. Jede Leiste trägt dasselbe Profil im Querschnitt
+   (von außen nach innen: dunkle Kante, runder Wulst, Rille, Hohlkehle, Perlkante, Falz).
+   Licht kommt von oben: obere Leiste hell, Seiten mittel, untere im Schatten.
+   ------------------------------------------------------------------ */
+.gold-frame {
+  --fw: 30px; /* Leistenbreite */
+  --profile:
+    #1e1406 0%, #4a3412 5%,
+    #7a5726 8%, #c9a160 13%, #efd8a6 17%, #b58b4c 22%, #634419 28%,
+    #2a1c08 31%, #4b3514 34%,
+    #6e4f22 37%, #a57d42 46%, #cfab6c 54%, #94703a 62%, #5e421a 70%,
+    #8f6a33 73%, #e2c792 77%, #87642e 81%,
+    #2a1c08 84%, #4f3916 88%, #1a1105 100%;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+  padding: var(--fw);
+  /* Licht von oben: weicher Schlagschatten nach unten, dazu ein enger Kontaktschatten an der Wand.
+     --sx verschiebt den Schatten weg vom nächsten Spot (Referenzseite, .gallery-frames). */
+  filter:
+    drop-shadow(var(--sx, 0px) 16px 18px rgb(0 0 0 / 0.5))
+    drop-shadow(var(--sx2, 0px) 4px 3px rgb(0 0 0 / 0.45));
+}
+@media (width < 40rem) { .gold-frame { --fw: 20px; } }
+
+.gf-side {
+  position: absolute;
+  /* Ebenen von oben: Licht je Seite (--shade), Körnung, Ecken-Schatten, Glanz/Schatten entlang der Leiste,
+     Patina in den Rillen, Profil. Helligkeit je Seite als Ebene statt filter: Safari (iPhone) zeichnet
+     zugeschnittene Elemente mit eigenem Filter in einem gefilterten Rahmen sonst lückenhaft. */
+  background:
+    linear-gradient(var(--shade), var(--shade)),
+    var(--grain),
+    linear-gradient(var(--along), rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 7%, rgb(0 0 0 / 0) 93%, rgb(0 0 0 / 0.55)),
+    var(--sheen),
+    linear-gradient(var(--across), rgb(0 0 0 / 0.35) 0 4%, transparent 4% 29%, rgb(30 18 0 / 0.45) 29% 35%, transparent 35% 82%, rgb(30 18 0 / 0.5) 82% 90%, rgb(0 0 0 / 0.3) 90%),
+    linear-gradient(var(--across), var(--profile));
+  background-blend-mode: normal, overlay, multiply, soft-light, multiply, normal;
+}
+.gf-top {
+  --along: 90deg; --across: to bottom;
+  --sheen: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(255 245 210 / 0.7) 18%, rgb(0 0 0 / 0.25) 34%, rgb(255 240 200 / 0.55) 48%, rgb(0 0 0 / 0.35) 62%, rgb(255 240 200 / 0.6) 78%, rgb(0 0 0 / 0.5));
+  inset: 0 0 auto 0;
+  height: var(--fw);
+  --shade: rgb(255 248 230 / 0.07); /* oben am hellsten */
+  -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - var(--fw)) 100%, var(--fw) 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--fw)) 100%, var(--fw) 100%);
+}
+.gf-bottom {
+  --along: 90deg; --across: to top;
+  --sheen: linear-gradient(90deg, rgb(0 0 0 / 0.6), rgb(255 240 200 / 0.35) 25%, rgb(0 0 0 / 0.4) 45%, rgb(255 240 200 / 0.3) 70%, rgb(0 0 0 / 0.6));
+  inset: auto 0 0 0;
+  height: var(--fw);
+  --shade: rgb(0 0 0 / 0.32); /* unten im Schatten */
+  -webkit-clip-path: polygon(var(--fw) 0, calc(100% - var(--fw)) 0, 100% 100%, 0 100%);
+  clip-path: polygon(var(--fw) 0, calc(100% - var(--fw)) 0, 100% 100%, 0 100%);
+}
+.gf-left {
+  --along: 180deg; --across: to right;
+  --sheen: linear-gradient(180deg, rgb(255 245 210 / 0.6), rgb(0 0 0 / 0.3) 25%, rgb(255 240 200 / 0.45) 45%, rgb(0 0 0 / 0.35) 70%, rgb(255 240 200 / 0.2) 85%, rgb(0 0 0 / 0.55));
+  inset: 0 auto 0 0;
+  width: var(--fw);
+  --shade: rgb(0 0 0 / 0.05);
+  -webkit-clip-path: polygon(0 0, 100% var(--fw), 100% calc(100% - var(--fw)), 0 100%);
+  clip-path: polygon(0 0, 100% var(--fw), 100% calc(100% - var(--fw)), 0 100%);
+}
+.gf-right {
+  --along: 180deg; --across: to left;
+  --sheen: linear-gradient(180deg, rgb(255 245 210 / 0.5), rgb(0 0 0 / 0.35) 30%, rgb(255 240 200 / 0.35) 55%, rgb(0 0 0 / 0.45) 80%, rgb(0 0 0 / 0.6));
+  inset: 0 0 0 auto;
+  width: var(--fw);
+  --shade: rgb(0 0 0 / 0.18);
+  -webkit-clip-path: polygon(0 var(--fw), 100% 0, 100% 100%, 0 calc(100% - var(--fw)));
+  clip-path: polygon(0 var(--fw), 100% 0, 100% 100%, 0 calc(100% - var(--fw)));
+}
+/* Feine Fuge an der Gehrung: dunkle Diagonale in jeder Ecke */
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 0 0 / var(--fw) var(--fw) no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 100% 0 / var(--fw) var(--fw) no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 0 100% / var(--fw) var(--fw) no-repeat,
+    linear-gradient(45deg, transparent calc(50% - 0.6px), rgb(20 12 2 / 0.7) 50%, transparent calc(50% + 0.6px)) 100% 100% / var(--fw) var(--fw) no-repeat;
+}
+/* Bild liegt im Falz: Schatten der Leiste fällt von oben aufs Bild */
+.gf-picture { position: relative; overflow: hidden; }
+.gf-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(20 12 2 / 0.9),
+    inset 0 7px 9px -3px rgb(0 0 0 / 0.75),
+    inset 5px 0 8px -4px rgb(0 0 0 / 0.5),
+    inset -5px 0 8px -4px rgb(0 0 0 / 0.5),
+    inset 0 -3px 5px -2px rgb(0 0 0 / 0.4);
+}
+
+/* ------------------------------------------------------------------
+   Navbar als Abkofferung, auf jeder Seite: Kohleputz in einem schmalen Stahlrahmen (.soffit-front), darunter
+   die Unterseite des Kastens (.soffit). Der Kasten läuft links und rechts aus dem Bild. Beide Teile zusammen
+   sind --spacing-nav hoch.
+   Galerielicht, warmweiß, nur auf den Referenzseiten: LED-Einbauspots in der Unterseite (.soffit-spot).
+   Das Licht (.beams, components/GalleryLights.tsx) liegt hinter dem Inhalt auf dem Putz von <main> und hellt ihn
+   per color-dodge auf: Schwarz lässt den Putz, wie er ist, jede Aufhellung vervielfacht seine Helligkeit. So tritt
+   die Struktur im Licht hervor, statt dass ein Schleier darüberliegt. Text und Bilder bleiben unberührt.
+   Die Lichtflecken liegen fest am Bildschirm, wie die Spots in der Navbar.
+   ------------------------------------------------------------------ */
+.soffit-front {
+  /* Stahlprofil oben und unten, dazwischen Kohleputz, oben etwas dunkler (Deckenschatten) */
+  background:
+    linear-gradient(to bottom, #131312, #55524d 1px, #252422 2px, transparent 3px),
+    linear-gradient(to top, #0f0f0e, #23221f 2px, #6b6862 3px, transparent 4px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 50%),
+    var(--color-surface-dark) var(--kohleputz) 0 0 / 1536px 512px repeat;
+}
+.soffit {
+  position: relative;
+  height: 26px;
+  /* der Putz der Front läuft um die Kante weiter, von unten gesehen im Schatten;
+     hinten ein Profil, darunter der Schlagschatten auf der Wand */
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.65)),
+    var(--color-surface-dark) var(--kohleputz) 0 -64px / 1536px 512px repeat;
+  box-shadow: inset 0 -1px 0 #0b0a09, inset 0 -2px 0 rgb(255 255 255 / 0.1), 0 6px 14px rgb(0 0 0 / 0.6);
+}
+/* LED-Einbauspot, perspektivisch verkürzt: gebürsteter Stahlring, darin die leuchtende Linse */
+.soffit-spot {
+  position: absolute;
+  top: 6px;
+  width: 42px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(165deg, #8a8781, #3d3b38 40%, #99968f 75%, #5a5752);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.7);
+}
+.soffit-spot::after {
+  content: "";
+  position: absolute;
+  inset: 2px 4px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 60%, #ffffff, #fff8ea 55%, #eadcc0);
+  /* Lichthof auf Ring und Kastenunterseite */
+  box-shadow: 0 0 0 1px rgb(30 28 25 / 0.8), 0 0 5px 1px rgb(255 246 228 / 0.55), 0 0 22px 9px rgb(255 244 224 / 0.13);
+}
+/* <main> der Referenzseiten: Putz, darauf das Licht, darüber der Inhalt. clip-path bildet dafür eine eigene
+   Ebene und schneidet das fest stehende Licht am Ende von <main> ab, sonst läge es über dem Fußbereich. */
+.gallery-room { clip-path: inset(0); }
+.beams {
+  position: fixed;
+  inset: var(--spacing-nav) 0 0 0;
+  z-index: -1; /* hinter dem Inhalt, über dem Putz von .gallery-room */
+  pointer-events: none;
+  overflow: hidden;
+  background: #000;
+  mix-blend-mode: color-dodge;
+}
+.beams::after { /* direkt unter dem Kasten kommt noch kein Licht an die Wand */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 124px;
+  background: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.78) 22px, rgb(0 0 0 / 0.46) 50px, rgb(0 0 0 / 0.2) 80px, rgb(0 0 0 / 0.05) 108px, transparent);
+}
+/* Lichtfleck eines Spots: Kegel von etwa ±50° mit glockenförmigem Rand (conic-gradient),
+   nach unten und zur Seite nimmt die Helligkeit mit dem Abstand ab (Maske).
+   Stärke: an der hellsten Stelle gut doppelt so heller Putz. Mehr drückt grauen Text (on-dark-soft) unter 4,5:1. */
+.beam {
+  position: absolute;
+  top: 0;
+  width: 240vh;
+  height: 100%;
+  transform: translateX(-50%);
+  background: conic-gradient(from 130deg at 50% -66px, transparent 0deg, rgb(255 244 224 / 0.04) 9deg, rgb(255 244 224 / 0.13) 18deg, rgb(255 244 224 / 0.3) 27deg, rgb(255 244 224 / 0.5) 35deg, rgb(255 244 224 / 0.63) 42deg, rgb(255 244 224 / 0.68) 50deg, rgb(255 244 224 / 0.63) 58deg, rgb(255 244 224 / 0.5) 65deg, rgb(255 244 224 / 0.3) 73deg, rgb(255 244 224 / 0.13) 82deg, rgb(255 244 224 / 0.04) 91deg, transparent 100deg);
+  -webkit-mask-image: radial-gradient(ellipse 60vh 100% at 50% -26px, #000, rgb(0 0 0 / 0.85) 15%, rgb(0 0 0 / 0.6) 32%, rgb(0 0 0 / 0.34) 55%, rgb(0 0 0 / 0.14) 78%, transparent);
+  mask-image: radial-gradient(ellipse 60vh 100% at 50% -26px, #000, rgb(0 0 0 / 0.85) 15%, rgb(0 0 0 / 0.6) 32%, rgb(0 0 0 / 0.34) 55%, rgb(0 0 0 / 0.14) 78%, transparent);
+}
+
+/* Schattenrichtung: links stehende Rahmen haben ihren Spot links (Schatten nach rechts), rechte umgekehrt */
+@media (width >= 48rem) {
+  .gallery-frames > li:nth-child(odd) { --sx: 6px; --sx2: 2px; }
+  .gallery-frames > li:nth-child(even) { --sx: -6px; --sx2: -2px; }
+}
+/* Projektzeilen der Unterseiten: dezenter Schatten nach unten */
+.gallery-row { box-shadow: 0 18px 30px -16px rgb(0 0 0 / 0.6), 0 3px 5px -1px rgb(0 0 0 / 0.35); }
+
+/* Einschalten: Licht dimmt beim Laden einmal hoch, gestaffelt. Bei reduzierter Bewegung sofort an. */
+@keyframes lights-on { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .beam, .soffit-spot::after {
+    animation: lights-on 1.8s var(--ease-soft) backwards;
+    animation-delay: calc(var(--i, 0) * 160ms + 200ms);
+  }
+}
+
+/* Instagram-Logo als plastische App-Kachel: Glanz oben, Kante unten, Schatten auf der Wand.
+   Beim Überfahren hebt sie sich etwas an. */
+.ig-tile {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  box-shadow:
+    0 2px 0 rgb(80 10 60 / 0.9),        /* Kachelkante */
+    0 4px 0 rgb(40 5 30 / 0.7),
+    0 14px 18px -6px rgb(0 0 0 / 0.75),  /* Schatten auf der Wand */
+    0 26px 30px -14px rgb(0 0 0 / 0.5);
+  transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
+}
+.ig-tile > svg { border-radius: 14px; }
+.ig-tile::after { /* Glanz von oben und leichte Wölbung */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.08) 42%, transparent 55%, rgb(0 0 0 / 0.14));
+  box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.55), inset 0 -2px 4px rgb(0 0 0 / 0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ig-link:hover .ig-tile {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 0 rgb(80 10 60 / 0.9), 0 4px 0 rgb(40 5 30 / 0.7), 0 20px 22px -6px rgb(0 0 0 / 0.75), 0 34px 36px -14px rgb(0 0 0 / 0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ig-tile { transition: none; } }
+
+/* Aktiver Menüpunkt: weiß, mit kräftigem orangen Balken darunter */
+.nav-active { position: relative; color: var(--color-on-dark); font-weight: 700; }
+.nav-active::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px rgb(250 62 8 / 0.55);
+}

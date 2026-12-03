@@ -9,19 +9,14 @@ export type Photo = {
   credit: { title: string; author: string; license: string; licenseUrl: string; source: string };
 };
 
-// Alle Fotos stammen aus Wikimedia Commons (freie Lizenzen, unverändert, nur zugeschnitten angezeigt).
-// Sie zeigen die Region bzw. Arbeiten anderer – nicht Projekte von JL Bauprojekte.
-// Eigene Projektfotos können hier 1:1 ausgetauscht werden.
+// Fotos aus Wikimedia Commons (freie Lizenzen). Die meisten Dateien sind inzwischen durch eigene Fotos ersetzt,
+// deren Bildtexte stehen unten in ownTexts. Im Footer stehen nur noch die echten Wikimedia-Fotos (siehe SiteFooter).
+// Sie zeigen die Region bzw. Arbeiten anderer, nicht Projekte von J&L Bauprojekte. Wird ein Foto nirgends mehr genutzt, hier löschen.
 export const photos = {
   landsbergLechwehr: {
     alt: "Das Lechwehr in Landsberg am Lech, dahinter die Altstadt mit dem Turm der Stadtpfarrkirche",
     caption: "Lechwehr, Landsberg am Lech",
     credit: { title: "Landsberg am Lech Lechwehr", author: "PeterWeisenbach", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/w/index.php?curid=87623793" },
-  },
-  lechBlickNorden: {
-    alt: "Ruhiger Lech nördlich des Lechwehrs in Landsberg mit Uferbäumen und Altstadthäusern",
-    caption: "Der Lech in Landsberg, Blick nach Norden",
-    credit: { title: "Landsberg am Lech — Lechwehr (Blick gen Norden)", author: "User:Mattes", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/de/deed.en", source: "https://commons.wikimedia.org/wiki/File:Landsberg_am_Lech_%E2%80%94_Lechwehr_(Blick_gen_Norden).JPG" },
   },
   landsbergLuftbild: {
     alt: "Luftbild der Altstadt von Landsberg am Lech mit roten Dächern",
@@ -78,12 +73,61 @@ export const photos = {
 export type PhotoKey = keyof typeof photos;
 
 
+/** Querformat-Fotos vollständig zeigen (eigenes Seitenverhältnis), Hochformat bleibt beim Rahmen der Seite (z. B. 4:3).
+ *  So werden Vorher/Nachher-Bilder nicht an den Seiten abgeschnitten. */
+export const keepRatio = (src: StaticImageData) => (src.width >= src.height ? { aspectRatio: `${src.width} / ${src.height}` } : undefined);
+
 /** Ordnername einer Seite unter public/images/, abgeleitet aus ihrem Pfad ("/containerdienst/" → "containerdienst"). */
 export const folderOf = (path: string) => path.replace(/^\/|\/$/g, "");
+
+type Text = { alt: string; caption: string };
+
+// Eigene Fotos, die eine Wikimedia-Datei gleichen Namens ersetzt haben: Bildtext pro Seite.
+// Ersetzt du ein Foto, hier alt (was zu sehen ist) und caption (Bildtext) anpassen.
+const ownTexts: Record<string, Partial<Record<PhotoKey, Text>>> = {
+  "entkernung-abbruch-rueckbau": { entkernung: { alt: "Entkernter Raum: Putz bis aufs Mauerwerk entfernt, Boden freigelegt", caption: "Raum bis aufs Mauerwerk entkernt" } },
+  "entruempelung-haushaltsaufloesung": { sperrmuell: { alt: "Zimmer vor und nach der Entrümpelung: erst mit Schrank, Bett und Hausrat, danach leer", caption: "Vorher und nachher: Zimmer geräumt" } },
+  renovierung: { trockenbau: { alt: "Raum während der Renovierung: neuer Durchgang zum Nebenraum, Laibungen frisch verputzt", caption: "Neuer Durchgang während der Renovierung" } },
+  containerdienst: { abbruch: { alt: "Zwei lange Abrollcontainer am Straßenrand", caption: "Abrollcontainer am Straßenrand" } },
+  wohnungsaufloesung: { sperrmuell: { alt: "Anhänger, beladen mit Hausrat, Kartons und Säcken aus einer Wohnungsauflösung", caption: "Hausrat wird abtransportiert" } },
+  nachlassaufloesung: { sperrmuell: { alt: "Zimmer vor und nach der Räumung: erst mit Schrank, Bett und Hausrat, danach leer", caption: "Vorher und nachher: Zimmer geräumt" } },
+  gewerbeaufloesung: { entkernung: { alt: "Gewerbehalle vor und nach der Räumung", caption: "Vorher und nachher: Gewerbefläche geräumt" } },
+  "messie-wohnung-entruempeln": { sperrmuell: { alt: "KI-generiertes Bild: Zwei Personen in Schutzanzug und Atemschutz räumen eine vermüllte Wohnung, eine saugt den Boden, die andere füllt einen Müllsack", caption: "KI-generiertes Symbolbild: Räumung mit Schutzausrüstung" } },
+  "keller-dachboden-garage-entruempeln": { sperrmuell: { alt: "Dachboden vor und nach der Entrümpelung", caption: "Vorher und nachher: Dachboden entrümpelt" } },
+  wanddurchbruch: { entkernung: { alt: "Mitarbeiter bricht eine Kellerwand ab, die Decke ist mit Baustützen abgefangen", caption: "Wanddurchbruch im Keller mit Abstützung" } },
+  "demontage-einbauten": { entkernung: { alt: "Bad während der Demontage: Fliesen abgeschlagen, Wanne und Einbauten werden entfernt", caption: "Bad während der Demontage" } },
+  "fliesen-boden-entfernen": { entkernung: { alt: "Abgeschlagener Fliesenboden mit Schutt und Eimern", caption: "Fliesenboden entfernt" } },
+  "rueckbau-innenausbau": { trockenbau: { alt: "Raum nach dem Rückbau: Wand entfernt, großer Durchgang zum Nebenraum, Werkzeug auf dem Boden", caption: "Wand zurückgebaut, Räume verbunden" } },
+  "kleinere-abbrucharbeiten": { abbruch: { alt: "Mitarbeiter mit Gehörschutz bricht mit dem Stemmhammer eine Wand neben dem Fenster auf", caption: "Mauerwerk wird aufgestemmt" } },
+  "einsatzgebiet/landsberg-am-lech": {
+    landsbergLuftbild: { alt: "Abbruch eines Dachs: Der Dachstuhl ist teilweise abgetragen, die Mauerkrone liegt frei", caption: "Dachabbruch" },
+    landsbergLechUfer: { alt: "Zwei Mitarbeiter tragen einen Dachbalken vom Dach eines Hauses ab", caption: "Rückbau des Dachstuhls" },
+  },
+  "einsatzgebiet/ammersee-westufer": {
+    uttingAmmersee: { alt: "Entkernter Raum mit Baustützen und freigelegtem Boden", caption: "Entkernung mit Abstützung" },
+    sanierungFachwerk: { alt: "Zwei Mitarbeiter tragen einen Dachbalken vom Dach eines Hauses ab", caption: "Rückbau des Dachstuhls" },
+  },
+  "einsatzgebiet/buchloe-fuchstal": {
+    buchloeLuftbild: { alt: "Blick von oben auf einen teilweise abgedeckten Dachstuhl", caption: "Dachstuhl während des Rückbaus" },
+    abbruch: { alt: "Entkerntes Haus: Zwischendecke geöffnet, Wände bis auf das Mauerwerk zurückgebaut", caption: "Entkernung über zwei Etagen" },
+  },
+  "einsatzgebiet/augsburg": {
+    sperrmuell: { alt: "Entkerntes Haus mit geöffneter Decke und Baustützen", caption: "Entkernung mit geöffneter Decke" },
+    trockenbau: { alt: "Teilweise abgebrochene Wand mit Abstützung, davor Schutt und Werkzeug", caption: "Wand wird zurückgebaut" },
+  },
+  "einsatzgebiet/schongau": {
+    sanierungFachwerk: { alt: "Mitarbeiter bricht eine Kellerwand ab, die Decke ist mit Baustützen abgefangen", caption: "Wanddurchbruch im Keller mit Abstützung" },
+    abbruch: { alt: "Mitarbeiter schaufelt Schutt durch eine Fensteröffnung nach draußen", caption: "Schutt wird abtransportiert" },
+  },
+  "einsatzgebiet/allgaeu": {
+    entkernung: { alt: "Raum mit abgebrochenen Ziegelwänden, der Schutt liegt auf dem Boden", caption: "Ziegelwände abgebrochen" },
+    sperrmuell: { alt: "Dachzimmer mit ausgebauter Dämmung und Alufolie", caption: "Alte Dämmung ausgebaut" },
+  },
+};
 
 /** Bild samt Bildtext für eine Seite: Datei liegt in public/images/<folder>/. */
 export function photo(folder: string, key: PhotoKey): Photo & { src: StaticImageData } {
   const src = files[folder]?.[key];
   if (!src) throw new Error(`Kein Bild "${key}" im Ordner public/images/${folder}/ (lib/image-files.ts)`);
-  return { ...photos[key], src };
+  return { ...photos[key], ...ownTexts[folder]?.[key], src };
 }

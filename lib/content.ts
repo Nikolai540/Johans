@@ -1,4 +1,4 @@
-import type { PhotoKey } from "./images";
+import type { StartseiteFoto } from "./startseite-fotos";
 import { regions } from "./regions";
 import { pages } from "./site";
 import { containerdienst } from "./spezialseiten";
@@ -53,7 +53,7 @@ export const services: Record<ServiceId, Service> = {
     id: "schadstoffsanierung",
     name: "Schadstoffsanierung",
     short: "Asbest und alte Mineralwolle",
-    text: "Asbestsanierung nach TRGS 519: Asbest in alten Bodenbelägen, Klebern, Putz oder Eternit-Platten bauen wir mit Sachkunde nach Anlage 4 aus, alte Mineralwolle ebenso. Mit Gefährdungsbeurteilung, festen Schutzmaßnahmen und Entsorgungsnachweis.",
+    text: "Asbest in alten Bodenbelägen, Klebern, Putz oder Eternit-Platten bauen wir nach TRGS 519 aus: mit Sachkunde nach Anlage 4, Anzeige bei der Behörde und Entsorgungsnachweis. Für alte Mineralwolle gilt eine eigene Regel, die TRGS 521. Danach richten sich Schutzausrüstung und Abschottung nach der Staubbelastung.",
   },
   renovierung: {
     id: "renovierung",
@@ -111,7 +111,7 @@ export const serviceCategories: {
   text: string;
   /** Leistungen aus `services` oder eigene Stichpunkte */
   items: (ServiceId | { name: string; short: string })[];
-  photo: PhotoKey;
+  photo: StartseiteFoto;
   page: { href: string; cta: string };
 }[] = [
   {
@@ -127,7 +127,7 @@ export const serviceCategories: {
     name: "Entrümpelung & Haushaltsauflösung",
     text: "Keller, Dachboden, Garage oder die ganze Wohnung: Wir räumen, trennen und entsorgen. Haushaltsauflösungen nach einem Erbfall, beim Umzug ins Pflegeheim oder vor dem Verkauf erledigen wir diskret und pünktlich. Sie bekommen die Räume besenrein zurück.",
     items: ["entruempelung", "haushaltsaufloesung"],
-    photo: "sperrmuell",
+    photo: "entruempelung",
     page: { href: pages.entruempelung.href, cta: "Alles zu Entrümpelung & Haushaltsauflösung" },
   },
   {
@@ -135,19 +135,19 @@ export const serviceCategories: {
     name: "Renovierung",
     text: "Trockenbau, neue Böden und auf Wunsch der Umzug: So werden Wohnungen und Häuser wieder bezugsfertig, ob vor dem Einzug, nach dem Mieterwechsel oder vor dem Verkauf.",
     items: ["trockenbau", "bodenverlegung", "umzug"],
-    photo: "trockenbau",
+    photo: "renovierung",
     page: { href: pages.renovierung.href, cta: "Alles zur Renovierung" },
   },
   {
     id: "schadstoffe",
     name: "Schadstoffsanierung",
-    text: "Viele Häuser, die zwischen 1950 und 1995 gebaut oder modernisiert wurden, enthalten heute verbotene Baustoffe. Zum Problem wird das beim Umbau. Asbestsanierung nach TRGS 519 und der Ausbau alter Mineralwolle gehören bei uns dazu, mit Schutzmaßnahmen und Entsorgungsnachweis.",
+    text: "Viele Häuser, die zwischen 1950 und 1995 gebaut oder modernisiert wurden, enthalten heute verbotene Baustoffe. Zum Problem wird das beim Umbau. Asbest bauen wir nach TRGS 519 aus, alte Mineralwolle nach TRGS 521, jeweils mit den vorgeschriebenen Schutzmaßnahmen und Entsorgungsnachweis.",
     items: [
       { name: "Asbest", short: "Bodenbeläge, Kleber, Putz, Eternit-Platten" },
       { name: "Alte Mineralwolle (KMF)", short: "Dämmung aus der Zeit vor 1996" },
       { name: "Entsorgung", short: "Fachgerecht und mit Nachweis" },
     ],
-    photo: "sanierungFachwerk",
+    photo: "schadstoffe",
     page: { href: pages.schadstoffe.href, cta: "Alles zur Schadstoffsanierung" },
   },
   {
@@ -159,7 +159,7 @@ export const serviceCategories: {
       { name: "Sperrmüll", short: "Aus Entrümpelung und Haushaltsauflösung" },
       { name: "Mischabfall", short: "Gemischte Bau- und Gewerbeabfälle" },
     ],
-    photo: "abbruch",
+    photo: "container",
     page: { href: containerdienst.path, cta: "Alles zu Container & Entsorgung" },
   },
 ];

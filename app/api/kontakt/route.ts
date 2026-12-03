@@ -99,7 +99,8 @@ export async function POST(req: NextRequest) {
       ? NextResponse.json({ ok, errors }, { status })
       : NextResponse.redirect(new URL(`/anfrage/?status=${ok ? "ok" : "fehler"}`, req.url), 303);
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  // Cloudflare setzt cf-connecting-ip, andere Hoster x-forwarded-for
+  const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (limited(ip)) return reply(false, 429);
 
   let raw: Record<string, unknown> = {};

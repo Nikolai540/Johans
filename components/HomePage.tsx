@@ -32,7 +32,7 @@ export function HomePage({ location }: { location: LocationId }) {
         <Hero location={location} />
         <About location={location} />
         <Services />
-        <Gallery items={galleries.startseite} />
+        <Gallery items={galleries.startseite} instagram />
         <Reviews location={location} />
         <Region location={location} />
         <Faq extra={homeCopy[location].faqs} />

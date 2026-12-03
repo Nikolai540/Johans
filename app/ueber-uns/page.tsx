@@ -11,17 +11,18 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { placeholders } from "@/lib/placeholders";
 import { regions } from "@/lib/regions";
 import { aboutPage, locations, pages, site } from "@/lib/site";
+import { openGraph } from "@/lib/meta";
 
 const path = aboutPage.href;
 const firstName = site.owner.split(" ")[0];
-const title = `Über uns: ${site.name} aus Landsberg am Lech | Abbruch, Entkernung & Sanierung`;
+const title = `Über uns: ${site.name} aus Landsberg am Lech`;
 const description = `${site.owner} und ${site.name}: Entrümpelung, Entkernung, Abbruch, Asbestsanierung nach TRGS 519 und neue Böden aus einer Hand, zum Festpreis. Aus Landsberg am Lech für die Region bis ins Allgäu.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { type: "website", locale: "de_DE", url: path, title, description },
+  openGraph: openGraph(path, title, description),
 };
 
 // PLATZHALTER: Aussagen zur Arbeitsweise mit dem Inhaber abstimmen; ein persönliches Zitat kann im Abschnitt Philosophie ergänzt werden.
@@ -47,7 +48,7 @@ const reasons = [
   },
   {
     title: "Sachkunde nach TRGS 519",
-    text: "Asbest und alte Mineralwolle bauen wir mit nachgewiesener Sachkunde aus, mit Gefährdungsbeurteilung, Anzeige bei der Behörde und Entsorgungsnachweis.",
+    text: "Asbest bauen wir mit nachgewiesener Sachkunde aus, mit Gefährdungsbeurteilung, Anzeige bei der Behörde und Entsorgungsnachweis. Für alte Mineralwolle halten wir die eigenen Vorgaben der TRGS 521 ein.",
   },
   {
     title: "Transparente Preise",
@@ -62,8 +63,8 @@ const reasons = [
     text: `Mit Standorten in ${site.branch.locality} und ${site.address.locality} sind wir schnell vor Ort, in Augsburg, am Ammersee und im Allgäu.`,
   },
   {
-    title: "Gut bewertet",
-    text: `${site.proof.rating} von 5 Sternen bei ${site.proof.reviews} Google-Bewertungen und über ${site.proof.projects} abgeschlossene Projekte in ${site.proof.years} Jahren.`,
+    title: "Viel Erfahrung",
+    text: `Über ${site.proof.projects} abgeschlossene Projekte in ${site.proof.years} Jahren, vom Kellerabteil bis zur Entkernung ganzer Häuser.`,
   },
 ];
 
@@ -119,7 +120,12 @@ export default function UeberUns() {
               </div>
             </div>
             <figure className="lg:col-span-5 lg:col-start-8 lg:self-center">
-              <div data-reveal className="relative aspect-[4/3] overflow-hidden bg-surface-card">
+              {/* Rahmen im Seitenverhältnis des Fotos, damit nichts abgeschnitten wird (Teamfoto ist hochkant) */}
+              <div
+                data-reveal
+                className="relative overflow-hidden bg-surface-card"
+                style={{ aspectRatio: `${baustelle.src.width} / ${baustelle.src.height}` }}
+              >
                 <Image src={baustelle.src} alt={baustelle.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
               <figcaption className="mt-xs text-body-sm text-body">{baustelle.caption}</figcaption>
@@ -129,11 +135,10 @@ export default function UeberUns() {
 
         {/* Zahlen */}
         <section aria-label="J&L Bauprojekte in Zahlen" className="bg-surface-soft py-xxl">
-          <dl className="page-x mx-auto grid max-w-page gap-xl sm:grid-cols-3 sm:gap-lg">
+          <dl className="page-x mx-auto grid max-w-page gap-xl sm:grid-cols-2 sm:gap-lg">
             {[
               { v: String(site.proof.years), l: "Jahre Erfahrung im Landkreis Landsberg" },
               { v: `${site.proof.projects}+`, l: "abgeschlossene Projekte" },
-              { v: site.proof.rating, l: `von 5 Sternen bei ${site.proof.reviews} Google-Bewertungen` },
             ].map((f, i) => (
               <div key={f.l} data-reveal style={{ ["--i" as string]: i }}>
                 <dt className="sr-only">{f.l}</dt>

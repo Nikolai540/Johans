@@ -25,7 +25,7 @@ export const regions: Region[] = [
     id: "landsberg",
     href: "/einsatzgebiet/landsberg-am-lech/",
     name: "Landsberg am Lech & Umgebung",
-    places: ["Landsberg am Lech", "Kaufering", "Penzing", "Igling", "Hurlach", "Scheuring", "Prittriching"],
+    places: ["Landsberg am Lech", "Kaufering", "Penzing", "Igling", "Hurlach", "Scheuring", "Prittriching", "Hofstetten"],
     teaser: "Alle Leistungen für Stadt und Umland: Entrümpelung, Entkernung, Abbruch und der neue Boden.",
     cta: "Leistungen in Landsberg & Umgebung",
     badge: "Unser Standort",
@@ -51,7 +51,7 @@ export const regions: Region[] = [
     id: "augsburg",
     href: "/einsatzgebiet/augsburg/",
     name: "Augsburg & Umgebung",
-    places: ["Augsburg", "Königsbrunn", "Bobingen", "Schwabmünchen", "Friedberg", "Mering"],
+    places: ["Augsburg", "Königsbrunn", "Bobingen", "Schwabmünchen", "Untermeitingen", "Friedberg", "Mering"],
     teaser: "Wohnungsauflösungen, Entkernung und Renovierung für Eigentümer, Vermieter und Hausverwaltungen in der Stadt und im Umland.",
     cta: "Leistungen in Augsburg & Umgebung",
   },
@@ -67,7 +67,7 @@ export const regions: Region[] = [
     id: "allgaeu",
     href: "/einsatzgebiet/allgaeu/",
     name: "Allgäu",
-    places: ["Kaufbeuren", "Marktoberdorf", "Mindelheim", "Bad Wörishofen", "Türkheim"],
+    places: ["Kaufbeuren", "Marktoberdorf", "Germaringen", "Mindelheim", "Bad Wörishofen", "Türkheim"],
     teaser: "Entkernung, Entrümpelung und neue Böden in Kaufbeuren, Mindelheim, Marktoberdorf und Umgebung.",
     cta: "Leistungen im Allgäu",
   },
@@ -86,6 +86,8 @@ export type RegionPage = {
   services: { h2: string; intro: string; items: { id: ServiceId; text: string; focus?: boolean }[] };
   trust: { h2: string; intro: string; items: { title: string; text: string }[] };
   local: { h2: string; paragraphs: string[]; photo: PhotoKey };
+  /** Was vor Ort anders ist: zuständige Stellen, Genehmigungen, Landkreisgrenzen. Nur belegte Angaben. */
+  facts: { h2: string; items: { title: string; text: string }[] };
   faqs: { q: string; a: string }[];
 };
 
@@ -94,7 +96,7 @@ export type RegionPage = {
 export const landsbergPage: RegionPage = {
   region: "landsberg",
   locations: ["branch", "main"],
-  title: "Entrümpelung, Entkernung & Renovierung in Landsberg am Lech | J&L Bauprojekte",
+  title: "Entrümpelung & Renovierung in Landsberg | J&L Bauprojekte",
   description:
     "Entrümpelung, Entkernung, Abbruch und Renovierung in Landsberg am Lech, Kaufering, Penzing & Umgebung. Kostenlose Besichtigung, Festpreis.",
   h1: "Entrümpelung, Entkernung & Renovierung in Landsberg am Lech",
@@ -175,6 +177,23 @@ export const landsbergPage: RegionPage = {
     ],
     photo: "landsbergLechUfer",
   },
+  facts: {
+    h2: "Gut zu wissen für Landsberg und Umgebung",
+    items: [
+      {
+        title: "Abfall: zuständig ist der Landkreis",
+        text: "Im Landkreis Landsberg kümmert sich die Kommunale Abfallwirtschaft im Landratsamt um den Abfall, das Abfallwirtschaftszentrum liegt in Hofstetten. Sperrmüll holt der Landkreis auf Abruf ab, bereitstellen müssen Sie ihn aber selbst. Bei einer Entrümpelung tragen wir alles hinaus, trennen es und bringen es zu den passenden Annahmestellen.",
+      },
+      {
+        title: "Denkmalschutz in der Altstadt",
+        text: "Ist Ihr Haus ein Baudenkmal, braucht auch eine Entkernung innen eine Erlaubnis nach Art. 6 des Bayerischen Denkmalschutzgesetzes. Bei Häusern, die nur zum Altstadt-Ensemble gehören, ist der Innenausbau meist erlaubnisfrei. Ob Ihr Haus in der Denkmalliste steht, zeigt der Bayerische Denkmal-Atlas. Das klären wir, bevor wir Wände oder Böden anfassen.",
+      },
+      {
+        title: "Container auf Straße oder Gehweg",
+        text: "Passt der Container nicht aufs Grundstück, braucht er für die Straße vorher eine Sondernutzungserlaubnis der Stadt oder Gemeinde. Den Stellplatz stimmen wir mit der Verwaltung ab, damit der Container am ersten Arbeitstag stehen darf.",
+      },
+    ],
+  },
   faqs: [
     {
       q: "Kommen Sie auch nach Kaufering, Penzing oder Prittriching?",
@@ -185,8 +204,8 @@ export const landsbergPage: RegionPage = {
       a: "Unser Standort ist in der Max-Planck-Straße 13, 86899 Landsberg am Lech. Zur Besichtigung kommen wir zu Ihnen. Rufen Sie an oder schicken Sie uns das Formular.",
     },
     {
-      q: "Was kostet die Besichtigung in Landsberg und Umgebung?",
-      a: "Nichts. Die Besichtigung vor Ort ist kostenlos und unverbindlich. Danach bekommen Sie einen Festpreis, in dem Abtransport und Entsorgung enthalten sind.",
+      q: "Arbeiten Sie auch in den Landsberger Stadtteilen wie Erpfting oder Pitzling?",
+      a: "Ja. In Erpfting haben wir zuletzt eine alte Dachdämmung ausgebaut. Die Stadtteile gehören für uns genauso zum Einsatzgebiet wie die Innenstadt.",
     },
     {
       q: "Wie schnell können Sie mit einer Entrümpelung oder Entkernung beginnen?",
@@ -206,7 +225,7 @@ export const landsbergPage: RegionPage = {
 export const ammerseePage: RegionPage = {
   region: "ammersee",
   locations: ["branch", "main"],
-  title: "Haushaltsauflösung & Renovierung am Ammersee | J&L Bauprojekte",
+  title: "Haushaltsauflösung & Renovierung Ammersee | J&L Bauprojekte",
   description:
     "Haushaltsauflösung, Entrümpelung, Renovierung & Bodenverlegung in Dießen, Utting, Schondorf, Greifenberg, Windach & Geltendorf. Diskret, besenrein, Festpreis.",
   h1: "Haushalts\u00adauflösung & Renovierung am Ammersee",
@@ -289,6 +308,19 @@ export const ammerseePage: RegionPage = {
     ],
     photo: "sanierungFachwerk",
   },
+  facts: {
+    h2: "Gut zu wissen am Westufer",
+    items: [
+      {
+        title: "Ein Landkreis von Dießen bis Geltendorf",
+        text: "Alle Orte am Westufer gehören zum Landkreis Landsberg am Lech. Für Sperrmüll, Wertstoffe und Bauschutt gelten deshalb dieselben Regeln wie in Landsberg, das Abfallwirtschaftszentrum des Landkreises ist in Hofstetten.",
+      },
+      {
+        title: "Wenig Platz am Hang",
+        text: "Bei Häusern am Hang oder an schmalen Zufahrten prüfen wir bei der Besichtigung, ob ein Container überhaupt aufs Grundstück passt. Muss er auf die Straße, braucht es vorher eine Erlaubnis der Gemeinde. Darum kümmern wir uns rechtzeitig vor dem Räumungstermin.",
+      },
+    ],
+  },
   faqs: [
     {
       q: "Übernehmen Sie Haushaltsauflösungen in Dießen, Utting und Schondorf?",
@@ -316,7 +348,7 @@ export const ammerseePage: RegionPage = {
 export const buchloePage: RegionPage = {
   region: "buchloe",
   locations: ["main"],
-  title: "Abbruch, Entrümpelung & Renovierung in Buchloe & Fuchstal | J&L Bauprojekte",
+  title: "Abbruch & Entrümpelung Buchloe, Fuchstal | J&L Bauprojekte",
   description:
     "Abbruch, Entrümpelung & Renovierung in Buchloe, Fuchstal, Denklingen & Vilgertshofen, vom Firmensitz um die Ecke. Kostenlose Besichtigung, Festpreis.",
   h1: "Abbruch, Entrümpelung & Renovierung in Buchloe und Fuchstal",
@@ -400,6 +432,19 @@ export const buchloePage: RegionPage = {
     ],
     photo: "abbruch",
   },
+  facts: {
+    h2: "Gut zu wissen zwischen Fuchstal und Buchloe",
+    items: [
+      {
+        title: "Zwei Landkreise, zwei Abfallsatzungen",
+        text: "Vilgertshofen, Fuchstal und Denklingen gehören zum Landkreis Landsberg am Lech, Buchloe zum Ostallgäu. Wertstoffhöfe, Annahmeregeln und Gebühren sind deshalb verschieden. Wir arbeiten auf beiden Seiten der Landkreisgrenze und bringen den Abfall dorthin, wo er angenommen wird.",
+      },
+      {
+        title: "Scheune oder Schuppen abbrechen",
+        text: "Freistehende Gebäude bis 7 m Höhe, etwa eine Scheune oder ein Schuppen, dürfen in Bayern meist ohne Verfahren abgebrochen werden (Art. 57 Abs. 5 BayBO). Alles andere muss mindestens einen Monat vorher bei Gemeinde und Bauaufsicht angezeigt werden, bei angebauten Gebäuden kommt ein Nachweis zur Standsicherheit dazu. Was für Ihr Gebäude gilt, klären wir vor dem Angebot.",
+      },
+    ],
+  },
   faqs: [
     {
       q: "Kommen Sie auch nach Buchloe, obwohl das im Ostallgäu liegt?",
@@ -418,8 +463,8 @@ export const buchloePage: RegionPage = {
       a: "Ja. Wir bauen auf Wunsch neue Wände im Trockenbau, verlegen Laminat oder Vinyl und übergeben besenrein. Ein Ansprechpartner für alles.",
     },
     {
-      q: "Was kostet die Besichtigung?",
-      a: "Nichts. Die Besichtigung ist kostenlos und unverbindlich. Danach bekommen Sie einen Festpreis, in dem Abtransport und Entsorgung enthalten sind.",
+      q: "Haben Sie schon in Denklingen gearbeitet?",
+      a: "Ja, in Denklingen haben wir zuletzt einen Kellerraum geräumt. Vom Firmensitz in Vilgertshofen aus ist das nur ein kurzer Weg.",
     },
   ],
 };
@@ -427,7 +472,7 @@ export const buchloePage: RegionPage = {
 export const augsburgPage: RegionPage = {
   region: "augsburg",
   locations: ["branch", "main"],
-  title: "Wohnungsauflösung, Entkernung & Renovierung in Augsburg | J&L Bauprojekte",
+  title: "Wohnungsauflösung & Entkernung in Augsburg | J&L Bauprojekte",
   description:
     "Wohnungsauflösung, Entrümpelung, Entkernung & Renovierung in Augsburg, Königsbrunn, Bobingen, Schwabmünchen & Friedberg. Kostenlose Besichtigung, Festpreis.",
   h1: "Wohnungs\u00adauflösung, Entkernung & Renovierung in Augsburg",
@@ -511,6 +556,19 @@ export const augsburgPage: RegionPage = {
     ],
     photo: "trockenbau",
   },
+  facts: {
+    h2: "Gut zu wissen in Augsburg und im Umland",
+    items: [
+      {
+        title: "Container nur mit Erlaubnis der Stadt",
+        text: "Steht der Container in Augsburg auf Straße oder Gehweg, braucht es vorher eine Sondernutzungserlaubnis nach der städtischen Satzung über Straßensondernutzungen. Beantragt wird sie mit Lageplan, auch online über das BayernPortal. Wir planen die Vorlaufzeit ein, damit der Container zum Termin stehen darf.",
+      },
+      {
+        title: "Stadt oder Landkreis?",
+        text: "Königsbrunn, Bobingen, Schwabmünchen und Untermeitingen gehören zum Landkreis Augsburg, Friedberg und Mering zum Landkreis Aichach-Friedberg. Für Abfall und Genehmigungen sind dort andere Stellen zuständig als in der Stadt Augsburg. Für Sie bleibt es bei einem Ansprechpartner.",
+      },
+    ],
+  },
   faqs: [
     {
       q: "Kommen Sie für eine Wohnungsauflösung nach Augsburg?",
@@ -529,8 +587,8 @@ export const augsburgPage: RegionPage = {
       a: "Kein Problem. Wir tragen auch aus dem dritten oder vierten Stock. Der Aufwand fließt in den Festpreis ein, den Sie nach der Besichtigung erhalten.",
     },
     {
-      q: "Was kostet die Besichtigung in Augsburg?",
-      a: "Nichts. Die Besichtigung ist kostenlos und unverbindlich, auch in Augsburg und den Nachbarorten.",
+      q: "Wo haben Sie im Raum Augsburg schon gearbeitet?",
+      a: "Zum Beispiel in Königsbrunn, wo wir eine Garage entrümpelt haben, und in Untermeitingen, wo wir einen Dachboden geräumt haben. Vorher- und Nachher-Fotos dieser Projekte zeigen wir auf dieser Seite unter „Projekte aus der Region“.",
     },
   ],
 };
@@ -538,7 +596,7 @@ export const augsburgPage: RegionPage = {
 export const schongauPage: RegionPage = {
   region: "schongau",
   locations: ["main", "branch"],
-  title: "Haushaltsauflösung, Rückbau & Renovierung in Schongau | J&L Bauprojekte",
+  title: "Haushaltsauflösung & Rückbau in Schongau | J&L Bauprojekte",
   description:
     "Haushaltsauflösung, Entrümpelung, Rückbau & Renovierung in Schongau, Peiting, Altenstadt, Hohenfurch & Peißenberg. Kostenlose Besichtigung, Festpreis.",
   h1: "Haushalts\u00adauflösung, Rückbau & Renovierung in Schongau",
@@ -622,6 +680,19 @@ export const schongauPage: RegionPage = {
     ],
     photo: "abbruch",
   },
+  facts: {
+    h2: "Gut zu wissen im Pfaffenwinkel",
+    items: [
+      {
+        title: "Anderer Landkreis, andere Annahmestellen",
+        text: "Schongau, Peiting, Altenstadt, Hohenfurch, Schwabsoien und Peißenberg gehören zum Landkreis Weilheim-Schongau. Die Abfallwirtschaft läuft dort über die EVA GmbH, mit eigenen Wertstoffhöfen und Regeln. Wir kennen den Unterschied zum Landkreis Landsberg und entsorgen entsprechend.",
+      },
+      {
+        title: "Denkmal hinter der Stadtmauer",
+        text: "Wer ein denkmalgeschütztes Haus in der Altstadt entkernen will, braucht dafür eine Erlaubnis, auch wenn nur innen gearbeitet wird. Welche Bauteile bleiben müssen, legt die Denkmalbehörde fest. Wir richten den Rückbau danach aus und bauen nur aus, was freigegeben ist.",
+      },
+    ],
+  },
   faqs: [
     {
       q: "Kommen Sie auch nach Peiting, Altenstadt oder Peißenberg?",
@@ -635,17 +706,13 @@ export const schongauPage: RegionPage = {
       q: "Räumen Sie auch Scheunen und Nebengebäude?",
       a: "Ja. Scheunen, Stadel, Werkstätten und Nebengebäude räumen wir auch bei großen Mengen. Kleine Nebengebäude brechen wir auf Wunsch anschließend ab.",
     },
-    {
-      q: "Was kostet die Besichtigung?",
-      a: "Nichts. Die Besichtigung ist kostenlos und unverbindlich. Danach bekommen Sie einen Festpreis, in dem Abtransport und Entsorgung enthalten sind.",
-    },
   ],
 };
 
 export const allgaeuPage: RegionPage = {
   region: "allgaeu",
   locations: ["main", "branch"],
-  title: "Entkernung, Entrümpelung & Bodenverlegung im Allgäu | J&L Bauprojekte",
+  title: "Entkernung & Entrümpelung im Allgäu | J&L Bauprojekte",
   description:
     "Entkernung, Entrümpelung, Renovierung & Bodenverlegung in Kaufbeuren, Mindelheim, Marktoberdorf, Bad Wörishofen & Türkheim. Kostenlose Besichtigung, Festpreis.",
   h1: "Entkernung, Entrümpelung & neue Böden im Allgäu",
@@ -729,6 +796,19 @@ export const allgaeuPage: RegionPage = {
     ],
     photo: "sperrmuell",
   },
+  facts: {
+    h2: "Gut zu wissen im Allgäu",
+    items: [
+      {
+        title: "Drei Zuständigkeiten",
+        text: "Kaufbeuren ist eine kreisfreie Stadt, Marktoberdorf und Germaringen gehören zum Landkreis Ostallgäu, Mindelheim, Bad Wörishofen und Türkheim zum Unterallgäu. Davon hängt ab, welche Abfallsatzung gilt und wo man eine Erlaubnis für den Container auf der Straße beantragt. Das klären wir vor dem Angebot.",
+      },
+      {
+        title: "Anfahrt über A96 und B12",
+        text: "Mindelheim und Bad Wörishofen erreichen wir über die A96, Kaufbeuren über Buchloe und die B12. Für eine Besichtigung im Allgäu brauchen Sie deshalb nicht länger auf einen Termin zu warten als in Landsberg.",
+      },
+    ],
+  },
   faqs: [
     {
       q: "Kommen Sie auch nach Kaufbeuren und Mindelheim?",
@@ -743,8 +823,8 @@ export const allgaeuPage: RegionPage = {
       a: "Ja. Wir entkernen, reißen den alten Belag raus und verlegen dann Laminat oder Vinyl. Ein Ansprechpartner, ein Zeitplan.",
     },
     {
-      q: "Was kostet die Besichtigung im Allgäu?",
-      a: "Nichts. Die Besichtigung ist kostenlos und unverbindlich. Danach bekommen Sie einen Festpreis, in dem Abtransport und Entsorgung enthalten sind.",
+      q: "Welche Projekte haben Sie im Allgäu schon gemacht?",
+      a: "In Türkheim haben wir eine alte Decke zurückgebaut, in Germaringen einen Wohnraum renoviert. Fotos davon finden Sie bei unseren Referenzen.",
     },
   ],
 };

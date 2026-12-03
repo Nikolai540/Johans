@@ -5,5 +5,14 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 .env
+.dev.vars
+
+# Cloudflare (OpenNext, Wrangler)
+.open-next/
+.wrangler/
+cloudflare-env.d.ts
 .taste-skill/inspect/
 .DS_Store
+
+# Eingangsordner für neue Fotos (nur lokal, Fotos können Kundendaten und GPS enthalten)
+/bilder-eingang/

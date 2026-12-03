@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { Soffit } from "@/components/GalleryLights";
 import { Logo } from "@/components/Logo";
 import { ChevronIcon, CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { locations, nav, serviceNav, site } from "@/lib/site";
@@ -90,11 +91,11 @@ export function SiteHeader() {
   ) : (
     "Leistungen"
   );
-  const isActive = (href: string) => (href.startsWith("/#") ? active === href : pathname === href);
+  const isActive = (href: string) => (href.startsWith("/#") ? active === href : pathname.startsWith(href));
 
   return (
-    <header ref={headerRef} className="on-dark sticky top-0 z-50 h-nav border-b border-surface-dark-elevated bg-surface-dark text-on-dark">
-      <div className="page-x flex h-full items-center justify-between gap-lg">
+    <header ref={headerRef} className="on-dark sticky top-0 z-50 h-nav text-on-dark">
+      <div className="soffit-front page-x flex h-16 items-center justify-between gap-lg">
         <a href="/" className="flex min-h-11 shrink-0 items-center text-title-md" aria-label={`${site.name} – Startseite`}>
           <Logo className="h-10 w-auto" />
         </a>
@@ -105,13 +106,13 @@ export function SiteHeader() {
               <details ref={servicesRef} className="group relative">
                 <summary
                   className={`link inline-flex min-h-11 cursor-pointer items-center gap-xxs text-nav-link ${
-                    activeService ? "font-bold text-on-dark link-underlined" : "text-on-dark-soft"
+                    activeService ? "nav-active" : "text-on-dark-soft hover:text-on-dark"
                   }`}
                 >
                   {servicesLabel}
                   <ChevronIcon className="size-4 transition-transform duration-[180ms] group-open:rotate-180" />
                 </summary>
-                <ul className="absolute left-0 top-full min-w-56 border border-surface-dark-elevated bg-surface-dark py-xs">
+                <ul className="absolute left-0 top-full z-10 min-w-56 border border-surface-dark-elevated bg-putz py-xs">
                   {serviceNav.map((l) => (
                     <li key={l.href}>
                       <a
@@ -134,7 +135,7 @@ export function SiteHeader() {
                   href={to(l.href)}
                   aria-current={isActive(l.href) ? (l.href.startsWith("/#") ? "location" : "page") : undefined}
                   className={`link inline-flex min-h-11 items-center text-nav-link ${
-                    isActive(l.href) ? "font-bold text-on-dark link-underlined" : "text-on-dark-soft"
+                    isActive(l.href) ? "nav-active" : "text-on-dark-soft hover:text-on-dark"
                   }`}
                 >
                   {l.label}
@@ -145,17 +146,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-xs">
-          <a href={site.phone.href} className="btn btn-primary hidden xl:inline-flex">
+          <a href={site.phone.href} className="btn btn-primary hidden md:inline-flex">
             <PhoneIcon className="size-4" />
             Jetzt anrufen
           </a>
-          <a href={site.whatsapp} target="_blank" rel="noopener" className="btn btn-whatsapp hidden xl:inline-flex">
+          <a href={site.whatsapp} target="_blank" rel="noopener" className="btn btn-whatsapp hidden md:inline-flex">
             <WhatsAppIcon className="size-5" />
             WhatsApp
           </a>
           <a
             href={site.phone.href}
-            className="btn btn-primary size-11 min-h-11 p-0 xl:hidden"
+            className="btn btn-primary size-11 min-h-11 p-0 md:hidden"
             aria-label={`Jetzt anrufen: ${site.phone.display}`}
           >
             <PhoneIcon className="size-5" />
@@ -174,7 +175,9 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-nav bottom-0 overflow-y-auto bg-surface-dark xl:hidden">
+      <Soffit spots={pathname.startsWith("/referenzen")} />
+
+      <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-nav bottom-0 overflow-y-auto bg-putz xl:hidden">
         <nav aria-label="Mobile Navigation" className="page-x flex min-h-full flex-col pb-xl pt-lg">
           <ul className="flex flex-col">
             <li>
