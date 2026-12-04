@@ -3,7 +3,11 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// Cloudflare-Bindings (R2, Images) auch unter "next dev" verfügbar machen
+// Die Seite läuft unter der Adresse ohne www. Anfragen an www.<Domain> gehen per 308 dorthin.
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://jlbauprojekte.de").replace(/\/$/, "");
+const wwwHost = `www.${new URL(siteUrl).host}`;
+
+// Cloudflare-Bindings (Images) auch unter "next dev" verfügbar machen
 if (isDev) initOpenNextCloudflareForDev();
 
 // Erst nur beobachten (Report-Only): Verstöße erscheinen in der Browser-Konsole, blockiert wird nichts.
@@ -34,6 +38,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // Entwicklungsserver auch im Heimnetz erreichbar (Handy-Test über die Network-Adresse)
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.16.*.*", "*.local"],
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: wwwHost }], destination: `${siteUrl}/:path*`, permanent: true }];
+  },
   async headers() {
     return [
       {
