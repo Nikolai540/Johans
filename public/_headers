@@ -1,3 +1,7 @@
 # Statische Dateien liefert Cloudflare ohne den Worker aus, die Header aus next.config.ts greifen hier nicht.
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Bilder ohne Hash im Namen (Putzkacheln): eine Woche ohne Rückfrage beim Server, danach neu prüfen
+/images/*
+  Cache-Control: public,max-age=604800

@@ -36,6 +36,8 @@ export function Hero({ location }: { location: LocationId }) {
             alt={i === 0 ? p.alt : ""}
             fill
             preload={i === 0}
+            // die späteren Fotos erst nach Putz und erstem Foto, sie werden erst nach 4,5 s sichtbar
+            fetchPriority={i === 0 ? undefined : "low"}
             // Hochkant füllt das Foto die Bildschirmhöhe: Breite = Höhe × Seitenverhältnis
             sizes={`(orientation: portrait) ${Math.ceil((100 * p.src.width) / p.src.height)}vh, 100vw`}
             placeholder="blur"
