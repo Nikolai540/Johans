@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { preload } from "react-dom";
 
 import { CookieBanner } from "@/components/CookieBanner";
 import { businessGraph, JsonLd } from "@/components/JsonLd";
@@ -60,6 +61,9 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Kohleputz der Navbar ist auf jeder Seite sofort sichtbar, das CSS würde ihn erst spät anfordern. Gleiche Grenze wie in globals.css.
+  preload("/images/allgemein/kohleputz-kachel.webp", { as: "image", media: "(min-width: 64rem)" });
+  preload("/images/allgemein/kohleputz-kachel-2048.webp", { as: "image", media: "(max-width: 63.999rem)" });
   return (
     <html lang="de" className={inter.variable} suppressHydrationWarning>
       <head>
