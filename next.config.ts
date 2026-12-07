@@ -39,7 +39,11 @@ const nextConfig: NextConfig = {
   // Entwicklungsserver auch im Heimnetz erreichbar (Handy-Test über die Network-Adresse)
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.16.*.*", "*.local"],
   async redirects() {
-    return [{ source: "/:path*", has: [{ type: "host", value: wwwHost }], destination: `${siteUrl}/:path*`, permanent: true }];
+    return [
+      { source: "/:path*", has: [{ type: "host", value: wwwHost }], destination: `${siteUrl}/:path*`, permanent: true },
+      // Adresse der alten Website, Google kennt sie noch
+      { source: "/abriss-abbruch/", destination: "/entkernung-abbruch-rueckbau/", permanent: true },
+    ];
   },
   async headers() {
     return [
