@@ -1,4 +1,5 @@
 import type { SubPage } from "./subpages";
+import { ab } from "./preise";
 
 // Spezialseiten zu Haushaltsauflösung (Gewerbe, Messie, Wohnung, Nachlass, Keller, Container) und Entkernung
 // (Wanddurchbruch, Demontage, Fliesen und Boden, Rückbau, kleinere Abbrucharbeiten).
@@ -330,7 +331,7 @@ export const wohnungsaufloesung: SubPage = {
   faqs: [
     {
       q: "Was kostet eine Wohnungsauflösung?",
-      a: "Neben der Größe zählen Stockwerk und Aufzug, ob die Einbauküche mit raus soll und wie voll Keller und Dachboden sind. Fotos von allen Räumen reichen oft für einen Festpreis.",
+      a: `Als Richtwert: ${ab("haushaltsaufloesung")}, besenrein übergeben. Neben der Größe zählen Stockwerk und Aufzug, ob die Einbauküche mit raus soll und wie voll Keller und Dachboden sind. Fotos von allen Räumen reichen oft für einen Festpreis.`,
     },
     {
       q: "Wie schnell können Sie räumen?",
@@ -445,7 +446,7 @@ export const nachlassaufloesung: SubPage = {
   faqs: [
     {
       q: "Was kostet eine Nachlassauflösung?",
-      a: "Die Menge entscheidet, und bei einem Nachlass ist es oft ein ganzes Haus mit Keller, Dachboden und Garage. Dazu kommen Zugang und Entsorgung. Nach der Besichtigung steht der Preis fest.",
+      a: `Als Richtwert: ${ab("haushaltsaufloesung")}. Die Menge entscheidet, und bei einem Nachlass ist es oft ein ganzes Haus mit Keller, Dachboden und Garage. Dazu kommen Zugang und Entsorgung. Nach der Besichtigung steht der Preis fest.`,
     },
     {
       q: "Muss ich bei der Räumung dabei sein?",
@@ -565,7 +566,7 @@ export const kellerEntruempelung: SubPage = {
     },
     {
       q: "Was kostet es, einen Keller zu entrümpeln?",
-      a: "Bei Keller und Dachboden zählen die Menge und die Treppe: Ein Abteil direkt am Ausgang ist schneller leer als ein Spitzboden unter dem Dach. Anhand von Fotos bekommen Sie oft schon einen Festpreis.",
+      a: `Als Richtwert: ${ab("entruempelung")}, Abtransport und Entsorgung inklusive. Bei Keller und Dachboden zählen die Menge und die Treppe: Ein Abteil direkt am Ausgang ist schneller leer als ein Spitzboden unter dem Dach. Anhand von Fotos bekommen Sie oft schon einen Festpreis.`,
     },
     {
       q: "Muss ich dabei sein?",
@@ -685,7 +686,7 @@ export const containerdienst: SubPage = {
     },
     {
       q: "Was kostet der Container?",
-      a: "Er steckt im Festpreis für die Entrümpelung oder Entkernung. Wie hoch der Anteil ist, hängt von Größe, Abfallart und Menge ab. Aufschläge im Nachhinein gibt es nicht.",
+      a: `Er steckt im Festpreis für die Entrümpelung oder Entkernung. Wie hoch der Anteil ist, hängt von Größe, Abfallart und Menge ab. Einzeln kostet ein 5-m³-Container Bauschutt ${ab("Container & Entsorgung")}, mit Stellen, Abholen und Entsorgung. Aufschläge im Nachhinein gibt es nicht.`,
     },
     {
       q: "Welche Containergröße wird gebraucht?",
@@ -1159,7 +1160,7 @@ export const rueckbau: SubPage = {
     },
     {
       q: "Was kostet ein Rückbau?",
-      a: "Den Preis bestimmen Bauteil und Material, also Gipskarton oder Mauerwerk, und ob etwas abgefangen werden muss. Nach der Besichtigung bekommen Sie einen Festpreis.",
+      a: `Als Richtwert: ${ab("rueckbau")} für Innenausbau wie Decken, Verkleidungen und Trockenbau. Den Preis bestimmen Bauteil und Material, also Gipskarton oder Mauerwerk, und ob etwas abgefangen werden muss. Nach der Besichtigung bekommen Sie einen Festpreis.`,
     },
     {
       q: "Bauen Sie danach auch neu auf?",

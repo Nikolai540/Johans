@@ -3,6 +3,8 @@
 // gebundenem Asbest werden nicht versprochen (keine behördliche Zulassung bestätigt).
 // PLATZHALTER: Bestätigen, ob J&L PAK- und PCB-haltige Bauteile selbst ausbaut – dann den Abschnitt "Unser Part" dort konkreter fassen.
 
+import { ab } from "./preise";
+
 export const schadstoffe = {
   title: "Asbestsanierung nach TRGS 519 in Landsberg | J&L Bauprojekte",
   description:
@@ -176,7 +178,7 @@ export const schadstoffe = {
     },
     {
       q: "Was kostet eine Schadstoffsanierung?",
-      a: "Das hängt von Schadstoff, Menge und Gefährdung ab: Fest gebundene Eternit-Platten sind deutlich weniger aufwendig als belastete Isolierungen. Nach der kostenlosen Besichtigung und, wenn nötig, einer Laboranalyse bekommen Sie ein verbindliches Angebot mit Schutzmaßnahmen und Entsorgung.",
+      a: `Asbestsanierung nach TRGS 519 kostet als Richtwert ${ab("schadstoffsanierung")}, mit Entsorgungsnachweis. Genau hängt es von Schadstoff, Menge und Gefährdung ab: Fest gebundene Eternit-Platten sind deutlich weniger aufwendig als belastete Isolierungen. Nach der kostenlosen Besichtigung und, wenn nötig, einer Laboranalyse bekommen Sie ein verbindliches Angebot mit Schutzmaßnahmen und Entsorgung.`,
     },
   ],
 };
