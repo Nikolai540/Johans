@@ -60,6 +60,15 @@ export function SiteFooter({ home = "/", bare = false }: { home?: string; bare?:
                   <Image src={auftragsbank} alt="auftragsbank" width={143} height={48} className="rounded-[10px] bg-canvas px-xs" />
                 </a>
               </li>
+              {/* Gegenlink für den Eintrag bei BAYregio, so von BAYregio erbeten */}
+              <li className="grid text-body-md">
+                <a href="https://www.bayregio.de/vilgertshofen/" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
+                  BAYregio Vilgertshofen
+                </a>
+                <a href="https://www.bayregio-ll.de" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
+                  BAYregio Landkreis Landsberg
+                </a>
+              </li>
               {/* PLATZHALTER: Links zu Solaris und LN digital fehlen noch, dann wie oben in <a target="_blank" rel="noopener"> einpacken */}
               <li>
                 {/* Helles Logo für dunkle Flächen, darum als einziges ohne weiße Fläche */}
