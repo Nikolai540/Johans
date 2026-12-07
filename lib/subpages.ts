@@ -1,6 +1,7 @@
 import type { ServiceId } from "./content";
 import type { PhotoKey } from "./images";
 import { pages } from "./site";
+import { ab } from "./preise";
 
 /** Maße in cm sind Richtwerte und dienen nur der maßstäblichen Zeichnung */
 export type ContainerSize = {
@@ -194,7 +195,7 @@ export const entkernung: SubPage = {
     },
     {
       q: "Was kostet eine Entkernung?",
-      a: "Den größten Unterschied machen die Schichten: Fliesen auf Estrich auf Dämmung sind viel mehr Arbeit und Schutt als ein Teppich auf Dielen. Dazu kommen Fläche, Stockwerk und der Weg zum Container. Nach der Besichtigung steht der Preis fest.",
+      a: `Als Richtwert: ${ab("entkernung")} bis auf den Rohbau, Entsorgung inklusive. Den größten Unterschied machen die Schichten: Fliesen auf Estrich auf Dämmung sind viel mehr Arbeit und Schutt als ein Teppich auf Dielen. Dazu kommen Fläche, Stockwerk und der Weg zum Container. Nach der Besichtigung steht der Preis fest.`,
     },
     {
       q: "Wer kümmert sich um Container und Entsorgung?",
@@ -359,7 +360,7 @@ export const entruempelung: SubPage = {
     },
     {
       q: "Was kostet eine Entrümpelung?",
-      a: "Vor allem von der Menge und davon, wie weit wir tragen müssen: Ein Kellerabteil am Ausgang ist schneller leer als ein Dachboden im dritten Stock ohne Aufzug. Matratzen, Elektrogeräte und Altholz kosten in der Entsorgung unterschiedlich viel. Richtwerte stehen auf unserer Preisseite, den Festpreis bekommen Sie oft schon anhand von Fotos.",
+      a: `Vor allem von der Menge und davon, wie weit wir tragen müssen: Ein Kellerabteil am Ausgang ist schneller leer als ein Dachboden im dritten Stock ohne Aufzug. Matratzen, Elektrogeräte und Altholz kosten in der Entsorgung unterschiedlich viel. Als Richtwert: ${ab("entruempelung")}, den Festpreis bekommen Sie oft schon anhand von Fotos.`,
     },
     {
       q: "Wie schnell bekomme ich einen Termin?",
@@ -499,7 +500,7 @@ export const renovierung: SubPage = {
     },
     {
       q: "Was kostet eine Renovierung?",
-      a: "Beim Trockenbau zählen Wandfläche, Dämmung und Spachtelstufe, beim Boden Fläche, Belag und der Zustand des Untergrunds. Richtwerte stehen auf unserer Preisseite, den Festpreis nennen wir Ihnen nach der Besichtigung.",
+      a: `Als Richtwert: Spachteln und Streichen ${ab("renovierung")}, eine Trockenbauwand ${ab("trockenbau")}, Laminat oder Vinyl verlegen ${ab("bodenverlegung")} zuzüglich Belag. Beim Trockenbau zählen Wandfläche, Dämmung und Spachtelstufe, beim Boden Fläche, Belag und der Zustand des Untergrunds. Den Festpreis nennen wir Ihnen nach der Besichtigung.`,
     },
     {
       q: "Was passiert mit dem alten Boden?",

@@ -18,3 +18,10 @@ export const prices: Partial<Record<ServiceId, { from: number; unit: string; not
 };
 
 export const euro = (n: number) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+
+/** Richtpreis als Text für die Kosten-Fragen, z. B. "ab 45 € pro m³". Gleiche Zahlen wie auf /preise/. */
+export function ab(id: ServiceId) {
+  const p = prices[id];
+  if (!p) throw new Error(`Kein Preis für ${id} in lib/preise.ts`);
+  return `ab ${euro(p.from)} ${p.unit}`;
+}
