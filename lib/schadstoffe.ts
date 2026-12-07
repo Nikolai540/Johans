@@ -4,11 +4,12 @@
 // PLATZHALTER: Bestätigen, ob J&L PAK- und PCB-haltige Bauteile selbst ausbaut – dann den Abschnitt "Unser Part" dort konkreter fassen.
 
 import { ab } from "./preise";
+import { whoWeAre } from "./site";
 
 export const schadstoffe = {
   title: "Asbestsanierung nach TRGS 519 in Landsberg | J&L Bauprojekte",
   description:
-    "Asbest erkennen, KMF-Mineralwolle entsorgen, PAK im Parkettkleber: Wo Schadstoffe im Altbau stecken und wie eine Asbestsanierung nach TRGS 519 abläuft. Schadstoffsanierung in Landsberg am Lech, Augsburg und im Allgäu.",
+    "Asbest, KMF-Mineralwolle, PAK im Parkettkleber: Wo Schadstoffe im Altbau stecken und wie Asbestsanierung nach TRGS 519 abläuft. In Landsberg am Lech.",
   h1: "Asbest und andere Schadstoffe im Altbau: erkennen und sicher sanieren",
   intro:
     "Viele Häuser, die zwischen 1950 und 1995 gebaut oder modernisiert wurden, enthalten Baustoffe, die heute verboten sind. Solange niemand daran rührt, merkt man meist nichts. Kritisch wird es beim Umbau. Hier steht, worauf Sie beim Hauskauf und vor der Sanierung achten sollten und wie wir die Asbestsanierung in Landsberg am Lech, Augsburg und im Allgäu angehen.",
@@ -156,6 +157,10 @@ export const schadstoffe = {
     ],
   },
   faqs: [
+    {
+      q: "Wer saniert Asbest in Landsberg am Lech und Umgebung?",
+      a: `${whoWeAre} Mit Sachkunde nach TRGS 519 bauen wir fest gebundene asbesthaltige Bauteile wie Eternit-Platten, alte Bodenbeläge und Kleber aus, alte Mineralwolle nach TRGS 521, jeweils mit Entsorgungsnachweis. Wir arbeiten in Landsberg am Lech, Augsburg und im Allgäu. Als Richtwert kostet eine Asbestsanierung ${ab("schadstoffsanierung")}, das verbindliche Angebot folgt nach der Besichtigung.`,
+    },
     {
       q: "Wie kann ich Asbest erkennen?",
       a: "Mit bloßem Auge gar nicht. Hinweise sind ein Baujahr oder eine Modernisierung vor 1993, graue Faserzementplatten, alte quadratische Bodenplatten und schwarzer Kleber. Sicherheit bringt nur eine Materialprobe aus dem Labor.",

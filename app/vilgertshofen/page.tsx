@@ -6,7 +6,7 @@ import { locationById, site } from "@/lib/site";
 const loc = locationById("vilgertshofen");
 const title = `Abbruch & Entrümpelung in ${loc.town} | ${site.name}`;
 const description =
-  "Abbruch, Entkernung, Entrümpelung, Asbestsanierung nach TRGS 519 und Renovierung aus einer Hand. Vom Firmensitz in Vilgertshofen aus in Landsberg am Lech, Kaufering, Buchloe, Augsburg, Schongau, am Ammersee und im Allgäu. Festpreis nach kostenloser Besichtigung.";
+  "Abbruch, Entkernung, Entrümpelung, Asbestsanierung nach TRGS 519 und Renovierung aus einer Hand. Vom Firmensitz in Vilgertshofen aus, zum Festpreis.";
 
 // Startseite des Firmensitzes, gleicher Inhalt wie "/" mit Vilgertshofen in Titel, H1, Karte und Standort-Card
 export const metadata: Metadata = {
