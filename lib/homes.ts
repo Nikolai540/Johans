@@ -24,7 +24,7 @@ export const homeCopy: Record<LocationId, HomeCopy> = {
     regionTitle: "Zwischen Augsburg, Ammersee und Allgäu",
     regionIntro:
       "Unsere Standorte sind Landsberg am Lech und Vilgertshofen. Von dort sind wir schnell bei Ihnen, zur Besichtigung genauso wie auf der Baustelle. Kurze Wege sparen Ihnen Geld.",
-    rating: "5 von 5",
+    rating: `${site.branch.rating.value} von 5 (${site.branch.rating.count} Bewertungen)`,
     faqs: [],
   },
   vilgertshofen: {
@@ -36,7 +36,7 @@ export const homeCopy: Record<LocationId, HomeCopy> = {
     regionTitle: "Von Vilgertshofen in die ganze Region",
     regionIntro:
       "Unser Firmensitz ist in Vilgertshofen, zur Gemeinde gehören auch Issing, Mundraching, Pflugdorf und Stadl. Dazu kommt unser Standort in Landsberg am Lech. Nach Fuchstal, Denklingen oder Schongau ist es von hier nicht weit, zur Besichtigung genauso wie auf die Baustelle. Kurze Wege sparen Ihnen Geld.",
-    rating: `${site.proof.rating} von 5 (${site.proof.reviews} Bewertungen)`,
+    rating: `${site.rating.value} von 5 (${site.rating.count} Bewertungen)`,
     faqs: [
       {
         q: "Wo ist Ihr Firmensitz?",
