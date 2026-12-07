@@ -1,6 +1,6 @@
 import type { ServiceId } from "./content";
 import type { PhotoKey } from "./images";
-import { pages } from "./site";
+import { pages, whoWeAre } from "./site";
 import { ab } from "./preise";
 
 /** Maße in cm sind Richtwerte und dienen nur der maßstäblichen Zeichnung */
@@ -47,7 +47,7 @@ export const entkernung: SubPage = {
   name: pages.entkernung.full,
   title: "Entkernung, Abbruch & Rückbau in Landsberg | J&L Bauprojekte",
   description:
-    "Entkernung bis auf den Rohbau, Abbruch und Rückbau in Landsberg am Lech, Kaufering, Buchloe, Augsburg und im Allgäu. Sortenrein entsorgt, besenrein übergeben, Festpreis nach Besichtigung.",
+    "Entkernung bis auf den Rohbau, Abbruch und Rückbau in Landsberg am Lech, Kaufering, Buchloe und Augsburg. Sortenrein entsorgt, besenrein, Festpreis.",
   h1: "Entkernung, Abbruch & Rückbau in Landsberg am Lech",
   intro:
     "Bevor saniert wird, muss das Alte raus. Wir entkernen Wohnungen und Häuser, bauen Bauteile kontrolliert zurück und übernehmen kleinere Abbrucharbeiten. Den Schutt trennen und entsorgen wir selbst, übergeben wird besenrein.",
@@ -178,6 +178,10 @@ export const entkernung: SubPage = {
   },
   faqs: [
     {
+      q: "Wer übernimmt Entkernungen in Landsberg am Lech und Umgebung?",
+      a: `${whoWeAre} Wir entkernen Wohnungen und Häuser bis auf den Rohbau, bauen Bauteile zurück und übernehmen kleinere Abbrucharbeiten, in Landsberg am Lech, Kaufering, Buchloe, Augsburg und im Allgäu. Container und Entsorgung organisieren wir mit, übergeben wird besenrein. Nach der kostenlosen Besichtigung bekommen Sie einen Festpreis, als Richtwert ${ab("entkernung")}.`,
+    },
+    {
       q: "Was gehört zu einer Entkernung?",
       a: "Bei einer Entkernung entfernen wir Böden, Fliesen, Decken, Trockenbau, Türen, Sanitäranlagen und weitere Innenausbauten. Übrig bleibt der Rohbau, auf dem die Sanierung aufbauen kann.",
     },
@@ -214,7 +218,7 @@ export const entruempelung: SubPage = {
   name: pages.entruempelung.full,
   title: "Entrümpelung, Haushaltsauflösung Landsberg | J&L Bauprojekte",
   description:
-    "Entrümpelung und Haushaltsauflösung in Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu. Besenreine Übergabe, Festpreis nach Besichtigung.",
+    "Entrümpelung und Haushaltsauflösung in Landsberg am Lech, Kaufering, Buchloe, Augsburg und am Ammersee. Besenreine Übergabe, Festpreis.",
   h1: "Entrümpelung & Haushaltsauflösung in Landsberg am Lech",
   intro:
     "Wir räumen Wohnungen, Häuser, Keller, Dachböden und Garagen. Diskret, pünktlich und zum Festpreis, der vorher feststeht. Container, Abtransport und Entsorgung machen wir selbst.",
@@ -355,6 +359,10 @@ export const entruempelung: SubPage = {
   },
   faqs: [
     {
+      q: "Wer übernimmt Entrümpelungen und Haushaltsauflösungen in Landsberg am Lech?",
+      a: `${whoWeAre} Wir räumen Keller, Wohnungen und ganze Häuser, trennen und entsorgen fachgerecht und übergeben besenrein, in Landsberg am Lech, Kaufering, Buchloe, Augsburg und am Ammersee. Als Richtwert kostet eine Entrümpelung ${ab("entruempelung")}, eine Haushaltsauflösung ${ab("haushaltsaufloesung")}. Den verbindlichen Festpreis gibt es nach der Besichtigung oder anhand von Fotos.`,
+    },
+    {
       q: "In welchem Umkreis arbeiten Sie?",
       a: "Wir sind in Landsberg am Lech und Kaufering, in Buchloe, in der Ammersee-Region, in Mindelheim, Augsburg, Schongau und im Allgäu im Einsatz. Ihr Ort ist nicht dabei? Fragen Sie gern nach.",
     },
@@ -388,7 +396,7 @@ export const renovierung: SubPage = {
   name: pages.renovierung.full,
   title: "Renovierung Landsberg: Trockenbau & Boden | J&L Bauprojekte",
   description:
-    "Renovierung aus einer Hand: Trockenbau, Laminat- und Vinylböden, Umzüge. In Landsberg am Lech, Kaufering, Buchloe, Augsburg, am Ammersee und im Allgäu, Festpreis nach Besichtigung.",
+    "Renovierung aus einer Hand: Trockenbau, Laminat- und Vinylböden, Umzüge. In Landsberg am Lech, Kaufering, Buchloe und Augsburg, zum Festpreis.",
   h1: "Renovierung in Landsberg am Lech: Trockenbau, Böden & Umzug aus einer Hand",
   intro:
     "Vor dem Einzug, nach dem Auszug der Mieter oder vor dem Verkauf: Wir bringen Wohnungen und Häuser wieder in Schuss. Mit neuen Wänden und Decken im Trockenbau, Laminat- und Vinylböden und auf Wunsch dem Umzug. Was es kostet, wissen Sie nach der kostenlosen Besichtigung.",
@@ -486,6 +494,10 @@ export const renovierung: SubPage = {
     ],
   },
   faqs: [
+    {
+      q: "Wer renoviert in Landsberg am Lech und Umgebung?",
+      a: `${whoWeAre} Wir bauen Trockenbauwände, verlegen Laminat und Vinyl und übernehmen Umzüge, auf Wunsch direkt nach Entrümpelung oder Entkernung und mit einem Ansprechpartner. Als Richtwert kostet eine Trockenbauwand ${ab("trockenbau")}, Boden verlegen ${ab("bodenverlegung")} zuzüglich Belag. Den Festpreis nennen wir nach der kostenlosen Besichtigung.`,
+    },
     {
       q: "Verlegen Sie auch Parkett oder Fliesen?",
       a: "Nein. Wir verlegen Laminat und Vinyl, dafür mit allem, was dazugehört: vom Entfernen des alten Belags bis zur letzten Sockelleiste.",

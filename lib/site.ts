@@ -29,14 +29,17 @@ export const site = {
     locality: "Landsberg am Lech",
     geo: { latitude: 48.0623, longitude: 10.8566 },
   },
-  // Angaben von der bisherigen Website
-  proof: { years: 7, projects: 270, rating: "4,8", reviews: 40 },
+  // Bewertung laut Google-Unternehmensprofil (Stand Dezember 2026), bei neuen Bewertungen hier anpassen
+  proof: { years: 7, projects: 270, rating: "5,0", reviews: 27 },
   hours: [
     { label: "Montag – Freitag", value: "8:00 – 20:00", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
     { label: "Samstag", value: "8:00 – 17:00", days: ["Saturday"], opens: "08:00", closes: "17:00" },
     { label: "Sonntag", value: "geschlossen" },
   ],
 } as const;
+
+/** Ein Satz, wer wir sind: Einstieg der Kurzfassungs-Fragen auf den Hauptleistungsseiten (zitierfähig für KI-Antworten) */
+export const whoWeAre = `${site.name} aus ${site.address.locality} mit Standort in ${site.branch.locality}, Inhaber ${site.owner}, ${site.proof.years} Jahre Erfahrung und über ${site.proof.projects} abgeschlossene Projekte.`;
 
 const route = (destination: string) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;

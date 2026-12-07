@@ -45,7 +45,14 @@ export function businessGraph() {
       // Profile in sozialen Netzwerken, damit Google sie dem Unternehmen zuordnet
       sameAs: [site.instagram],
       description:
-        "Entkernung, Abbruch und Rückbau, Entrümpelung, Haushaltsauflösung und Renovierung mit Trockenbau, Bodenverlegung und Umzügen. Firmensitz in Vilgertshofen, Standort in Landsberg am Lech.",
+        "Entkernung, Abbruch und Rückbau, Entrümpelung, Haushaltsauflösung, Asbestsanierung nach TRGS 519, Container und Entsorgung sowie Renovierung mit Trockenbau, Bodenverlegung und Umzügen. Festpreis nach kostenloser Besichtigung. Firmensitz in Vilgertshofen, Standort in Landsberg am Lech.",
+      priceRange: "€€",
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: site.proof.rating.replace(",", "."),
+        reviewCount: site.proof.reviews,
+        bestRating: 5,
+      },
       address,
       geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude },
       areaServed: areaServed(),
@@ -71,6 +78,7 @@ export function businessGraph() {
       "@id": branchId,
       name: `${site.name} – ${site.branch.label}`,
       parentOrganization: { "@id": businessId },
+      priceRange: "€€",
       url: `${site.url}${locationById("landsberg").home}`,
       hasMap: mapUrl(site.branch.street, site.branch.postalCode, site.branch.locality),
       telephone: site.phone.e164,
