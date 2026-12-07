@@ -2,7 +2,7 @@ import type { ServiceId } from "./content";
 
 // Ab-Preise für die Seite /preise/, Endkundenpreise inklusive 19 % MwSt. Hier ändern, die Seite übernimmt alles.
 // Namen und Reihenfolge kommen aus lib/content.ts (services, serviceOrder).
-// PLATZHALTER: Richtwerte für die Region Landsberg am Lech / Oberbayern 2026, mit dem Inhaber abstimmen.
+// Richtwerte für die Region Landsberg am Lech / Oberbayern 2026, vom Inhaber bestätigt (Dezember 2026).
 export const prices: Partial<Record<ServiceId, { from: number; unit: string; note?: string }>> = {
   entruempelung: { from: 45, unit: "pro m³", note: "Räumen, Abtransport und Entsorgung" },
   haushaltsaufloesung: { from: 25, unit: "pro m² Wohnfläche", note: "Ganze Wohnung, besenrein übergeben" },
