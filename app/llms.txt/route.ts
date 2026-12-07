@@ -29,7 +29,7 @@ export function GET() {
 > ${site.name} (Inhaber ${site.owner}) räumt, entkernt und renoviert im Landkreis Landsberg am Lech und in der Region bis Augsburg, Ammersee und Allgäu. Ein Ansprechpartner für Entrümpelung, Haushaltsauflösung, Entkernung, Abbruch, Rückbau, Schadstoffsanierung, Container und Entsorgung sowie Renovierung mit Trockenbau, Bodenverlegung und Umzug. Nach der kostenlosen Besichtigung gibt es einen verbindlichen Festpreis, übergeben wird besenrein.
 
 - Erfahrung: ${p.years} Jahre, über ${p.projects} abgeschlossene Projekte
-- Google-Bewertung: ${p.rating} von 5 Sternen bei ${p.reviews} Bewertungen
+- Google-Bewertungen: ${site.branch.rating.value} von 5 Sternen bei ${site.branch.rating.count} Bewertungen (${site.branch.label}), ${site.rating.value} von 5 bei ${site.rating.count} Bewertungen (Firmensitz ${site.address.locality})
 - Schadstoffe: Asbest nach TRGS 519 (fest gebundene Bauteile wie Eternit-Platten, Bodenbeläge, Kleber), alte Mineralwolle nach TRGS 521, jeweils mit Entsorgungsnachweis
 - Einsatzgebiet: ${catchment.join(", ")}
 

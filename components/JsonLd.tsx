@@ -47,12 +47,7 @@ export function businessGraph() {
       description:
         "Entkernung, Abbruch und Rückbau, Entrümpelung, Haushaltsauflösung, Asbestsanierung nach TRGS 519, Container und Entsorgung sowie Renovierung mit Trockenbau, Bodenverlegung und Umzügen. Festpreis nach kostenloser Besichtigung. Firmensitz in Vilgertshofen, Standort in Landsberg am Lech.",
       priceRange: "€€",
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: site.proof.rating.replace(",", "."),
-        reviewCount: site.proof.reviews,
-        bestRating: 5,
-      },
+      aggregateRating: aggregateRating(site.rating),
       address,
       geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude },
       areaServed: areaServed(),
@@ -79,6 +74,7 @@ export function businessGraph() {
       name: `${site.name} – ${site.branch.label}`,
       parentOrganization: { "@id": businessId },
       priceRange: "€€",
+      aggregateRating: aggregateRating(site.branch.rating),
       url: `${site.url}${locationById("landsberg").home}`,
       hasMap: mapUrl(site.branch.street, site.branch.postalCode, site.branch.locality),
       telephone: site.phone.e164,
@@ -104,6 +100,13 @@ export function businessGraph() {
     },
   ];
 }
+
+const aggregateRating = (r: { value: string; count: number }) => ({
+  "@type": "AggregateRating",
+  ratingValue: r.value.replace(",", "."),
+  reviewCount: r.count,
+  bestRating: 5,
+});
 
 const mapUrl = (...parts: string[]) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${parts.filter(Boolean).join(" ")}`)}`;
