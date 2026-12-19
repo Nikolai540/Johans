@@ -70,7 +70,6 @@ export function Services() {
                     alt={photo.alt}
                     fill
                     sizes="(min-width: 1024px) 720px, 100vw"
-                    placeholder="blur"
                     className="object-cover [mask-image:linear-gradient(to_bottom,transparent,black_40%)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]"
                   />
                   <figcaption className="absolute right-[calc(var(--cut)+var(--spacing-xs))] bottom-xs bg-canvas/85 px-xs py-[2px] text-body-sm text-body">{photo.caption}</figcaption>

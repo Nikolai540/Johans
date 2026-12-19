@@ -97,7 +97,7 @@ export function ServicePage({ page }: { page: SubPage }) {
             </div>
             <figure className="lg:col-span-6">
               <div className="relative aspect-[4/3] overflow-hidden bg-surface-dark-elevated" style={keepRatio(hero.src)}>
-                <Image src={hero.src} alt={hero.alt} fill preload sizes="(min-width: 1024px) 50vw, 100vw" placeholder="blur" className="object-cover" />
+                <Image src={hero.src} alt={hero.alt} fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               </div>
               <figcaption className="mt-xs text-body-sm text-on-dark-soft">{hero.caption}</figcaption>
             </figure>

@@ -40,7 +40,6 @@ export function Hero({ location }: { location: LocationId }) {
             fetchPriority={i === 0 ? undefined : "low"}
             // Hochkant füllt das Foto die Bildschirmhöhe: Breite = Höhe × Seitenverhältnis
             sizes={`(orientation: portrait) ${Math.ceil((100 * p.src.width) / p.src.height)}vh, 100vw`}
-            placeholder="blur"
             className={`object-cover ${p.position}`}
           />
         </div>
