@@ -305,6 +305,23 @@
 
 @keyframes rise { to { opacity: 1; transform: none; } }
 
+/* Partner-Band im Footer: läuft endlos durch, hält bei Maus oder Fokus an */
+@keyframes partner-scroll { to { transform: translateX(-50%); } }
+.partner-marquee { padding-block: 12px 20px; } /* Platz, damit abgehobene Logos und Schatten nicht abgeschnitten werden */
+@media (prefers-reduced-motion: no-preference) {
+  .partner-track { animation: partner-scroll 90s linear infinite; }
+  /* Überfahrenes Logo hebt sich leicht ab */
+  .partner-track li > * { transition: transform 250ms var(--ease-out), filter 250ms var(--ease-out); }
+  .partner-track li:hover > *,
+  .partner-track li:focus-within > * { transform: translateY(-6px) scale(1.06); filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.45)); }
+  .partner-marquee:hover .partner-track,
+  .partner-marquee:focus-within .partner-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-track { width: auto; flex-wrap: wrap; row-gap: var(--spacing-md); }
+  .partner-track > [aria-hidden] { display: none; }
+}
+
 /* Hero: 3 Fotos je 6 s, 1,5 s Überblendung. Ohne Animation (Bewegung reduziert) bleibt das erste stehen.
    Bei anderer Anzahl Dauer (Anzahl × 6 s) und Prozentwerte (je Foto 100 % / Anzahl) anpassen. */
 .hero-slide:not(:first-child) { opacity: 0; }

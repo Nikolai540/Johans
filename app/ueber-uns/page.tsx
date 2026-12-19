@@ -227,6 +227,17 @@ export default function UeberUns() {
           </div>
         </section>
 
+        {/* Bauunternehmen.org: Laut deren Vorgabe nur hier, nicht im Footer; Logo unverändert, Link ohne nofollow.
+            Gilt für die Dauer der Listung, danach Abschnitt und public/images/partner/bauunternehmen-org.svg entfernen. */}
+        <section aria-label="Bauunternehmen.org" className="bg-canvas py-xxl">
+          <div className="page-x mx-auto flex max-w-page flex-wrap items-center gap-x-xl gap-y-md">
+            <p className="text-body-md text-ink">Sie finden uns auch auf Bauunternehmen.org.</p>
+            <a href="https://www.bauunternehmen.org/" className="flex min-h-11 items-center">
+              <img src="/images/partner/bauunternehmen-org.svg" alt="Bauunternehmen.org" width={200} height={40} loading="lazy" />
+            </a>
+          </div>
+        </section>
+
         {/* Handlungsaufforderung */}
         <section aria-labelledby="cta-titel" className="on-dark bg-putz py-section text-on-dark">
           <div className="page-x mx-auto grid max-w-page gap-xl lg:grid-cols-12 lg:items-end lg:gap-lg">
