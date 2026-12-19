@@ -57,7 +57,7 @@ export function Hero({ location }: { location: LocationId }) {
       <div className="page-x mx-auto w-full max-w-page pb-xxl lg:pb-section">
         <h1 id="hero-title" className="max-w-[22ch] text-display-md text-on-dark sm:text-display-lg">
           <span data-rise className="block" style={{ ["--i" as string]: 0 }}>
-            Abbruch, Entkernung & Haushaltsauflösung
+            Abbruch, Entkernung & Entrümpelung
           </span>{" "}
           <span data-rise className="block" style={{ ["--i" as string]: 1 }}>
             in {locationById(location).town} und Umgebung
