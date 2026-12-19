@@ -104,19 +104,14 @@
 }
 
 :root {
-  /* Putzkacheln, angezeigt in 1536 × 512 px. Unter 1024 px die leichtere 2048er-Fassung, gleicher Maßstab. */
+  /* Putzkacheln (3072 × 1024 px), angezeigt in 1536 × 512 px, also doppelt aufgelöst. Auch auf dem Handy die volle
+     Fassung: Die frühere 2048er-Kachel wirkte auf hochauflösenden Displays unscharf. */
   --kohleputz: url(/images/allgemein/kohleputz-kachel.webp);
   --kalkputz: url(/images/allgemein/kalkputz-kachel.webp);
   --t-press: 140ms;
   --t-hover: 180ms;
   --t-ui: 240ms;
   --t-reveal: 800ms;
-}
-@media (width < 64rem) {
-  :root {
-    --kohleputz: url(/images/allgemein/kohleputz-kachel-2048.webp);
-    --kalkputz: url(/images/allgemein/kalkputz-kachel-2048.webp);
-  }
 }
 
 @layer base {
