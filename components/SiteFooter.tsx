@@ -1,10 +1,6 @@
-import Image from "next/image";
-
 import { ConsentSettingsButton } from "@/components/CookieBanner";
 import { Logo } from "@/components/Logo";
-import auftragsbank from "@/public/images/partner/auftragsbank.png";
-import lnDigital from "@/public/images/partner/ln-digital.png";
-import solaris from "@/public/images/partner/solaris.png";
+import { PartnerCarousel } from "@/components/PartnerCarousel";
 import { photos } from "@/lib/images";
 import { nav, serviceNav, site } from "@/lib/site";
 
@@ -46,38 +42,18 @@ export function SiteFooter({ home = "/", bare = false }: { home?: string; bare?:
               </span>
             </address>
           </div>
-          {/* Logos liegen auf dem eigenen Server, damit beim Laden keine Daten an Dritte gehen */}
-          <div className="border-t border-surface-dark-elevated pt-lg lg:col-span-2">
+          <div className="min-w-0 border-t border-surface-dark-elevated pt-lg lg:col-span-2">
             <p className="text-title-sm text-on-dark">Unsere Partner</p>
-            <ul className="mt-md flex flex-wrap items-center gap-lg">
-              <li>
-                <a href="https://awl-zentrum.de" target="_blank" rel="noopener" className="flex min-h-11 items-center">
-                  <img src="/images/partner/awl-zentrum.svg" alt="Gelistet bei AWL Zentrum" width={143} height={48} loading="lazy" />
-                </a>
-              </li>
-              <li>
-                <a href="https://www.auftragsbank.de/" target="_blank" rel="noopener" className="flex min-h-11 items-center">
-                  <Image src={auftragsbank} alt="auftragsbank" width={143} height={48} className="rounded-[10px] bg-canvas px-xs" />
-                </a>
-              </li>
-              {/* Gegenlink für den Eintrag bei BAYregio, so von BAYregio erbeten */}
-              <li className="grid text-body-md">
-                <a href="https://www.bayregio.de/vilgertshofen/" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
-                  BAYregio Vilgertshofen
-                </a>
-                <a href="https://www.bayregio-ll.de" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
-                  BAYregio Landkreis Landsberg
-                </a>
-              </li>
-              {/* PLATZHALTER: Links zu Solaris und LN digital fehlen noch, dann wie oben in <a target="_blank" rel="noopener"> einpacken */}
-              <li>
-                {/* Helles Logo für dunkle Flächen, darum als einziges ohne weiße Fläche */}
-                <Image src={solaris} alt="Solaris Landsberg am Lech" width={188} height={48} />
-              </li>
-              <li>
-                <Image src={lnDigital} alt="Website von LN digital" width={169} height={48} className="rounded-[10px] bg-canvas px-xs py-xxs" />
-              </li>
-            </ul>
+            <PartnerCarousel />
+            {/* Gegenlink für den Eintrag bei BAYregio, so von BAYregio erbeten */}
+            <p className="flex flex-wrap gap-x-lg text-body-md">
+              <a href="https://www.bayregio.de/vilgertshofen/" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
+                BAYregio Vilgertshofen
+              </a>
+              <a href="https://www.bayregio-ll.de" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
+                BAYregio Landkreis Landsberg
+              </a>
+            </p>
           </div>
         </div>
         )}
