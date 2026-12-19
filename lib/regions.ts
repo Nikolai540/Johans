@@ -227,7 +227,7 @@ export const ammerseePage: RegionPage = {
   locations: ["branch", "main"],
   title: "Haushaltsauflösung & Renovierung Ammersee | J&L Bauprojekte",
   description:
-    "Haushaltsauflösung, Entrümpelung, Renovierung & Bodenverlegung in Dießen, Utting, Schondorf, Greifenberg, Windach & Geltendorf. Diskret, besenrein, Festpreis.",
+    "Haushaltsauflösung, Entrümpelung, Renovierung & Bodenverlegung in Dießen, Utting, Schondorf, Greifenberg, Windach & Geltendorf. Besenrein, Festpreis.",
   h1: "Haushalts\u00adauflösung & Renovierung am Ammersee",
   intro:
     "Haus mit Seeblick in Utting, Wohnung in Dießen oder Elternhaus in Windach: Wir lösen Haushalte am Westufer des Ammersees diskret auf und übergeben besenrein. Danach renovieren wir auf Wunsch und verlegen neue Böden. Festpreis nach kostenloser Besichtigung.",
@@ -474,7 +474,7 @@ export const augsburgPage: RegionPage = {
   locations: ["branch", "main"],
   title: "Wohnungsauflösung & Entkernung in Augsburg | J&L Bauprojekte",
   description:
-    "Wohnungsauflösung, Entrümpelung, Entkernung & Renovierung in Augsburg, Königsbrunn, Bobingen, Schwabmünchen & Friedberg. Kostenlose Besichtigung, Festpreis.",
+    "Wohnungsauflösung, Entrümpelung, Entkernung & Renovierung in Augsburg, Königsbrunn, Bobingen, Schwabmünchen & Friedberg. Festpreis nach Besichtigung.",
   h1: "Wohnungs\u00adauflösung, Entkernung & Renovierung in Augsburg",
   intro:
     "Mietwohnung in der Innenstadt, Reihenhaus in Königsbrunn oder Gewerbefläche in Friedberg: Wir räumen, entkernen und renovieren in Augsburg und Umgebung. Für Eigentümer, Vermieter und Hausverwaltungen, mit festem Ansprechpartner und Festpreis nach kostenloser Besichtigung.",
@@ -714,7 +714,7 @@ export const allgaeuPage: RegionPage = {
   locations: ["main", "branch"],
   title: "Entkernung & Entrümpelung im Allgäu | J&L Bauprojekte",
   description:
-    "Entkernung, Entrümpelung, Renovierung & Bodenverlegung in Kaufbeuren, Mindelheim, Marktoberdorf, Bad Wörishofen & Türkheim. Kostenlose Besichtigung, Festpreis.",
+    "Entkernung, Entrümpelung, Renovierung & Bodenverlegung in Kaufbeuren, Mindelheim, Marktoberdorf, Bad Wörishofen & Türkheim. Festpreis nach Besichtigung.",
   h1: "Entkernung, Entrümpelung & neue Böden im Allgäu",
   intro:
     "Kaufbeuren, Mindelheim, Marktoberdorf, Bad Wörishofen und Türkheim: Im Allgäu entkernen wir, entrümpeln und verlegen neue Böden. Wir kommen aus Vilgertshofen und Landsberg am Lech, Sie haben einen festen Ansprechpartner und bekommen nach der kostenlosen Besichtigung einen Festpreis.",

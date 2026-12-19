@@ -20,6 +20,8 @@ export const site = {
     region: "Bayern",
     country: "DE",
   },
+  // Google-Bewertung je Profil (Stand Dezember 2026). Die Seiten zeigen zusätzlich die Live-Werte aus lib/reviews.ts.
+  rating: { value: "4,8", count: 40 },
   geo: { latitude: 47.9497, longitude: 10.9147 }, // Vilgertshofen
   // Zweiter Standort (Koordinaten: OpenStreetMap)
   branch: {
@@ -28,15 +30,18 @@ export const site = {
     postalCode: "86899",
     locality: "Landsberg am Lech",
     geo: { latitude: 48.0623, longitude: 10.8566 },
+    rating: { value: "5,0", count: 27 },
   },
-  // Angaben von der bisherigen Website
-  proof: { years: 7, projects: 270, rating: "4,8", reviews: 40 },
+  proof: { years: 7, projects: 270 },
   hours: [
     { label: "Montag – Freitag", value: "8:00 – 20:00", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
     { label: "Samstag", value: "8:00 – 17:00", days: ["Saturday"], opens: "08:00", closes: "17:00" },
     { label: "Sonntag", value: "geschlossen" },
   ],
 } as const;
+
+/** Ein Satz, wer wir sind: Einstieg der Kurzfassungs-Fragen auf den Hauptleistungsseiten (zitierfähig für KI-Antworten) */
+export const whoWeAre = `${site.name} aus ${site.address.locality} mit Standort in ${site.branch.locality}, Inhaber ${site.owner}, ${site.proof.years} Jahre Erfahrung und über ${site.proof.projects} abgeschlossene Projekte.`;
 
 const route = (destination: string) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;

@@ -14,7 +14,7 @@ import { openGraph } from "@/lib/meta";
 
 const path = pricesPage.href;
 const title = `Preise: Entrümpelung & Entkernung Landsberg | ${site.name}`;
-const description = `Ab-Preise von ${site.name} für Entrümpelung, Haushaltsauflösung, Entkernung, Abbruch, Asbestsanierung, Renovierung, Böden und Container. Inklusive MwSt., verbindlicher Festpreis nach kostenloser Besichtigung.`;
+const description = `Ab-Preise für Entrümpelung, Haushaltsauflösung, Entkernung, Abbruch, Asbestsanierung, Renovierung und Container. Inkl. MwSt., Festpreis nach Besichtigung.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },

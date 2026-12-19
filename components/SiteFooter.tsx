@@ -45,6 +45,15 @@ export function SiteFooter({ home = "/", bare = false }: { home?: string; bare?:
           <div className="min-w-0 border-t border-surface-dark-elevated pt-lg lg:col-span-2">
             <p className="text-title-sm text-on-dark">Unsere Partner</p>
             <PartnerCarousel />
+            {/* Gegenlink für den Eintrag bei BAYregio, so von BAYregio erbeten */}
+            <p className="flex flex-wrap gap-x-lg text-body-md">
+              <a href="https://www.bayregio.de/vilgertshofen/" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
+                BAYregio Vilgertshofen
+              </a>
+              <a href="https://www.bayregio-ll.de" target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center text-on-dark">
+                BAYregio Landkreis Landsberg
+              </a>
+            </p>
           </div>
         </div>
         )}

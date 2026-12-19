@@ -2,6 +2,7 @@ import type { StartseiteFoto } from "./startseite-fotos";
 import { regions } from "./regions";
 import { pages } from "./site";
 import { containerdienst } from "./spezialseiten";
+import { ab } from "./preise";
 
 export type ServiceId =
   | "entruempelung"
@@ -182,7 +183,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Was kostet eine Entrümpelung oder Haushaltsauflösung?",
-    a: "Der Preis hängt von Menge, Zugang, Stockwerk und Entsorgung ab. Nach einer Besichtigung oder anhand von Fotos per WhatsApp bekommen Sie einen verbindlichen Festpreis. Nachforderungen gibt es nicht.",
+    a: `Als Richtwert: Entrümpelung ${ab("entruempelung")}, eine ganze Haushaltsauflösung ${ab("haushaltsaufloesung")}. Der Preis hängt von Menge, Zugang, Stockwerk und Entsorgung ab. Nach einer Besichtigung oder anhand von Fotos per WhatsApp bekommen Sie einen verbindlichen Festpreis. Nachforderungen gibt es nicht.`,
   },
   {
     q: "Kümmern Sie sich auch um Entsorgung und Container?",

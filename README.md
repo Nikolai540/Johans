@@ -34,7 +34,7 @@ Einmalig einrichten:
 
 1. Cloudflare-Konto anlegen. R2 und ein Zahlungsmittel sind nicht nötig, die Seiten liegen als statische Dateien im Worker.
 2. Workers & Pages → Erstellen → Repository importieren, dieses GitHub-Repo wählen.
-   - Production Branch: `claude/epic-hypatia-0j2aat`
+   - Production Branch: `Main`
    - Build-Befehl: `npx opennextjs-cloudflare build`
    - Deploy-Befehl: `npx opennextjs-cloudflare deploy -- --keep-vars`
 3. Variablen eintragen (Namen und Bedeutung in `.env.example`):

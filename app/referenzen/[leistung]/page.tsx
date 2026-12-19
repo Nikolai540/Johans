@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!l) return {};
   const path = `/referenzen/${l.slug}/`;
   const title = `Referenzen ${l.title} | ${site.name}`;
-  const description = `Vorher-Nachher-Bilder: ${l.title} von ${site.name} im Raum Landsberg am Lech. ${l.intro}`;
+  const description = `${l.intro} Vorher-Nachher-Bilder aus dem Raum Landsberg am Lech.`;
   return {
     title: { absolute: title },
     description,
