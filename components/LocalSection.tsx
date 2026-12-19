@@ -80,7 +80,7 @@ export function LocalSection({
           {photo && (
             <figure data-reveal style={{ ["--i" as string]: 1 }} className="mt-xl">
               <div className="relative aspect-[4/3] overflow-hidden bg-surface-card" style={keepRatio(photo.src)}>
-                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" className="object-cover" />
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
               <figcaption className="mt-xs text-body-sm text-body">{photo.caption}</figcaption>
             </figure>

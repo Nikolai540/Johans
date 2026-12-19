@@ -311,6 +311,7 @@ Abschnitte blenden beim Scrollen einmal in 500ms ein (16px nach oben, Ease-out),
 - **Don't** gelben Text auf hellem Grund verwenden.
 - **Don't** farbige Kanten links oder rechts an Karten, Hinweisen oder Listen setzen.
 - **Don't** Karten in Karten verschachteln.
+- **Don't** `placeholder="blur"` bei `next/image` setzen: Firefox auf Android rechnet den SVG-Weichzeichner auf dem Prozessor und zeigt die Seite dadurch mehrere Sekunden ohne Text und Bilder (auf dem Galaxy S24 gemessen).
 - **Don't** Fotos per Animation verdecken oder verzögert einblenden.
 - **Don't** Bewertungen, Referenzen oder Zahlen erfinden; nur belegte Angaben aus `lib/site.ts`.
 - **Don't** Schriftschnitt 500 oder negative Laufweite einführen.

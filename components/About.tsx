@@ -36,7 +36,7 @@ export function About({ location }: { location: LocationId }) {
 
         <figure data-reveal style={{ ["--i" as string]: 1 }} className="lg:col-span-5 lg:col-start-8">
           <div className="relative aspect-[4/5] overflow-hidden bg-surface-card">
-            <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" className="object-cover" />
+            <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <figcaption className="mt-xs text-body-sm text-body">{p.caption}</figcaption>
         </figure>
