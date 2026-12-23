@@ -7,7 +7,9 @@ import { MobileActions } from "@/components/MobileActions";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SpecialLinks } from "@/components/SpecialLinks";
 import { serviceOrder, services } from "@/lib/content";
+import { detailPage } from "@/lib/leistungslinks";
 import { euro, prices } from "@/lib/preise";
 import { pricesPage, site } from "@/lib/site";
 import { openGraph } from "@/lib/meta";
@@ -101,8 +103,11 @@ export default function Preise() {
                 {rows.map((r) => (
                   <tr key={r.name} className="border-t border-hairline last:border-b">
                     <th scope="row" className="py-md pr-md align-top font-normal">
-                      <span className="block text-title-lg text-ink">{r.name}</span>
+                      <a href={detailPage[r.id]} className="link link-underlined text-title-lg text-ink">
+                        {r.name}
+                      </a>
                       {r.note && <span className="mt-xxs block text-body-md">{r.note}</span>}
+                      <SpecialLinks id={r.id} />
                     </th>
                     <td className="w-[9.5rem] py-md text-right align-top sm:w-[14rem]">
                       <span className="block text-title-lg whitespace-nowrap text-ink tabular">ab {euro(r.from)}</span>

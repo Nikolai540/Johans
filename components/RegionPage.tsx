@@ -8,26 +8,14 @@ import { MobileActions } from "@/components/MobileActions";
 import { ServiceLink } from "@/components/ServiceLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SpecialLinks } from "@/components/SpecialLinks";
 import { VorherNachher } from "@/components/VorherNachher";
-import { services, type ServiceId } from "@/lib/content";
+import { services } from "@/lib/content";
 import { folderOf, photo } from "@/lib/images";
+import { detailPage } from "@/lib/leistungslinks";
 import { leistungBySlug, referenzenInRegion } from "@/lib/referenzen";
 import { regionById, regions, type RegionPage as RegionPageData } from "@/lib/regions";
-import { locationById, pages, site } from "@/lib/site";
-
-// Leistungen mit eigener Unterseite verlinken dorthin, alle anderen wählen die Leistung im Formular vor
-const detailPage: Partial<Record<ServiceId, string>> = {
-  entruempelung: pages.entruempelung.href,
-  haushaltsaufloesung: pages.entruempelung.href,
-  entkernung: pages.entkernung.href,
-  abbruch: pages.entkernung.href,
-  rueckbau: pages.entkernung.href,
-  schadstoffsanierung: pages.schadstoffe.href,
-  renovierung: pages.renovierung.href,
-  trockenbau: `${pages.renovierung.href}#trockenbau`,
-  bodenverlegung: `${pages.renovierung.href}#bodenverlegung`,
-  umzug: `${pages.renovierung.href}#umzuege`,
-};
+import { locationById, site } from "@/lib/site";
 
 const addresses = {
   main: {
@@ -152,6 +140,7 @@ export function RegionPage({ page }: { page: RegionPageData }) {
             <ul className="mt-xxl grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
               {page.services.items.map((item, i) => {
                 const s = services[item.id];
+                // Leistungen mit eigener Unterseite verlinken dorthin, alle anderen wählen die Leistung im Formular vor
                 const href = detailPage[item.id];
                 const linkClass = "link mt-auto inline-flex min-h-11 items-center gap-xs pt-md text-title-sm text-ink";
                 return (
@@ -163,6 +152,7 @@ export function RegionPage({ page }: { page: RegionPageData }) {
                     )}
                     <h3 className="text-display-sm">{s.name}</h3>
                     <p className="mt-sm text-body-md">{item.text}</p>
+                    <SpecialLinks id={item.id} className="mt-xs" />
                     {href ? (
                       <a href={href} className={linkClass}>
                         {s.name} im Detail
