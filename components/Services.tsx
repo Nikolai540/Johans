@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { ArrowIcon, PhoneIcon } from "@/components/Icons";
 import { ServiceIndex } from "@/components/ServiceIndex";
+import { SpecialLinks } from "@/components/SpecialLinks";
 import { serviceCategories, services } from "@/lib/content";
 import { startseiteFotos } from "@/lib/startseite-fotos";
 import { site } from "@/lib/site";
@@ -52,6 +53,7 @@ export function Services() {
                           <span aria-hidden className="mt-[0.55em] size-2 shrink-0 bg-primary" />
                           <span className="text-body-md">
                             <span className="font-bold text-ink">{item.name}:</span> {item.short}
+                            {typeof entry === "string" && <SpecialLinks id={entry} />}
                           </span>
                         </li>
                       );
