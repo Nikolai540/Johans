@@ -41,8 +41,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/:path*", has: [{ type: "host", value: wwwHost }], destination: `${siteUrl}/:path*`, permanent: true },
-      // Adresse der alten Website, Google kennt sie noch
+      // Adressen der alten Website, Google kennt sie noch
       { source: "/abriss-abbruch/", destination: "/entkernung-abbruch-rueckbau/", permanent: true },
+      { source: "/entruempelung/", destination: "/entruempelung-haushaltsaufloesung/", permanent: true },
     ];
   },
   async headers() {
