@@ -240,9 +240,9 @@ Abstände nach Token: eng gruppiert mit 4–12px, Kartenpolster 24–32px, Absch
 Hell ist leicht angehoben, dunkel ist Fläche. Karten schweben mit einem weichen, zweistufigen Schatten über Weiß und Stein; auf Mausgeräten heben sie sich beim Überfahren um 3px und zeigen die gelbe Kante. Dunkle Bänder bleiben flach, ihre Karten setzen sich nur durch einen Ton heller ab. Fotos tragen keine Schatten; unter Text auf Fotos liegt ein Verlauf aus Tinte.
 
 ### Shadow Vocabulary
-- **Karte** (`box-shadow: inset 0 0 0 #ffc000, 0 1px 2px rgb(29 28 26 / 0.06), 0 12px 32px -16px rgb(29 28 26 / 0.28)`): alle weißen Karten in Ruhe; der leere Innenschatten hält die Liste für den Übergang gleich lang.
-- **Karte gehoben** (`box-shadow: inset 0 3px 0 #ffc000, 0 2px 4px rgb(29 28 26 / 0.06), 0 20px 40px -18px rgb(29 28 26 / 0.35)`): Hover auf Mausgeräten, zusammen mit `translateY(-3px)` und gelbem oberem Rand; bei Tastaturfokus dieselbe Kante ohne Anheben.
-- **Karte dunkel** (`box-shadow: inset 0 0 0 #ffc000, 0 12px 32px -16px rgb(0 0 0 / 0.6)`, beim Überfahren `inset 0 3px 0 #ffc000, 0 20px 40px -18px rgb(0 0 0 / 0.7)`): Karten auf Anthrazit.
+- **Karte** (`box-shadow: 2px 4px 12px rgb(0 0 0 / 0.08)`): in Ruhe auf der hellen Platte und auf der dunklen Platte dahinter.
+- **Karte beim Überfahren** (gleicher Schatten mit 16 %): nur auf Mausgeräten und nur an der oberen Platte, zusammen mit `translate(-2px, -2px)` und oranger Leiste oben. Die dunkle Platte bleibt unverändert stehen.
+- **Karte dunkel**: gleicher Aufbau mit Kohleputz auf noch dunklerem Kohleputz.
 
 ### Named Rules
 **Die Kanten-Regel.** In Ruhe haben Karten keine farbige Kante. Beim Überfahren mit der Maus oder bei Tastaturfokus in der Karte erscheint oben 4px Gelb: 1px Rand plus 3px Innenschatten, damit die Kante dem 4px-Radius folgt. Auf Touch-Geräten bleibt sie aus. Farbige Kanten links oder rechts gibt es nicht.
